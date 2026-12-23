@@ -3,7 +3,7 @@ import type { Recipe } from '../types.ts';
 export default {
   id: 'chicken-thighs',
   name: 'Crispy Chicken Thighs and Potatoes',
-  line: 'Chicken skin that cracks when you cut it, potatoes browned at the edges, and green beans in sharp lemon and parsley.',
+  line: 'Crackling chicken skin, browned potatoes, and green beans with lemon.',
   tag: 'B',
   level: 1,
   skills: ['Crisping chicken skin', 'Using a thermometer', 'Balancing a lemon sauce'],
@@ -11,9 +11,8 @@ export default {
   tested: false,
   methods: ['fryer', 'oven'],
   scaleNote: {
-    1: 'One large thigh.',
-    2: 'One large thigh each.',
-    4: 'One large thigh each. The air fryer needs two rounds. The oven cooks it all on one 18 by 13 inch sheet.',
+    fryer: { 1: 'One large thigh.', 2: 'One large thigh each.', 4: 'One large thigh each, in two rounds.' },
+    oven: { 1: 'One large thigh.', 2: 'One large thigh each.', 4: 'One large thigh each, all on one 18 by 13 inch sheet.' },
   },
   steps: [
     // Oven first, so it heats during the prep.

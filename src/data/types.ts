@@ -60,7 +60,7 @@ export interface Recipe {
   tested: boolean;
   methods: Method[];
   /** What this many servings means for portions, pans and rounds. Times are added up from the steps. */
-  scaleNote: By<string>;
+  scaleNote: Partial<Record<Method, By<string>>>;
   steps: Step[];
   plating: string[];
   reheat?: string[];

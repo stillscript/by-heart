@@ -33,8 +33,9 @@ Plain and direct. No cheerleading, no unexplained cooking terms, no em dashes, n
 - The text for Tally keeps `"app":"mise"`.
 - Folding fires a resize with no reload. Step, timers and scroll must survive it. No `100vh`, `screen.width` or user-agent checks.
 - Tap targets: 48px, or 64px in cook mode. Step text at least 28px. Contrast at least 4.5:1.
+- The recipe page is plain: the dish name is a label of one or two lines, never a banner. Ingredients start on the first screen.
 - Heat colors only for burners, ovens and timers. No gradients, no cards inside cards.
-- Photos are free-license, opened and checked against the recipe, and credited. No match means the typographic cover.
+- Photos are free-license, opened and checked against the recipe, and credited. No match means no photo, just the title.
 
 ## Working
 `npm run dev`, `npm run build` (runs all checks). Pushing to `main` deploys to GitHub Pages. After each phase: safety check, design review at every screen size, simplify, deploy, then wait for feedback from real use.

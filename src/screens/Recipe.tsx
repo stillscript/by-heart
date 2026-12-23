@@ -31,9 +31,9 @@ export function RecipePage({ recipe, onKitchen }: { recipe: Recipe; onKitchen: (
 
   return (
     <main className="recipe" ref={page}>
-      {photo ? <img className="cover" src={photo.src} alt={photo.alt} /> : <h1 className="cover blank">{recipe.name}</h1>}
-      <article>
-        {photo && <h1>{recipe.name}</h1>}
+      <section>
+        {photo && <img src={photo.src} alt={photo.alt} />}
+        <h1>{recipe.name}</h1>
         <p className="lede">{recipe.line}</p>
 
         {cooking ? (
@@ -45,10 +45,26 @@ export function RecipePage({ recipe, onKitchen }: { recipe: Recipe; onKitchen: (
           </div>
         )}
         <p className="note">
-          {at(recipe.scaleNote, n)} {recipe.tag === 'B' ? 'Reheats well.' : 'Best eaten fresh.'}{' '}
-          {last ? `Last cooked ${new Date(last.at).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}, for ${last.servings}.` : !recipe.tested && 'Not yet tested in this kitchen.'}
+          {at(recipe.scaleNote[method]!, n)} {recipe.tag === 'B' ? 'Reheats well.' : 'Best eaten fresh.'}{' '}
+          {last ? `Last cooked ${new Date(last.at).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}, for ${last.servings}.` : !recipe.tested && 'Not yet tested.'}
         </p>
-
+        <footer>
+          {cooking ? (
+            <>
+              <Timers timers={cooking.timers} />
+              <div className="pair">
+                <button className="primary" onClick={() => cook({ away: false })}>Keep cooking</button>
+                <button className="quiet" onClick={() => confirm('Stop this cook? Your place and its timers will be cleared.') && save({ cooking: null })}>Stop</button>
+              </div>
+            </>
+          ) : (
+            <button className="primary" onClick={() => save({ cooking: { recipe: recipe.id, step: steps[0].id, at: Date.now(), started: Date.now(), servings: n, method, timers: [] } })}>
+              Start cooking<small><span className="wide">{long(minutes)}. </span>On the table about {about(Date.now() + minutes * 60000)}</small>
+            </button>
+          )}
+        </footer>
+      </section>
+      <article>
         <h2>Ingredients</h2>
         <ul className="uses">
           {shopping(steps, n).map(({ ing, g }) => {
@@ -58,7 +74,7 @@ export function RecipePage({ recipe, onKitchen }: { recipe: Recipe; onKitchen: (
                 <span className="qty">{a.main}</span>
                 <span>
                   {ingredients[ing].name}<small>{[a.also, ingredients[ing].store].filter(Boolean).join(', ')}</small>
-                  {ing === 'kosherSalt' && <button className="plain" onClick={onKitchen}>Measured for {salts[salt].name}. Change</button>}
+                  {ing === 'kosherSalt' && <button className="plain" onClick={onKitchen}>For {salts[salt].name}. Change</button>}
                 </span>
               </li>
             );
@@ -77,21 +93,6 @@ export function RecipePage({ recipe, onKitchen }: { recipe: Recipe; onKitchen: (
         <ol className="guide">{recipe.plating.map(p => <li key={p}>{p}</li>)}</ol>
         {recipe.reheat && <><h2>Later in the week</h2><ol className="guide">{recipe.reheat.map(p => <li key={p}>{fill(p)}</li>)}</ol></>}
       </article>
-      <footer>
-        {cooking ? (
-          <>
-            <Timers timers={cooking.timers} />
-            <div className="pair">
-              <button className="primary" onClick={() => cook({ away: false })}>Keep cooking</button>
-              <button className="quiet" onClick={() => confirm('Stop this cook? Your place and its timers will be cleared.') && save({ cooking: null })}>Stop</button>
-            </div>
-          </>
-        ) : (
-          <button className="primary" onClick={() => save({ cooking: { recipe: recipe.id, step: steps[0].id, at: Date.now(), started: Date.now(), servings: n, method, timers: [] } })}>
-            Start cooking<small><span className="wide">{long(minutes)}. </span>On the table about {about(Date.now() + minutes * 60000)}</small>
-          </button>
-        )}
-      </footer>
     </main>
   );
 }
