@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "check": "tsc --noEmit && node scripts/check.ts",
+    "check": "tsc --noEmit && node scripts/check.ts && node scripts/store.test.ts",
     "build": "npm run check && vite build"
   },
   "dependencies": {

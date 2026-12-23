@@ -25,7 +25,7 @@ export interface Step {
   hands: 'on' | 'off';
   /** Rough length, used for the total and the start time. */
   min: By<number>;
-  /** Read from three feet away, so keep it short. {timer:id} and {temp:key} become live values. */
+  /** Read from three feet away, so keep it short. {timer:id}, {temp:key}, {set:380} and {day:3} become live values. */
   text: By<string>;
   /** What to see, hear or smell when it's right. Required whenever there is heat. */
   cue?: string;
@@ -37,7 +37,9 @@ export interface Step {
   timers?: Timer[];
   /** Food temperature to check here, and where the probe goes. */
   check?: { temp: TempKey; probe: string };
-  kind?: 'taste' | 'wash' | 'pack' | 'empty-oven' | 'preheat' | 'plate';
+  kind?: 'taste' | 'wash' | 'pack' | 'empty-oven' | 'preheat' | 'plate' | 'eat';
+  /** Hands are covered in raw meat, so show the next step too and save a tap. */
+  raw?: true;
   /** Under 20 words. */
   why?: string;
   wrong?: Problem[];
@@ -57,7 +59,7 @@ export interface Recipe {
   packs?: boolean;
   tested: boolean;
   methods: Method[];
-  /** Total minutes and the scaling or reheating caveat, per serving size. */
+  /** What this many servings means for portions, pans and rounds. Times are added up from the steps. */
   scaleNote: By<string>;
   steps: Step[];
   plating: string[];

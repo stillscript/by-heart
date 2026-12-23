@@ -1,6 +1,6 @@
 import type { By, Heat, Method, Recipe, Servings, Step } from '../data/types.ts';
 import { temps, type TempKey } from '../data/temps.ts';
-import { ingredients, type IngredientId } from '../data/ingredients.ts';
+import { ingredients, salts, type IngredientId, type Salt } from '../data/ingredients.ts';
 
 /** The value for this serving size. */
 export function at<T>(v: By<T>, n: Servings): T {
@@ -21,8 +21,9 @@ function spoons(tsp: number): string {
 }
 
 /** Grams lead, except for small spoonfuls, where a kitchen scale is unreliable. */
-export function amount(id: IngredientId, g: number): { main: string; also?: string } {
-  const { tsp, each } = ingredients[id];
+export function amount(id: IngredientId, g: number, salt: Salt): { main: string; also?: string } {
+  const { each } = ingredients[id];
+  const tsp = id === 'kosherSalt' ? salts[salt].tsp : ingredients[id].tsp;
   const grams = `${g < 10 ? Math.round(g * 10) / 10 : Math.round(g)} g`;
   if (tsp) return g < 15 ? { main: spoons(g / tsp), also: grams } : { main: grams, also: spoons(g / tsp) };
   if (!each) return { main: grams };
@@ -48,5 +49,19 @@ export function heatOf(h?: Heat): number {
   return ofF(Math.max(h.left?.setF ?? 0, h.right?.setF ?? 0));
 }
 
-/** Fills in {temp:key} from the one temperature file. */
-export const withTemps = (s: string) => s.replace(/\{temp:(\w+)\}/g, (_, key: TempKey) => temps[key].safe);
+/** What a {kind:id} in the copy stands for, unless it is a timer. */
+export function token(kind: string, id: string): string {
+  if (kind === 'temp') return temps[id as TempKey].safe;
+  if (kind === 'set') return `${id}°F`;
+  return new Date(Date.now() + Number(id) * 864e5).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+}
+export const fill = (s: string) => s.replace(/\{(\w+):(\w+)\}/g, (_, kind, id) => token(kind, id));
+
+/** Minutes from this step until the plate is ready. 0 once it is. */
+export function minutesToPlate(steps: Step[], from: number, n: Servings): number {
+  const plate = steps.findIndex(s => s.kind === 'plate');
+  return steps.slice(from, plate + 1).reduce((sum, s) => sum + at(s.min, n), 0);
+}
+
+/** Rounded to 5 minutes, because it is an estimate. */
+export const about = (time: number) => new Date(Math.round(time / 3e5) * 3e5).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/ [AP]M/, '');

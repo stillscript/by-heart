@@ -1,5 +1,5 @@
 /** The kitchen. Nothing here counts as owned until it is confirmed in the app. */
-interface Tool { name: string; spot: string; confirmed?: true; workaround?: string }
+interface Tool { name: string; spot: string; confirmed?: true; cookware?: true; workaround?: string }
 
 export const tools = {
   fryer: { name: 'Two-drawer air fryer', spot: 'About 4 quarts a drawer.', confirmed: true },
@@ -17,6 +17,12 @@ export const tools = {
   trivet: { name: 'Trivets', spot: 'Heatproof pads that keep hot metal off the counter, which it can scorch or crack. You need two for a big batch.', workaround: 'Use a cool stove burner that is off, or a wooden board you are not cutting on.' },
   container: { name: 'Shallow lidded containers', spot: 'No deeper than about 2 inches of food.' },
   plate: { name: 'Wide dinner plate', spot: 'Plain and light if you have one.' },
+  castIron: { name: 'Cast iron skillet', cookware: true, spot: 'Very heavy, black and slightly rough. Pan and handle are one solid piece. A magnet sticks.' },
+  stainless: { name: 'Stainless steel skillet', cookware: true, spot: 'Shiny silver inside, with no dark coating. Often has a thick base.' },
+  dutchOven: { name: 'Enameled Dutch oven', cookware: true, spot: 'A heavy lidded pot, colored outside, with a smooth glassy lining. Safe for wine and tomato.' },
+  nonstick: { name: 'Nonstick skillet', cookware: true, spot: 'Smooth, dark coating and light to lift. Water beads on it. Never on high heat, and no metal tools.' },
+  aluminumPot: { name: 'Bare aluminum pot', cookware: true, spot: 'Dull silver gray, light for its size, and a magnet falls off. Good for pasta water. Not for tomato, wine or lemon.' },
+  saucepan: { name: 'Saucepan', cookware: true, spot: 'Small and deep, with straight sides and one long handle.' },
 } satisfies Record<string, Tool>;
 
 export type ToolId = keyof typeof tools;

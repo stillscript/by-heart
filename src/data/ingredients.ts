@@ -1,5 +1,13 @@
 export type Store = 'Costco' | "Trader Joe's" | 'Food Lion';
 
+/** Brands differ a lot by volume, so spoon amounts of salt come from the one you use. */
+export const salts = {
+  diamond: { name: 'Diamond Crystal', tsp: 2.8 },
+  morton: { name: 'Morton', tsp: 4.8 },
+  table: { name: 'Table salt', tsp: 6 },
+};
+export type Salt = keyof typeof salts;
+
 interface Ingredient {
   name: string;
   store: Store;
@@ -19,7 +27,7 @@ const list = {
   greenBeans: { name: 'Trimmed green beans', store: "Trader Joe's", section: 'Produce', kind: 'fresh', swap: 'Broccolini or small broccoli florets take about the same time and brown more at the tips.' },
   lemon: { name: 'Lemon', store: 'Food Lion', section: 'Produce', kind: 'fresh', each: [120, 'lemon', 'lemons'], swap: 'Use white wine vinegar for the juice, half as much. You lose the fragrance of the peel.' },
   parsley: { name: 'Flat-leaf parsley', store: 'Food Lion', section: 'Produce', kind: 'fresh', each: [7.5, 'small handful', 'small handfuls'], swap: 'Dill or basil. Dill tastes grassier, basil sweeter.' },
-  kosherSalt: { name: 'Kosher salt', store: 'Food Lion', section: 'Spices', kind: 'staple', tsp: 2.8, swap: 'Table salt packs tighter. Use the same grams, or about half the spoonfuls, and taste.' },
+  kosherSalt: { name: 'Kosher salt', store: 'Food Lion', section: 'Spices', kind: 'staple', swap: 'Any salt works by weight. Choose your brand in My kitchen so the spoon amounts match it.' },
   blackPepper: { name: 'Ground black pepper', store: 'Costco', section: 'Spices', kind: 'staple', tsp: 2.3 },
   smokedPaprika: { name: 'Smoked paprika', store: "Trader Joe's", section: 'Spices', kind: 'staple', tsp: 2.3, swap: 'Sweet paprika gives the same color without the smoky taste.' },
   garlicPowder: { name: 'Garlic powder', store: 'Costco', section: 'Spices', kind: 'staple', tsp: 3.1, swap: 'Leave it out. Fresh garlic burns at this heat.' },

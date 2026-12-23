@@ -3,7 +3,7 @@ import type { Recipe } from '../types.ts';
 export default {
   id: 'chicken-thighs',
   name: 'Crispy Chicken Thighs and Potatoes',
-  line: 'Crackling skin, golden potatoes, and green beans in a sharp lemon and parsley sauce.',
+  line: 'Chicken skin that cracks when you cut it, potatoes browned at the edges, and green beans in sharp lemon and parsley.',
   tag: 'B',
   level: 1,
   skills: ['Crisping chicken skin', 'Using a thermometer', 'Balancing a lemon sauce'],
@@ -11,9 +11,9 @@ export default {
   tested: false,
   methods: ['fryer', 'oven'],
   scaleNote: {
-    1: 'One large thigh. About 55 minutes to the table in the air fryer, 1 hour 10 in the oven.',
-    2: 'One large thigh each. About 1 hour to the table in the air fryer, 1 hour 15 in the oven.',
-    4: 'One large thigh each. The air fryer needs two rounds, about 1 hour 40. The oven cooks it all on one 18 by 13 inch sheet in about 1 hour 25.',
+    1: 'One large thigh.',
+    2: 'One large thigh each.',
+    4: 'One large thigh each. The air fryer needs two rounds. The oven cooks it all on one 18 by 13 inch sheet.',
   },
   steps: [
     // Oven first, so it heats during the prep.
@@ -72,7 +72,7 @@ export default {
     },
     {
       id: 'mix', part: 'Chicken', hands: 'on', min: 2,
-      text: 'Mix the salt, pepper, paprika and garlic powder in the small bowl. Put the jars away before the chicken comes out.',
+      text: 'Mix the salt, pepper, paprika and garlic powder in the small bowl.\nPut the jars away before the chicken comes out.',
       tools: ['spoons', 'smallBowl'],
       uses: [
         { ing: 'kosherSalt', g: { 1: 1.4, 2: 2.8, 4: 5.6 } },
@@ -88,7 +88,7 @@ export default {
     },
     {
       id: 'shake-first', part: 'Potatoes', hands: 'off', min: 10, method: 'fryer', servings: [4],
-      text: 'Set the table and clear up. When the Potato shake timer rings, pull out each drawer, shake it hard, and slide it back.',
+      text: 'Set the table and clear up.\nPotato shake timer rings: pull out each drawer, shake it hard, and slide it back.',
       pan: 'fryer', tools: ['mitts', 'trivet'],
       heat: { on: 'fryer', left: { food: 'Half the potatoes', setF: 400 }, right: { food: 'Half the potatoes', setF: 400 } },
       cue: 'Pieces move freely and a few edges are turning gold.',
@@ -99,7 +99,7 @@ export default {
     },
     {
       id: 'potatoes-out', part: 'Potatoes', hands: 'off', min: 13, method: 'fryer', servings: [4],
-      text: 'When the Potatoes timer rings, spread them on two big plates, uncovered. Keep them well away from where the raw chicken will be.',
+      text: 'When the Potatoes timer rings, spread them on two big plates, uncovered.\nKeep them well away from where the raw chicken will be.',
       pan: 'fryer', tools: ['mitts', 'trivet', 'plate'],
       heat: { on: 'fryer', left: { food: 'Half the potatoes', setF: 400 }, right: { food: 'Half the potatoes', setF: 400 } },
       cue: 'Light gold all over, and a knife tip slides into the biggest piece with no crunch.',
@@ -145,8 +145,8 @@ export default {
       ],
     },
     {
-      id: 'dry', part: 'Chicken', hands: 'on', min: { 1: 2, 2: 2, 4: 3 },
-      text: 'Take the chicken from the fridge. Do not rinse it. Pat it very dry, then prick the skin about 12 times with the knife tip.',
+      id: 'dry', part: 'Chicken', hands: 'on', raw: true, min: { 1: 2, 2: 2, 4: 3 },
+      text: 'Take out the chicken. Do not rinse it.\nPat it very dry, then prick the skin about 12 times with the knife tip.',
       tools: ['board', 'chefKnife'],
       uses: [{ ing: 'chickenThighs', g: { 1: 225, 2: 450, 4: 900 } }],
       why: 'Water stops skin crisping. The holes let the fat underneath drain out.',
@@ -157,8 +157,8 @@ export default {
       ],
     },
     {
-      id: 'season', part: 'Chicken', hands: 'on', min: { 1: 1, 2: 2, 4: 3 },
-      text: 'Rub the spice mix all over the chicken, both sides. Throw away any mix left in the bowl.',
+      id: 'season', part: 'Chicken', hands: 'on', raw: true, min: { 1: 1, 2: 2, 4: 3 },
+      text: 'Rub the spice mix all over the chicken, both sides.\nThrow away any mix left in the bowl.',
       tools: ['smallBowl', 'board'],
       why: 'Optional: do this the night before. Keep it uncovered on a rimmed plate, on the lowest fridge shelf.',
       wrong: [
@@ -200,9 +200,9 @@ export default {
     {
       id: 'wash', part: 'Chicken', hands: 'on', min: 3, kind: 'wash',
       text: {
-        1: 'Trash wrapper and towels. Wash board, knife, bowl in hot soapy water. Wipe counter, faucet, handles. Hands last, 20 seconds.',
-        2: 'Trash wrapper and towels. Wash board, knife, bowl in hot soapy water. Wipe counter, faucet, handles. Hands last, 20 seconds.',
-        4: 'Trash wrapper, towels. Hot soapy wash: board, knife, bowl, any tongs. Wipe counter, faucet, handles. Hands last, 20 seconds.',
+        1: 'Trash wrapper and towels. Wash board, knife, bowl in hot soapy water.\nWipe counter, faucet, handles, this phone. Hands last, 20 seconds.',
+        2: 'Trash wrapper and towels. Wash board, knife, bowl in hot soapy water.\nWipe counter, faucet, handles, this phone. Hands last, 20 seconds.',
+        4: 'Trash wrapper, towels. Hot soapy wash: board, knife, bowl, any tongs.\nWipe counter, faucet, handles, this phone. Hands last, 20 seconds.',
       },
       tools: ['board', 'chefKnife', 'smallBowl', 'tongs'],
       why: 'Hands go last because they touch everything else.',
@@ -214,11 +214,11 @@ export default {
     },
     {
       id: 'start-fryer', part: 'Chicken', hands: 'on', min: 1, method: 'fryer', servings: [1, 2],
-      text: 'Slide the left drawer in and set it as shown. Cook for {timer:chicken}. The potatoes join in {timer:startPotatoes}.',
+      text: 'Slide the left drawer in and set it as shown. Cook for {timer:chicken}.\nThe potatoes join in {timer:startPotatoes}.',
       pan: 'fryer',
       heat: { on: 'fryer', left: { food: 'Chicken', setF: 380 } },
       cue: 'The fan is running, and you hear sizzling after about 5 minutes.',
-      timers: [{ id: 'chicken', name: 'Chicken', min: { 1: 26, 2: 28, 4: 28 } }, { id: 'startPotatoes', name: 'Potatoes in', min: { 1: 13, 2: 11, 4: 11 } }],
+      timers: [{ id: 'chicken', name: 'Chicken', min: { 1: 26, 2: 28, 4: 28 } }, { id: 'startPotatoes', name: 'Add potatoes', min: { 1: 13, 2: 11, 4: 11 } }],
       why: 'A late start for the potatoes means everything finishes together.',
       wrong: [
         { sign: 'It will not start', fix: 'Push the drawer in until it clicks. Most air fryers stay off if a drawer is slightly open.' },
@@ -243,7 +243,7 @@ export default {
     },
     {
       id: 'oven-in', part: 'Chicken', hands: 'on', min: 1, method: 'oven',
-      text: 'When the oven is fully hot, slide the sheet onto the middle rack. Roast for {timer:chickenOven}.',
+      text: 'When the Oven timer has rung and the oven is fully hot, slide the sheet onto the middle rack.\nRoast for {timer:chickenOven}.',
       pan: 'sheet', tools: ['mitts', 'trivet'],
       heat: { on: 'oven', setF: 450 },
       cue: 'You hear sizzling within about 8 minutes.',
@@ -296,7 +296,7 @@ export default {
       wrong: [
         { sign: 'Oil floats on top', fix: 'Stir hard with a fork for 20 seconds. Stir again just before serving.' },
         { sign: 'Seeds in the sauce', fix: 'Lift them out with a spoon. Next time, squeeze through your fingers.' },
-        { sign: 'The Potatoes in timer rings first', fix: 'Do the potatoes now and finish the sauce after. It will wait.' },
+        { sign: 'The Add potatoes timer rings first', fix: 'Do the potatoes now and finish the sauce after. It will wait.' },
       ],
     },
     {
@@ -313,7 +313,7 @@ export default {
     // One or two servings: potatoes join in the right drawer.
     {
       id: 'potatoes-fryer', part: 'Potatoes', hands: 'on', min: { 1: 7, 2: 4, 4: 4 }, method: 'fryer', servings: [1, 2],
-      text: 'Toss the potatoes with the oil and salt. When the Potatoes in timer rings, spread them in the right drawer for {timer:potatoes}.',
+      text: 'Toss the potatoes with the oil and salt.\nAdd potatoes timer rings: spread them in the right drawer for {timer:potatoes}.',
       pan: 'fryer', tools: ['bowl', 'mitts', 'trivet'],
       heat: { on: 'fryer', left: { food: 'Chicken', setF: 380 }, right: { food: 'Potatoes', setF: 400 } },
       cue: 'Every piece is shiny with oil going in, and you hear a sizzle within a few minutes.',
@@ -343,7 +343,7 @@ export default {
     },
     {
       id: 'shake', part: 'Potatoes', hands: 'off', min: { 1: 10, 2: 14, 4: 14 }, method: 'fryer', servings: [1, 2],
-      text: 'Clear up and set out the plates. When the Potato shake timer rings, pull out the right drawer, shake it hard, slide it back.',
+      text: 'Clear up and set out the plates.\nPotato shake timer rings: pull out the right drawer, shake it hard, slide it back.',
       pan: 'fryer', tools: ['mitts', 'trivet'],
       heat: { on: 'fryer', left: { food: 'Chicken', setF: 380 }, right: { food: 'Potatoes', setF: 400 } },
       cue: 'Pieces move freely and the edges are turning gold.',
@@ -358,9 +358,9 @@ export default {
     {
       id: 'check-fryer', part: 'Chicken', hands: 'on', min: { 1: 3, 2: 3, 4: 18 }, method: 'fryer',
       text: {
-        1: 'When the Chicken timer rings, set its drawer on the trivet. Probe for {temp:thighs}. If low, 3 more minutes, check again.',
-        2: 'When the Chicken timer rings, set its drawer on the trivet. Probe both for {temp:thighs}. If one is low, 3 more minutes, check again.',
-        4: 'When the Chicken timer rings, set both drawers on trivets. Probe all four for {temp:thighs}. If any is low, 3 more minutes, check again.',
+        1: 'Chicken timer rings: set its drawer on the trivet.\nProbe for {temp:thighs}. If low, 3 more minutes, check again.',
+        2: 'Chicken timer rings: set its drawer on the trivet.\nProbe both for {temp:thighs}. If one is low, 3 more minutes, check again.',
+        4: 'Chicken timer rings: set both drawers on trivets.\nProbe all four for {temp:thighs}. If any is low, 3 more minutes, check again.',
       },
       pan: 'fryer', tools: ['thermometer', 'mitts', 'trivet'],
       heat: {
@@ -369,7 +369,7 @@ export default {
         4: { on: 'fryer', left: { food: '2 thighs', setF: 380 }, right: { food: '2 thighs', setF: 380 } },
       },
       cue: 'Skin is deep reddish brown, tight and dry.',
-      check: { temp: 'thighs', probe: 'Go in from the side, into the thickest part of every thigh. Do not touch the bone.' },
+      check: { temp: 'thighs', probe: 'In from the side, thickest part of every thigh, clear of the bone.' },
       why: 'Thighs turn tender hotter than they turn safe. Never count on resting to finish them.',
       wrong: [
         { sign: 'A thigh reads low', fix: 'Wash the probe with hot soapy water before it goes into any thigh again. Cooked thighs can come out first.' },
@@ -380,14 +380,14 @@ export default {
     {
       id: 'check-oven', part: 'Chicken', hands: 'on', min: { 1: 22, 2: 23, 4: 22 }, method: 'oven',
       text: {
-        1: 'When the Chicken timer rings, set the sheet on the stove, burners off. Probe for {temp:thighs}. If low, 4 more minutes, check again.',
-        2: 'When the Chicken timer rings, set the sheet on the stove, burners off. Probe both for {temp:thighs}. If low, 4 more minutes, check again.',
-        4: 'When the Chicken timer rings, set the sheet on the stove, burners off. Probe all for {temp:thighs}. If low, 4 more minutes, check again.',
+        1: 'Chicken timer rings: set the sheet on the stove, burners off.\nProbe for {temp:thighs}. If low, 4 more minutes, check again.',
+        2: 'Chicken timer rings: set the sheet on the stove, burners off.\nProbe both for {temp:thighs}. If low, 4 more minutes, check again.',
+        4: 'Chicken timer rings: set the sheet on the stove, burners off.\nProbe all for {temp:thighs}. If low, 4 more minutes, check again.',
       },
       pan: 'sheet', tools: ['thermometer', 'mitts', 'trivet'],
       heat: { on: 'oven', setF: 450 },
       cue: 'Skin is deep reddish brown, tight and dry.',
-      check: { temp: 'thighs', probe: 'Go in from the side, into the thickest part of every thigh. Do not touch the bone.' },
+      check: { temp: 'thighs', probe: 'In from the side, thickest part of every thigh, clear of the bone.' },
       why: 'Carry the sheet level, it holds hot fat. Never count on resting to finish chicken.',
       wrong: [
         { sign: 'A thigh reads low', fix: 'Wash the probe with hot soapy water before it goes into any thigh again. Cooked thighs can come out first.' },
@@ -409,14 +409,14 @@ export default {
     {
       id: 'beans-fryer', part: 'Beans', hands: 'on', min: { 1: 9, 2: 11, 4: 13 }, method: 'fryer',
       text: {
-        1: 'Put the beans in the empty left drawer, set as shown, for {timer:beans}. Shake once halfway. Leave the potatoes going.',
-        2: 'Put the beans in the empty left drawer, set as shown, for {timer:beans}. Shake once halfway. Leave the potatoes going.',
-        4: 'Put the beans in the left drawer and all the potatoes in the right. Cook both for {timer:beans}. Shake both once halfway.',
+        1: 'Put the beans in the empty left drawer for {timer:beans}. Leave the potatoes going.\nBean shake timer rings: shake them once.',
+        2: 'Put the beans in the empty left drawer for {timer:beans}. Leave the potatoes going.\nBean shake timer rings: shake them once.',
+        4: 'Put the beans in the left drawer and all the potatoes in the right. Cook both for {timer:beans}.\nBean shake timer rings: shake both once.',
       },
       pan: 'fryer', tools: ['mitts', 'trivet'],
       heat: { on: 'fryer', left: { food: 'Green beans', setF: 390 }, right: { food: 'Potatoes', setF: 400 } },
       cue: 'Beans are bright and wrinkled with brown spots. Potatoes are deep gold and rattle when shaken.',
-      timers: [{ id: 'beans', name: 'Beans', min: { 1: 8, 2: 10, 4: 12 } }],
+      timers: [{ id: 'beans', name: 'Beans', min: { 1: 8, 2: 10, 4: 12 } }, { id: 'shakeBeans', name: 'Bean shake', min: { 1: 4, 2: 5, 4: 6 } }],
       why: 'The chicken fat left in the drawer seasons the beans and helps them brown.',
       wrong: [
         { sign: 'White smoke', fix: 'Pause it. With mitts, tip the food into the large bowl and pour the fat into a heatproof bowl. Put the food back and carry on.' },
@@ -426,7 +426,7 @@ export default {
     },
     {
       id: 'beans-oven', part: 'Beans', hands: 'on', min: { 1: 11, 2: 11, 4: 12 }, method: 'oven',
-      text: 'Turn the potatoes. Spread the beans where the chicken was. Carry the sheet level, the fat is hot. Roast for {timer:beansOven}.',
+      text: 'Turn the potatoes. Spread the beans where the chicken was.\nCarry the sheet level, the fat is hot. Roast for {timer:beansOven}.',
       pan: 'sheet', tools: ['tongs', 'mitts', 'trivet'],
       heat: { on: 'oven', setF: 450 },
       cue: 'Beans are wrinkled with brown spots. Potatoes are deep gold and crisp when tapped.',
@@ -440,9 +440,23 @@ export default {
     },
 
     {
-      id: 'dress', part: 'Beans', hands: 'on', min: 1,
-      text: 'Heat off. With mitts, set the hot drawer or sheet on a trivet. Toss the beans in the large bowl with half the sauce.',
+      id: 'dress-fryer', part: 'Beans', hands: 'on', min: 1, method: 'fryer',
+      text: {
+        1: 'When the Beans timer and the Potatoes timer have both rung, turn it off.\nMitts on, set the drawers on trivets. Toss the beans in the large bowl with half the sauce.',
+        2: 'When the Beans timer and the Potatoes timer have both rung, turn it off.\nMitts on, set the drawers on trivets. Toss the beans in the large bowl with half the sauce.',
+        4: 'When the Beans timer rings, turn it off.\nMitts on, set the drawers on trivets. Toss the beans in the large bowl with half the sauce.',
+      },
       tools: ['bowl', 'tongs', 'mitts', 'trivet'],
+      why: 'Hot beans soak up sauce. Lemon added too early turns them brown.',
+      wrong: [
+        { sign: 'Sauce pools under the beans', fix: 'Lift the beans out with tongs and leave the extra behind.' },
+        { sign: 'The sauce has separated', fix: 'Stir it hard with a fork for 20 seconds before you pour.' },
+      ],
+    },
+    {
+      id: 'dress-oven', part: 'Beans', hands: 'on', min: 1, method: 'oven',
+      text: 'When the Beans timer rings, turn the oven off.\nMitts on, set the hot sheet on the stove, burners off. Toss the beans in the large bowl with half the sauce.',
+      tools: ['bowl', 'tongs', 'mitts'],
       why: 'Hot beans soak up sauce. Lemon added too early turns them brown.',
       wrong: [
         { sign: 'Sauce pools under the beans', fix: 'Lift the beans out with tongs and leave the extra behind.' },
@@ -461,7 +475,7 @@ export default {
     },
     {
       id: 'plate', part: 'Plate', hands: 'on', min: { 1: 2, 2: 3, 4: 4 }, kind: 'plate',
-      text: 'Potatoes to one side, beans beside them, chicken leaning on both, skin up. Spoon sauce around it, not on the skin.',
+      text: 'Build the plate while the skin still crackles.',
       tools: ['plate', 'tongs'],
       why: 'Sauce softens crisp skin in a minute or two.',
       wrong: [
@@ -471,8 +485,16 @@ export default {
       ],
     },
     {
+      id: 'eat', part: 'Dinner', hands: 'off', min: 20, kind: 'eat',
+      text: 'Sit down and eat while the skin is crisp.\nLeftovers go in the fridge within 2 hours.',
+      wrong: [
+        { sign: 'The meat looks pink near the bone', fix: 'Color does not tell you. If the thermometer showed {temp:thighs} or more, it is safe. If you are not sure, check it again.' },
+        { sign: 'It needs something', fix: 'Squeeze the lemon wedge over the beans and the meat. If it still tastes flat, add a small pinch of salt.' },
+      ],
+    },
+    {
       id: 'pack', part: 'Leftovers', hands: 'on', min: { 1: 1, 2: 3, 4: 5 }, kind: 'pack',
-      text: 'Fridge leftovers within 2 hours, in shallow boxes. Keep sauce and beans apart from the chicken and potatoes.',
+      text: 'Put leftovers in the fridge within 2 hours, in shallow boxes.\nKeep sauce and beans apart from the chicken and potatoes.',
       tools: ['container'],
       why: 'Shallow boxes cool fast, which keeps food safe. Wet things make crisp things soggy.',
       wrong: [
@@ -483,7 +505,7 @@ export default {
     },
     {
       id: 'label', part: 'Leftovers', hands: 'on', min: 1, kind: 'pack',
-      text: 'Label each box with the date 3 days from today. Eat it by then, and reheat the chicken to {temp:leftovers}.',
+      text: 'Label each box: eat by {day:3}.\nReheat the chicken to {temp:leftovers}.',
       why: 'You cannot see or smell the germs that make leftovers unsafe. Four days is the limit.',
       wrong: [
         { sign: 'Nothing to write on the box with', fix: 'Use tape and a pen, or set a reminder on your phone.' },
@@ -492,17 +514,16 @@ export default {
     },
   ],
   plating: [
-    'Use a wide, plain, light plate, warmed under hot tap water and dried.',
-    'Pile the potatoes just left of center, cut sides up. The pile gives the plate its height.',
-    'Lay the beans next to them, all pointing roughly the same way. They bring the green.',
-    'Lean the chicken on both, skin side up and facing you. Leave the rim empty.',
-    'Spoon the rest of the sauce on the bare plate around the chicken for shine. Keep it off the skin.',
-    'Finish with the parsley you kept over the potatoes, and a lemon wedge at the edge to squeeze at the table.',
+    'Potatoes left of center, in a pile.',
+    'Beans beside them, lined up.',
+    'Chicken leaning on both, skin up.',
+    'Sauce around it, not on the skin.',
+    'Parsley on top, lemon at the edge.',
   ],
   reheat: [
-    'Air fryer: set the left drawer to 380. Put the cold chicken in, skin side up, for 10 to 12 minutes.',
-    'Set the right drawer to 400. Add the potatoes for the last 5 to 6 minutes, and shake them once.',
-    'Oven: empty it first, then heat it to 425 for 20 minutes. Put the chicken, skin side up, and the potatoes on a baking sheet for 15 to 20 minutes.',
+    'Air fryer: set the left drawer to {set:380}. Put the cold chicken in, skin side up, for 10 to 12 minutes.',
+    'Set the right drawer to {set:400}. Add the potatoes for the last 5 to 6 minutes, and shake them once.',
+    'Oven: empty it first, then heat it to {set:425} for 20 minutes. Put the chicken, skin side up, and the potatoes on a baking sheet for 15 to 20 minutes.',
     'Either way, probe the thickest part of the chicken. It must reach {temp:leftovers}. If it is low, give it 3 more minutes, wash the probe and check again.',
     'Beans are good cold, straight from the box. For hot beans, add them to the potatoes for the last 3 to 5 minutes, until steaming.',
     'Add something fresh that day: a squeeze of lemon and chopped parsley over the beans and potatoes, not the skin.',

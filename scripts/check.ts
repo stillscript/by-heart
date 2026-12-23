@@ -14,6 +14,7 @@ for (const file of readdirSync(dir)) {
   const bad = (where: string, what: string) => errors.push(`${file} ${where}: ${what}`);
   const source = readFileSync(new URL(file, dir), 'utf8');
   if (/\d\s*°/.test(source)) bad('file', 'a temperature is typed out; use {temp:key} or heat.setF');
+  for (const [, key] of source.matchAll(/\{temp:(\w+)\}/g)) if (!(key in temps)) bad('file', `unknown {temp:${key}}`);
   if (/—/.test(source)) bad('file', 'em dash in the copy');
   if (recipe.sources.length < 3) bad('sources', 'fewer than three');
   if (recipe.tag === 'B' && !recipe.reheat?.length) bad('reheat', 'a batch dish needs reheating steps');
@@ -30,6 +31,9 @@ for (const file of readdirSync(dir)) {
     const steps = stepsFor(recipe, method, n);
     const where = `${method} for ${n}`;
     const index = (test: (s: Step) => boolean) => steps.findIndex(test);
+    const names = steps.flatMap(s => s.timers?.map(t => t.name) ?? []);
+    for (const name of new Set(names)) if (!steps.some(s => at(s.text, n).includes(`${name} timer`))) bad(where, `no step says what to do when the ${name} timer rings`);
+    if (index(s => s.kind === 'eat') !== index(s => s.kind === 'plate') + 1) bad(where, 'eating comes straight after plating');
     if (steps.filter(s => s.kind === 'taste').length < 2) bad(where, 'needs two taste steps');
     if (recipe.tag === 'B' && index(s => s.kind === 'pack') < 0) bad(where, 'needs a pack-away step');
     const oven = index(s => s.kind === 'preheat');
@@ -41,7 +45,7 @@ for (const file of readdirSync(dir)) {
     for (const s of steps) {
       const text = at(s.text, n);
       for (const [, kind, id] of text.matchAll(/\{(\w+):(\w+)\}/g)) {
-        if (kind === 'temp' ? !(id in temps) : !s.timers?.some(t => t.id === id)) bad(s.id, `unknown {${kind}:${id}}`);
+        if (kind === 'timer' && !s.timers?.some(t => t.id === id)) bad(s.id, `unknown {${kind}:${id}}`);
       }
       if (text.length > 170) bad(s.id, `text is ${text.length} characters`);
       for (const u of s.uses ?? []) if (!(at(u.g, n) > 0) || !ingredients[u.ing]?.store) bad(s.id, `${u.ing} needs grams and a store`);
