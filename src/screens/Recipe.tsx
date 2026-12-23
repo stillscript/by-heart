@@ -88,7 +88,7 @@ export function RecipePage({ recipe, onKitchen }: { recipe: Recipe; onKitchen: (
           </>
         ) : (
           <button className="primary" onClick={() => save({ cooking: { recipe: recipe.id, step: steps[0].id, at: Date.now(), servings: n, method, timers: [] } })}>
-            Start cooking<small><span className="wide">{long(minutes)}, </span>on the table about {about(Date.now() + minutes * 60000)}</small>
+            Start cooking<small><span className="wide">{long(minutes)}. </span>On the table about {about(Date.now() + minutes * 60000)}</small>
           </button>
         )}
       </footer>
