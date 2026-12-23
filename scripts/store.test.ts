@@ -11,7 +11,7 @@ assert.deepEqual(saved().cooked, []);
 
 const now = Date.now();
 const timer = { id: 'a', name: 'A', heat: 4 };
-const cooking = { recipe: 'x', step: 'dry', at: now - 60000, servings: 2 as const, method: 'oven' as const, timers: [{ ...timer, end: now - 1000 }] };
+const cooking = { recipe: 'x', step: 'dry', at: now - 60000, started: now - 9e5, servings: 2 as const, method: 'oven' as const, timers: [{ ...timer, end: now - 1000 }] };
 const v1 = { v: 1 as const, cooking, cooked: [{ recipe: 'x', at: 1, servings: 2 as const, method: 'oven' as const }], tools: { castIron: 'yes' as const }, salt: 'morton' as const };
 assert.deepEqual(migrate(v1), v1, 'version 1 loads unchanged, with a timer that finished while away still there');
 

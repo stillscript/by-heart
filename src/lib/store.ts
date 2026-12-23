@@ -5,7 +5,7 @@ import type { Method, Servings } from '../data/types.ts';
 
 export interface RunningTimer { id: string; name: string; end: number; heat: number }
 /** The step is saved by its id, so an app update that adds a step never moves your place. */
-export interface Cooking { recipe: string; step: string; /** When this step was opened */ at: number; servings: Servings; method: Method; timers: RunningTimer[]; counter?: boolean; away?: boolean }
+export interface Cooking { recipe: string; step: string; /** When this step was opened */ at: number; started: number; servings: Servings; method: Method; timers: RunningTimer[]; counter?: boolean; away?: boolean }
 export interface Cooked { recipe: string; at: number; servings: Servings; method: Method }
 export type Owned = 'yes' | 'no';
 

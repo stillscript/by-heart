@@ -33,6 +33,7 @@ export function Cook({ recipe, cooking }: { recipe: Recipe; cooking: Cooking }) 
   // A step's timers all begin at the same moment, so one tap starts them together.
   const waiting = step.timers?.filter(t => !timers.some(x => x.id === t.id)) ?? [];
   const start = () => {
+    if (!waiting.length) return;
     cook({ timers: [...timers.filter(t => !names(step, t)), ...waiting.map(t => ({ id: t.id, name: t.name, end: Date.now() + at(t.min, n) * 60000, heat: heatOf(heat) }))] });
     if (!timerNoticeSeen) setSheet('notice');
   };
@@ -48,7 +49,7 @@ export function Cook({ recipe, cooking }: { recipe: Recipe; cooking: Cooking }) 
   const line = (s: Step, text: string, live: boolean): ReactNode[] => text.split(/(\{\w+:\w+\}[.,]?|\b[A-Z][a-z ]+(?= timer\b))/).map((bit, k) => {
     const [, kind, id, stop] = bit.match(/^\{(\w+):(\w+)\}([.,]?)$/) ?? [];
     if (timerNames.has(bit)) return <b key={k}>{bit}</b>;
-    if (kind && kind !== 'timer') return <b key={k}>{token(kind, id)}{stop}</b>;
+    if (kind && kind !== 'timer') return <b key={k}>{token(kind, id, cooking.started)}{stop}</b>;
     const t = kind && s.timers?.find(x => x.id === id);
     if (!t) return bit;
     const time = `${at(t.min, n)} minutes`;
@@ -114,7 +115,7 @@ export function Cook({ recipe, cooking }: { recipe: Recipe; cooking: Cooking }) 
         <button className="next" onClick={() => (next ? go(i + 1) : finish())}>{!next ? 'Finish' : next.kind === 'eat' ? 'Eat' : 'Next'}<Icon n={next ? 'next' : 'check'} size={30} /></button>
       </nav>
 
-      <p className="unseen" role="status" key="said">{`Step ${i + 1}. ${fill(at(step.text, n).replace(/\{timer:(\w+)\}/g, (_, id) => `${at(step.timers!.find(t => t.id === id)!.min, n)} minutes`))}`}</p>
+      <p className="unseen" role="status" key="said">{`Step ${i + 1}. ${fill(at(step.text, n).replace(/\{timer:(\w+)\}/g, (_, id) => `${at(step.timers!.find(t => t.id === id)!.min, n)} minutes`), cooking.started)}`}</p>
 
       {sheet === 'help' && (
         <Sheet title="What’s happening?" button="Back to the step" onClose={() => setSheet(undefined)}>

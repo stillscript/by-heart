@@ -14,7 +14,7 @@ export const tools = {
   zester: { name: 'Fine grater', spot: 'A long strip of tiny sharp teeth.', workaround: 'Peel off thin strips of yellow skin and chop them very finely.' },
   sheet: { name: 'Rimmed baking sheet', spot: 'A flat metal pan with a low edge all the way round.', workaround: 'Use the air fryer version instead.' },
   mitts: { name: 'Oven mitts', spot: 'Thick, dry gloves or folded towels. Never damp.' },
-  trivet: { name: 'Trivets', spot: 'Heatproof pads that keep hot metal off the counter, which it can scorch or crack. You need two for a big batch.', workaround: 'Use a cool stove burner that is off, or a wooden board you are not cutting on.' },
+  trivet: { name: 'Trivets', spot: 'Heatproof pads that keep hot metal off the counter, which it can scorch or crack. You need two, one for each air fryer drawer.', workaround: 'Use a cool stove burner that is off, or a wooden board you are not cutting on.' },
   container: { name: 'Shallow lidded containers', spot: 'No deeper than about 2 inches of food.' },
   plate: { name: 'Wide dinner plate', spot: 'Plain and light if you have one.' },
   castIron: { name: 'Cast iron skillet', cookware: true, spot: 'Very heavy, black and slightly rough. Pan and handle are one solid piece. A magnet sticks.' },

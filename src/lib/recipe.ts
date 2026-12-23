@@ -50,12 +50,12 @@ export function heatOf(h?: Heat): number {
 }
 
 /** What a {kind:id} in the copy stands for, unless it is a timer. */
-export function token(kind: string, id: string): string {
+export function token(kind: string, id: string, from = Date.now()): string {
   if (kind === 'temp') return temps[id as TempKey].safe;
   if (kind === 'set') return `${id}°F`;
-  return new Date(Date.now() + Number(id) * 864e5).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+  return new Date(from + Number(id) * 864e5).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
 }
-export const fill = (s: string) => s.replace(/\{(\w+):(\w+)\}/g, (_, kind, id) => token(kind, id));
+export const fill = (s: string, from?: number) => s.replace(/\{(\w+):(\w+)\}/g, (_, kind, id) => token(kind, id, from));
 
 /** Minutes from this step until the plate is ready. 0 once it is. */
 export function minutesToPlate(steps: Step[], from: number, n: Servings): number {

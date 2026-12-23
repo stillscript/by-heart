@@ -200,9 +200,9 @@ export default {
     {
       id: 'wash', part: 'Chicken', hands: 'on', min: 3, kind: 'wash',
       text: {
-        1: 'Trash wrapper and towels. Wash board, knife, bowl in hot soapy water.\nWipe counter, faucet, handles, this phone. Hands last, 20 seconds.',
-        2: 'Trash wrapper and towels. Wash board, knife, bowl in hot soapy water.\nWipe counter, faucet, handles, this phone. Hands last, 20 seconds.',
-        4: 'Trash wrapper, towels. Hot soapy wash: board, knife, bowl, any tongs.\nWipe counter, faucet, handles, this phone. Hands last, 20 seconds.',
+        1: 'Trash wrapper and towels. Wash board, knife, bowl in hot soapy water.\nWipe counter, faucet, handles. Disinfecting wipe for this phone. Hands last, 20 seconds.',
+        2: 'Trash wrapper and towels. Wash board, knife, bowl in hot soapy water.\nWipe counter, faucet, handles. Disinfecting wipe for this phone. Hands last, 20 seconds.',
+        4: 'Trash wrapper, towels. Hot soapy wash: board, knife, bowl, any tongs.\nWipe counter, faucet, handles. Disinfecting wipe for this phone. Hands last, 20 seconds.',
       },
       tools: ['board', 'chefKnife', 'smallBowl', 'tongs'],
       why: 'Hands go last because they touch everything else.',
@@ -358,9 +358,9 @@ export default {
     {
       id: 'check-fryer', part: 'Chicken', hands: 'on', min: { 1: 3, 2: 3, 4: 18 }, method: 'fryer',
       text: {
-        1: 'Chicken timer rings: set its drawer on the trivet.\nProbe for {temp:thighs}. If low, 3 more minutes, check again.',
-        2: 'Chicken timer rings: set its drawer on the trivet.\nProbe both for {temp:thighs}. If one is low, 3 more minutes, check again.',
-        4: 'Chicken timer rings: set both drawers on trivets.\nProbe all four for {temp:thighs}. If any is low, 3 more minutes, check again.',
+        1: 'Chicken timer rings: set its drawer on the trivet.\nProbe for {temp:thighs}. If low, put the drawer back for 3 minutes, check again.',
+        2: 'Chicken timer rings: set its drawer on the trivet.\nProbe both for {temp:thighs}. If one is low, put the drawer back for 3 minutes, check again.',
+        4: 'Chicken timer rings: set both drawers on trivets.\nProbe all four for {temp:thighs}. If any is low, put both drawers back for 3 minutes, check again.',
       },
       pan: 'fryer', tools: ['thermometer', 'mitts', 'trivet'],
       heat: {
@@ -372,7 +372,7 @@ export default {
       check: { temp: 'thighs', probe: 'In from the side, thickest part of every thigh, clear of the bone.' },
       why: 'Thighs turn tender hotter than they turn safe. Never count on resting to finish them.',
       wrong: [
-        { sign: 'A thigh reads low', fix: 'Wash the probe with hot soapy water before it goes into any thigh again. Cooked thighs can come out first.' },
+        { sign: 'A thigh reads low', fix: 'Tap the Chicken timer and add 3 minutes. Wash the probe with hot soapy water before it goes into any thigh again. Cooked thighs can come out first.' },
         { sign: 'Hot enough, but the skin is soft', fix: 'Raise that drawer to the potato setting for 2 to 4 minutes and watch it.' },
         { sign: 'The number jumps very high', fix: 'You hit bone or poked through. Pull back a little and try another spot.' },
       ],
@@ -380,9 +380,9 @@ export default {
     {
       id: 'check-oven', part: 'Chicken', hands: 'on', min: { 1: 22, 2: 23, 4: 22 }, method: 'oven',
       text: {
-        1: 'Chicken timer rings: set the sheet on the stove, burners off.\nProbe for {temp:thighs}. If low, 4 more minutes, check again.',
-        2: 'Chicken timer rings: set the sheet on the stove, burners off.\nProbe both for {temp:thighs}. If low, 4 more minutes, check again.',
-        4: 'Chicken timer rings: set the sheet on the stove, burners off.\nProbe all for {temp:thighs}. If low, 4 more minutes, check again.',
+        1: 'Chicken timer rings: set the sheet on the stove, burners off.\nProbe for {temp:thighs}. If low, back in the oven for 4 minutes, check again.',
+        2: 'Chicken timer rings: set the sheet on the stove, burners off.\nProbe both for {temp:thighs}. If low, back in the oven for 4 minutes, check again.',
+        4: 'Chicken timer rings: set the sheet on the stove, burners off.\nProbe all for {temp:thighs}. If low, back in the oven for 4 minutes, check again.',
       },
       pan: 'sheet', tools: ['thermometer', 'mitts', 'trivet'],
       heat: { on: 'oven', setF: 450 },
@@ -390,7 +390,7 @@ export default {
       check: { temp: 'thighs', probe: 'In from the side, thickest part of every thigh, clear of the bone.' },
       why: 'Carry the sheet level, it holds hot fat. Never count on resting to finish chicken.',
       wrong: [
-        { sign: 'A thigh reads low', fix: 'Wash the probe with hot soapy water before it goes into any thigh again. Cooked thighs can come out first.' },
+        { sign: 'A thigh reads low', fix: 'Tap the Chicken timer and add 4 minutes. Wash the probe with hot soapy water before it goes into any thigh again. Cooked thighs can come out first.' },
         { sign: 'Hot enough, but the skin is soft', fix: 'Roast 3 to 5 more minutes and watch it. Thighs stay juicy with the extra time.' },
         { sign: 'The number jumps very high', fix: 'You hit bone or poked through. Pull back a little and try another spot.' },
       ],
@@ -442,9 +442,9 @@ export default {
     {
       id: 'dress-fryer', part: 'Beans', hands: 'on', min: 1, method: 'fryer',
       text: {
-        1: 'When the Beans timer and the Potatoes timer have both rung, turn it off.\nMitts on, set the drawers on trivets. Toss the beans in the large bowl with half the sauce.',
-        2: 'When the Beans timer and the Potatoes timer have both rung, turn it off.\nMitts on, set the drawers on trivets. Toss the beans in the large bowl with half the sauce.',
-        4: 'When the Beans timer rings, turn it off.\nMitts on, set the drawers on trivets. Toss the beans in the large bowl with half the sauce.',
+        1: 'When the Beans timer and Potatoes timer have rung, turn the air fryer off.\nMitts on, set both drawers on trivets. Toss the beans in the large bowl with half the sauce.',
+        2: 'When the Beans timer and Potatoes timer have rung, turn the air fryer off.\nMitts on, set both drawers on trivets. Toss the beans in the large bowl with half the sauce.',
+        4: 'When the Beans timer rings, turn the air fryer off.\nMitts on, set both drawers on trivets. Toss the beans in the large bowl with half the sauce.',
       },
       tools: ['bowl', 'tongs', 'mitts', 'trivet'],
       why: 'Hot beans soak up sauce. Lemon added too early turns them brown.',
@@ -479,7 +479,7 @@ export default {
       tools: ['plate', 'tongs'],
       why: 'Sauce softens crisp skin in a minute or two.',
       wrong: [
-        { sign: 'The skin has softened', fix: 'Put the chicken back in a hot drawer or the hot oven for 2 minutes, then plate it.' },
+        { sign: 'The skin has softened', fix: 'Give the chicken 2 more minutes in a hot drawer or the hot oven, then turn the heat off again and plate it.' },
         { sign: 'The plate looks crowded', fix: 'Take some potatoes off and leave the rim bare. Seconds can wait.' },
         { sign: 'It all looks brown', fix: 'Pull some beans to the front, then add the parsley and the lemon wedge.' },
       ],
@@ -488,7 +488,7 @@ export default {
       id: 'eat', part: 'Dinner', hands: 'off', min: 20, kind: 'eat',
       text: 'Sit down and eat while the skin is crisp.\nLeftovers go in the fridge within 2 hours.',
       wrong: [
-        { sign: 'The meat looks pink near the bone', fix: 'Color does not tell you. If the thermometer showed {temp:thighs} or more, it is safe. If you are not sure, check it again.' },
+        { sign: 'The meat looks pink near the bone', fix: 'Color does not tell you. If every thigh read {temp:thighs} or more, it is safe. If you did not check, or one was low, cook it until it reads {temp:thighs}.' },
         { sign: 'It needs something', fix: 'Squeeze the lemon wedge over the beans and the meat. If it still tastes flat, add a small pinch of salt.' },
       ],
     },
