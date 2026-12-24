@@ -55,7 +55,7 @@ export function Cook({ recipe, cooking }: { recipe: Dish; cooking: Cooking }) {
     const t = kind && s.timers?.find(x => x.id === id);
     if (!t) return bit;
     const time = `${at(t.min, n)} minutes`;
-    return live ? <span key={k} className="hold"><button className="time" onClick={start}>{time}</button>{stop}</span> : time + stop;
+    return live && waiting.includes(t) ? <span key={k} className="hold"><button className="time" onClick={start}>{time}</button>{stop}</span> : time + stop;
   });
   // Each action gets its own line, so the eye can come back to the right one.
   const words = (s: Step, live = true) => at(s.text, n).split('\n').map(text => <span key={text} className="line">{line(s, text, live)} </span>);

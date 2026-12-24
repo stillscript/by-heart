@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { dish, dishes, isFormula, recipes } from '../data/dishes.ts';
 import { ingredients, sections, type IngredientId } from '../data/ingredients.ts';
 import type { Dish } from '../data/types.ts';
@@ -110,6 +110,8 @@ export function UseUp() {
   const open = matches(s, dishes.filter(isFormula));
   const fridge = s.cooked.filter(c => c.left);
   const news = dishes.filter(d => d.from && fridge.some(c => c.recipe === d.from!.recipe));
+  const results = useRef<HTMLElement>(null);
+  const count = news.length + Math.min(5, found.length) + open.length;
   const name = (i: IngredientId) => ingredients[i].name.split(',')[0];
   const row = ({ d, used, missing, total }: (typeof found)[number]) => (
     <DishRow key={d.id} d={d} note={<>Uses your {used.map(i => name(i).toLowerCase()).join(', ')}. You have {total - missing.length} of {total} things.</>} />
@@ -124,9 +126,9 @@ export function UseUp() {
           const list = (Object.keys(ingredients) as IngredientId[]).filter(i => ingredients[i].kind === 'fresh' && ingredients[i].section === sec && usable.has(i));
           return list.length > 0 && <Chips key={sec} label={sec} options={list} value={s.using} show={name} onPick={using => save({ using })} />;
         })}
-        {s.using.length > 0 && <button className="plain" onClick={() => save({ using: [] })}>Clear all</button>}
+        {s.using.length > 0 && <><button className="plain" onClick={() => save({ using: [] })}>Clear all</button><button className="primary see" onClick={() => results.current?.scrollIntoView()}>See {count} dinners</button></>}
       </section>
-      <section>
+      <section ref={results}>
         {!s.using.length && !news.length && <p className="empty">Pick one or two things, and dinners that use them show up here.</p>}
         {news.length > 0 && <><h2>From portions in the fridge</h2><ul>{news.map(d => <DishRow key={d.id} d={d} />)}</ul></>}
         {found.length > 0 && <><h2>Recipes that use them</h2><ul>{found.slice(0, 5).map(row)}</ul></>}

@@ -19,6 +19,7 @@ export function Shop() {
   const left = buy.filter(w => !s.cart.includes(w.ing));
   const inCart = buy.filter(w => s.cart.includes(w.ing));
   const extras = s.extras.filter(x => !s.cart.includes(x));
+  const tonight = s.plan.find(p => p.recipe && p.date === iso());
   const storeOf = (i: IngredientId) => s.stores[i] ?? ingredients[i].store;
   const check = (x: string) => (setDone(false), save({ cart: toggle(s.cart, x) }));
 
@@ -58,6 +59,7 @@ export function Shop() {
         {buy.length + extras.length === 0 && !inCart.length ? (
           <p className="empty">{done ? 'Put away. ' : ''}{upcoming(s).some(p => p.recipe) ? 'You have everything for the meals you planned.' : 'Plan a meal and what it needs shows up here, sorted by store.'}</p>
         ) : <p className="note">For {upcoming(s).filter(p => p.recipe).length} planned {upcoming(s).filter(p => p.recipe).length === 1 ? 'meal' : 'meals'}. {left.length + extras.length} to go.</p>}
+        {done && tonight && <a className="go" href={`#/dish/${tonight.recipe}/${tonight.id}`}>Cook {dish(tonight.recipe)!.name} tonight<Icon n="next" /></a>}
         <form className="field" onSubmit={e => { e.preventDefault(); if (text.trim() && !s.extras.includes(text.trim())) save({ extras: [...s.extras, text.trim()] }); setText(''); }}>
           <input aria-label="Add something else" placeholder="Add something else" value={text} onChange={e => setText(e.target.value)} enterKeyHint="done" /><button disabled={!text.trim()}>Add</button>
         </form>

@@ -41,7 +41,7 @@ body { background: var(--plate); color: var(--ink); font-family: var(--text); li
 #root { container: app / inline-size; min-height: 100dvh; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; min-height: 48px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button:active { opacity: .7; }
-button:disabled { opacity: .3; }
+button:disabled { color: var(--soft) !important; background: none !important; cursor: default; }
 :focus-visible { outline: 3px solid var(--herb); outline-offset: 2px; }
 ul { list-style: none; padding: 0; }
 dialog { border: 0; padding: 0; max-width: none; max-height: none; background: var(--plate); color: var(--ink); }
@@ -64,7 +64,7 @@ small { font-size: .875rem; color: var(--soft); }
 .recipe { --gutter: max(var(--edge), env(safe-area-inset-left), env(safe-area-inset-right), (100cqi - 608px) / 2); }
 .recipe { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
 .recipe > section { padding: max(20px, env(safe-area-inset-top) + 8px) var(--gutter) 0; }
-.recipe > section > img { display: block; width: calc(100% + 2 * var(--gutter)); height: 36svh; object-fit: cover; margin: calc(-1 * max(20px, env(safe-area-inset-top) + 8px)) calc(-1 * var(--gutter)) 18px; }
+.recipe > section > img { display: block; width: calc(100% + 2 * var(--gutter)); height: 36svh; object-fit: cover; margin: 4px calc(-1 * var(--gutter)) 18px; }
 .recipe h1 { font: 400 1.875rem/1.1 var(--display); letter-spacing: -.01em; text-wrap: balance; margin-bottom: 12px; }
 .recipe article { padding: 0 var(--gutter); }
 .recipe h2 { font-size: 1.25rem; font-weight: 700; margin: 36px 0 6px; } .recipe h2:first-child { margin-top: 22px; }
@@ -82,7 +82,7 @@ small { font-size: .875rem; color: var(--soft); }
 .gear li { line-height: 1.2; }
 .gear .tool-pic { display: block; width: 64px; height: 64px; margin-bottom: 4px; }
 .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 12px 40px; }
-.tools li { display: flex; gap: 18px; padding: 14px 0; } .tools li > div { min-width: 0; }
+.tools li { display: flex; flex-wrap: wrap; gap: 18px; padding: 14px 0; } .tools li > div { min-width: 0; flex: 1 1 12em; }
 .tools b { font-size: 1.1875rem; font-weight: 650; }
 .tools small { display: block; font-size: 1rem; }
 .tools .instead { color: var(--ink); margin-top: 4px; }
@@ -105,9 +105,10 @@ a { color: inherit; }
 .top button { display: flex; align-items: center; gap: 4px; padding: 0 10px 0 4px; color: var(--herb); font-weight: 650; }
 .heart .icon { margin-right: 4px; } .heart[aria-pressed=true] .icon { fill: currentColor; }
 .last { background: var(--well); border-radius: 12px; padding: 10px 14px; font-size: 1.0625rem; }
-.open-macros { display: block; width: 100%; text-align: left; margin-top: 14px; }
+.open-macros { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; margin-top: 14px; }
 .macros p { color: var(--soft); }
-.macros dl { display: flex; gap: 4px 22px; align-items: baseline; }
+.open-macros .icon { color: var(--herb); }
+.macros dl { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: baseline; }
 .macros dl > div { display: flex; flex-direction: column-reverse; }
 .macros dt { color: var(--soft); } .macros dd { margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .stack { display: grid; place-items: center; align-content: center; gap: 2px; padding: 0 16px; min-width: 84px; font-size: 1rem; line-height: 1.1; }
@@ -116,7 +117,7 @@ a.primary, a.quiet { display: grid; align-content: center; text-align: center; t
 .ticks li { padding: 0; } .ticks li, .ticks button { grid-column: 1 / -1; }
 .ticks button { width: 100%; display: grid; grid-template-columns: 5.25em minmax(0, 1fr) 28px; gap: 12px; align-items: center; padding: 10px 0; text-align: left; }
 .tickbox { width: 28px; height: 28px; border: 2px solid var(--soft); border-radius: 8px; display: grid; place-items: center; flex: none; }
-[aria-checked=true] > .tickbox { background: var(--go); border-color: var(--go); color: var(--on-go); } [aria-checked=true] > span:not(.tickbox) { opacity: .55; }
+[aria-checked=true] > .tickbox { background: var(--go); border-color: var(--go); color: var(--on-go); } [aria-checked=true] > span:not(.tickbox) { color: var(--soft); text-decoration: line-through; }
 .swaps li { border-top: 1px solid var(--line); } .swaps li:first-child { border: 0; }
 .swaps button { width: 100%; display: flex; gap: 16px; align-items: center; justify-content: space-between; text-align: left; padding: 12px 0; font-size: 1.0625rem; }
 .swaps small { display: block; font-size: 1rem; }
@@ -151,26 +152,28 @@ a.primary, a.quiet { display: grid; align-content: center; text-align: center; t
 .page h2 + .note, .page h1 + .note { margin-top: 0; }
 .page .primary { margin-top: 14px; }
 .page .go + .pick { margin-top: 14px; }
+.see { position: sticky; bottom: calc(var(--bar) + 12px + env(safe-area-inset-bottom)); box-shadow: 0 0 0 12px var(--plate); }
 .empty { font-size: 1.125rem; color: var(--soft); text-wrap: pretty; margin-top: 8px; }
 .go { display: flex; align-items: center; gap: 12px; min-height: 56px; margin-top: 12px; padding: 0 14px; border-radius: 14px; background: var(--well); font-weight: 650; text-decoration: none; } .go .icon { color: var(--herb); } .go .icon:last-child { margin-left: auto; }
 .dock { position: fixed; inset: auto 0 0; z-index: 1; background: var(--plate); }
 .tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .tabs a { min-height: var(--bar); display: grid; place-items: center; align-content: center; gap: 3px; text-decoration: none; color: var(--soft); font-weight: 600; line-height: 1.1; }
 .tabs [aria-current] { color: var(--herb); font-weight: 750; }
-.resume { border-top: 1px solid var(--line); padding-top: 4px; } .resume > a { display: block; padding: 8px var(--edge); text-decoration: none; } .resume small { display: block; font-size: 1rem; } .resume .timer { min-height: 56px; }
+.resume { border-top: 1px solid var(--line); padding-top: 4px; } .resume .timers { grid-area: auto; } .resume > a { display: block; padding: 8px var(--edge); text-decoration: none; } .resume small { display: block; font-size: 1rem; } .resume .timer { min-height: 56px; }
 .told { display: flex; justify-content: space-between; align-items: center; margin: 0 12px 10px; padding: 4px 8px 4px 18px; border-radius: 14px; background: var(--ink); color: var(--plate); font-weight: 600; } .told button { padding: 0 14px; font-weight: 750; text-decoration: underline; text-underline-offset: 4px; }
 
-/* The next meal is the book's cover until there is a photo of it */
-.cover > a:first-child { display: flex; flex-direction: column; justify-content: flex-end; min-height: min(34svh, 300px); padding: 18px 20px; border-radius: 16px; background: var(--cloth); color: var(--on-cloth); text-decoration: none; }
+/* The next meal, large. Without a photo it stays quiet, so the button under it is the one green thing */
+.cover:not(.has-photo) > a:first-child { background: var(--well); color: var(--ink); }
+.cover > a:first-child { display: flex; flex-direction: column; justify-content: flex-end; min-height: min(34svh, 300px); padding: 18px 20px; border-radius: 16px; text-decoration: none; }
 .cover span { font-weight: 650; } .cover strong { font: 400 clamp(1.875rem, 8.5cqi, 2.625rem)/1.08 var(--display); margin: 4px 0 10px; text-wrap: balance; } .cover small { color: inherit; font-size: 1.0625rem; } .cover small + small { margin-top: 6px; opacity: .85; }
 .has-photo > a:first-child { padding: 0; background: none; color: var(--ink); min-height: 0; } .has-photo img { width: 100%; height: min(34svh, 340px); object-fit: cover; border-radius: 16px; margin-bottom: 12px; } .has-photo > a strong { font-size: 1.75rem; margin: 2px 0 4px; } .has-photo > a:first-child small { color: var(--soft); }
 .jobs li { margin-top: 12px; padding: 12px 16px; border-left: 4px solid var(--herb); background: var(--well); border-radius: 0 12px 12px 0; }
-.box { padding: 12px 0; border-top: 1px solid var(--line); } ul > .box:first-child { border: 0; } .box small { display: block; font-size: 1rem; }
+.box { padding: 12px 0; border-top: 1px solid var(--line); } ul > .box:first-child { border: 0; } .box small { display: block; font-size: 1rem; } .box p > a { display: block; padding: 12px 0; margin: -12px 0; text-underline-offset: 4px; }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; } .acts > :not(.primary, .quiet) { display: grid; place-items: center; min-height: 48px; padding: 0 14px; border-radius: 12px; background: var(--well); font-weight: 600; text-decoration: none; }
 .acts .primary, .acts .quiet { flex: 1 1 200px; min-height: 56px; margin: 0; font-size: 1.125rem; }
 .ahead-days > li { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 10px; border-top: 1px solid var(--line); } .ahead-days > li:first-child { border: 0; }
 .ahead-days > li > b { padding: 13px 0; } .ahead-days a, .ahead-days p { display: block; padding: 13px 0; min-height: 48px; text-decoration: none; line-height: 1.3; } .ahead-days small { display: block; font-size: 1rem; }
-.ahead-days p { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0; } .ahead-days .done { opacity: .6; } .ahead-days .add { color: var(--herb); font-weight: 600; } .ahead-days .also { padding-top: 0; }
+.ahead-days p { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 0; } .ahead-days .add { color: var(--herb); font-weight: 600; } .ahead-days .also { padding-top: 0; }
 .ideas .open { padding: 13px 0; }
 .list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid var(--line); } .list li:first-child { border: 0; }
 .list .tick { flex: 1 1 0; min-width: min(11em, 100%); min-height: 60px; padding: 9px 0; display: flex; align-items: center; gap: 14px; text-align: left; } span.tick { flex-wrap: wrap; gap: 0 12px; } .list b { font-size: 1.125rem; font-weight: 600; line-height: 1.25; } .list small { display: block; font-size: 1rem; }
@@ -183,7 +186,7 @@ a.primary, a.quiet { display: grid; align-content: center; text-align: center; t
 .shot { width: 100%; max-height: 44svh; object-fit: cover; border-radius: 16px; display: block; }
 .photo { display: grid; place-items: center; align-content: center; gap: 8px; min-height: 150px; margin-top: 12px; border: 2px dashed var(--soft); border-radius: 16px; color: var(--herb); font-weight: 650; cursor: pointer; }
 label.plain { display: flex; align-items: center; min-height: 48px; cursor: pointer; } label:has(:focus-visible) { outline: 3px solid var(--herb); outline-offset: 2px; }
-.count { display: flex; align-items: center; gap: 4px; min-height: 56px; } .count span { flex: 1; } .count button { width: 52px; border-radius: 12px; background: var(--well); font-size: 1.5rem; } .count b { min-width: 2em; text-align: center; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.count { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 56px; } .count span { flex: 1 1 6em; } .count button { flex: none; width: 52px; border-radius: 12px; background: var(--well); font-size: 1.5rem; } .count b { min-width: 2em; text-align: center; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 .numbers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 14px; } .numbers .field { display: grid; }
 .days button { width: 100%; min-height: 56px; padding: 6px 14px; border-radius: 12px; display: grid; grid-template-columns: 1fr auto; text-align: left; align-items: center; } .days span { grid-column: 1 / -1; color: var(--soft); } .days span:empty { display: none; } .days li + li { border-top: 1px solid var(--line); } .days [aria-pressed=true] { background: var(--well); outline: 2px solid var(--herb); outline-offset: -2px; }
 
@@ -195,7 +198,16 @@ label.plain { display: flex; align-items: center; min-height: 48px; cursor: poin
   .page > section:only-child { grid-column: 1 / -1; }
   .tabs { position: fixed; inset: 0 auto 0 0; width: var(--rail); grid-template-columns: 1fr; align-content: center; border: 0; border-right: 1px solid var(--line); padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--plate); } .tabs a { min-height: 76px; }
   .dock { left: var(--rail); }
+  .resume { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; } .shell .resume .timers { padding: 8px var(--edge); }
+  .kitchen nav { flex-direction: column; } .kitchen nav a { margin: 0 0 -1px; padding: 0 16px; place-items: center start; }
+  .kitchen nav a:first-child { border-radius: 12px 12px 0 0; margin: 0 0 -1px; } .kitchen nav a:last-child { border-radius: 0 0 12px 12px; }
+  .see { display: none; }
   .cover > a:first-child { min-height: min(46svh, 420px); } .cover strong { font-size: clamp(1.5rem, 4cqi, 2.625rem); } .shell:has(.resume) .page { padding-bottom: 150px; }
+}
+@media (max-height: 499px) and (min-width: 540px) {
+  .page h1 { font-size: 1.5rem; margin-bottom: 8px; } .ideas .open img { display: none; }
+  .shell .cover strong { font-size: 1.375rem; } .shell .has-photo img { height: 22svh; margin-bottom: 6px; }
+  .page fieldset.pick { gap: 6px; } .page .pick button { margin: 0; border-radius: 12px; }
 }
 @media (orientation: portrait) and (min-width: 600px) { .page { --edge: 32px; } .page h1 { font-size: 2.25rem; } }
 
@@ -299,24 +311,26 @@ label.plain { display: flex; align-items: center; min-height: 48px; cursor: poin
 .timers:not(:has(> :not(.unseen))) { display: none; }
 .timer, .timer-edit { flex: 1 1 28%; min-width: 0; border-radius: 14px; display: flex; align-items: center; gap: 10px; }
 .timer { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.15; text-align: left; padding: 6px 14px; background: none; color: var(--hot); border: 2px solid var(--hot); font-size: 1.0625rem; }
-.timer b, .timer-edit b { font-size: 1.75rem; line-height: 1.1; font-weight: 720; font-variant-numeric: tabular-nums; }
+.timer b, .timer-edit b { font-size: min(1.75rem, 7.6cqi); line-height: 1.1; font-weight: 720; font-variant-numeric: tabular-nums; }
 .timers:has(> :nth-child(4)) .timer { padding: 6px 12px; font-size: 1rem; }
 .timer small, .timer-edit small { color: inherit; font-size: max(16px, 1rem); margin-left: .5em; }
 .timer.done { background: var(--hot); color: var(--on-hot); animation: done 1s ease-in-out infinite alternate; }
 .timer-edit { flex: 1 1 100%; order: -1; background: var(--well); padding: 4px; flex-wrap: wrap; gap: 0; }
 .timer-edit p { flex: 1 0 100%; display: flex; align-items: center; gap: 12px; padding: 6px 12px; color: var(--hot); line-height: 1.15; }
-.timer-edit button { padding: 0 14px; min-width: 64px; font-weight: 700; flex: 1 0 auto; display: grid; place-items: center; }
+.timer-edit button { margin: 3px; border-radius: 10px; background: var(--plate); padding: 0 14px; min-width: 64px; font-weight: 700; flex: 1 0 auto; display: grid; place-items: center; }
 
 .cook-nav { grid-area: nav; display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px; padding: 8px var(--edge) 12px; border-top: 1px solid var(--line); }
 .cook-nav button { border-radius: 14px; min-height: 72px; display: flex; align-items: center; justify-content: center; }
 .prev, .oops { background: var(--well); }
-.oops { font-size: min(1.0625rem, 6cqi); line-height: 1.15; font-weight: 600; padding: 0 10px; }
+.oops { font-size: min(1.0625rem, 4.6cqi); line-height: 1.15; font-weight: 600; padding: 0 10px; }
 .next { background: var(--go); color: var(--on-go); font-size: min(1.625rem, 8cqi); font-weight: 700; gap: 6px; }
 
 .sheet { margin: auto auto 0; width: min(100%, 640px); max-height: 88dvh; border-radius: 22px 22px 0 0; overflow-y: auto; }
 .sheet::backdrop { background: rgb(0 0 0 / .5); }
 .sheet > div { padding: 26px 20px max(20px, env(safe-area-inset-bottom)); }
-.sheet h2 { font-size: 1.5rem; outline: 0; } .sheet p { font-size: 1.1875rem; margin: 12px 0; } .sheet p + button { margin-top: 12px; }
+/* The way out is always in reach, however long the panel is */
+.sheet > div > button:last-child { position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); box-shadow: 0 0 0 12px var(--plate); }
+.sheet h2, .recipe .sheet h2 { font-size: 1.5rem; outline: 0; margin: 0; } .sheet p { font-size: 1.1875rem; margin: 12px 0; } .sheet p + button { margin-top: 12px; }
 .sheet dl { margin: 12px 0 24px; }
 .sheet dl > div { padding: 14px 0; border-top: 1px solid var(--line); }
 .sheet dl > div:first-child { border: 0; }
@@ -334,6 +348,7 @@ label.plain { display: flex; align-items: center; min-height: 48px; cursor: poin
   .check p { order: -1; margin: 0 0 10px; }
   .cook-page:has(.check) .part { display: none; } .cook-page:has(.check) h1 { margin-top: 0; }
   .cook .timer { padding-inline: 8px; }
+  .recipe > section > img { height: 20svh; } .recipe > section > img ~ .lede { display: none; }
 }
 
 /* Closed, on its side: the step has the whole left side, and every control sits in a rail for the right thumb */
@@ -345,14 +360,15 @@ label.plain { display: flex; align-items: center; min-height: 48px; cursor: poin
   .say h1 { margin-top: 0; }
   .cook-nav { display: contents; }
   .cook-nav button { min-height: 64px; margin: 0 8px 8px; }
-  .next { grid-area: next; } .cook-nav .prev { grid-area: prev; margin-right: 0; } .oops { grid-area: oops; font-size: 1rem; }
+  .next { grid-area: next; } .cook-nav .prev { grid-area: prev; margin-right: 0; } .oops { grid-area: oops; font-size: min(1rem, 19px); }
+  .eat .dish { font-size: min(2.5rem, 8cqi); }
   .cook .timers { flex-flow: column nowrap; border-left: 1px solid var(--line); padding: 0 8px 8px; overflow: hidden auto; max-height: calc(100dvh - 200px); }
   .cook :is(.timer, .timer-edit, .start) { flex: none; } .cook .timers .timer { padding: 0 12px; }
   .start { padding: 6px 10px; gap: 8px; font-size: 1.125rem; line-height: 1.1; } .start .icon { display: none; }
   .cook .timer-edit { display: grid; grid-template-columns: 1fr 1fr; } .timer-edit p { grid-column: 1 / -1; } .timer-edit button { padding: 0 4px; line-height: 1.1; }
   .cook .timers:has(.timer-edit) .timer { display: none; }
   .recipe > section { padding: max(14px, env(safe-area-inset-top)) 20px 0 max(20px, env(safe-area-inset-left)); }
-  .recipe > section > img, .lede { display: none; } .recipe > section > .note { line-height: 1.3; }
+  .recipe > section > img, .recipe .lede, .recipe .macros p { display: none; } .recipe .open-macros { margin-top: 8px; } .recipe .open-macros .icon { display: none; } .recipe .macros dl { gap: 4px 14px; } .recipe > section > .note { line-height: 1.3; }
   .recipe h1 { font-size: 1.3rem; }
   .recipe .choices { flex-direction: column; gap: 8px; margin: 0; }
   .recipe .choices .pick { flex-wrap: nowrap; align-items: center; } .recipe .choices legend { float: left; width: 4.4em; margin: 0; } .recipe .choices button { min-width: 46px; padding: 0 11px; }
@@ -406,6 +422,10 @@ label.plain { display: flex; align-items: center; min-height: 48px; cursor: poin
 }
 
 @media (min-width: 600px) and (min-height: 500px) and (orientation: portrait) {
+  .more { transform: translateY(18px); }
+  .range { grid-template-columns: 116px 1fr; } .station b { font-size: 1.75rem; } :is(.counter, .bench:has(.uses, .check)) .range { grid-template-columns: 88px 1fr; gap: 12px; }
+  .cook:has(.timers > :not(.unseen)) .cook-page { gap: 4px; } .cook:has(.timers > :not(.unseen)) .say { gap: 10px; }
+  .cook:has(.timers > :not(.unseen)) .why summary { margin-block: -10px; }
   .bench:has(.check) { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
   .bench:is(:has(.check), :has(.station):has(.uses)) .ahead { display: none; }
   .cook:not(.counter) .bench:has(.station):has(.uses) { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
@@ -416,7 +436,7 @@ label.plain { display: flex; align-items: center; min-height: 48px; cursor: poin
   .bench:has(.check) .drawer { padding-bottom: 10px; } .bench:has(.check) .drawer::after { display: none; }
   .counter .bench:has(.check) { display: flex; gap: 12px; } .counter .check dl { gap: 16px; } .counter .check dd { font-size: 1.5rem; } .counter .check p { margin-top: 8px; }
   .counter .bench:has(.check) .drawer { padding: 6px 12px; } .counter .bench:has(.check) .drawer::after { display: none; }
-  .bench { padding-bottom: 12px; }
+  .bench { padding-bottom: 12px; } .cook:has(.timers > :not(.unseen)) .bench { padding-top: 12px; }
   .recipe { --edge: 32px; }
 }
 
@@ -430,7 +450,8 @@ label.plain { display: flex; align-items: center; min-height: 48px; cursor: poin
   .cook-bar { padding: 4px 0; margin-left: -20px; }
   .cook-page:not(:has(.bench > :not(.ahead))) { --step: clamp(38px, 4.4cqi, 60px); }
   .ahead { margin-top: auto; }
-  .bench:has(.check) .ahead { display: none; }
+  .bench:has(.check) .ahead, .cook:has(.start, .timer) .ahead { display: none; }
+  .oops { font-size: min(1.1875rem, 2.1cqi); padding: 0 4px; } .cook .timer { font-size: min(1.25rem, 2.2cqi); } .cook .timer b { font-size: min(2.125rem, 3.6cqi); }
   .cook-page { display: contents; }
   .stand, .more { display: none; }
   .eat .dish { font-size: clamp(3rem, 5.6cqi, 6rem); }
@@ -454,6 +475,7 @@ label.plain { display: flex; align-items: center; min-height: 48px; cursor: poin
     padding-inline: 0;
   }
   .counter .cook-page { display: contents; } .counter .more { display: none; }
+  .counter .cue { font-size: 1.25rem; }
   .counter .cook-bar { margin: 0; padding: 4px 16px; }
   .counter .say { grid-area: say; overflow-y: auto; padding: 0 var(--edge); gap: 14px; }
   .counter .bench { grid-area: bench; overflow-y: auto; border: 0; padding: 4px 16px 4px var(--edge); }

@@ -28,7 +28,7 @@ export default {
         { ing: 'blackPepper', g: { 1: 0.3, 2: 0.6, 4: 1.15 } },
       ],
       why: 'Hands that touched raw fish should never touch a jar.',
-      wrong: [{ sign: 'You only have table salt', fix: 'Set your brand in My kitchen. Table salt is much stronger by the spoonful, so the amount changes.' }],
+      wrong: [{ sign: 'You only have table salt', fix: 'Set your brand in Kitchen, Settings. Table salt is much stronger by the spoonful, so the amount changes.' }],
     },
     {
       id: 'dry', part: 'Salmon', hands: 'on', raw: true, min: { 1: 2, 2: 3, 4: 5 },

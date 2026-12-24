@@ -5,7 +5,7 @@ import { dish } from './data/dishes.ts';
 import { ignoreDoubleTaps, installed, startOffline, unlockSound } from './lib/device.ts';
 import { startNav, useRoute } from './lib/nav.ts';
 import { stepsFor } from './lib/recipe.ts';
-import { useSaved } from './lib/store.ts';
+import { cook, useSaved } from './lib/store.ts';
 import { Cook } from './screens/Cook.tsx';
 import { Install } from './screens/Install.tsx';
 import { Kitchen } from './screens/Kitchen.tsx';
@@ -34,7 +34,7 @@ function App() {
         <Told />
         {cooking && now && (
           <div className="resume">
-            <a href={`#/dish/${now.id}`}><b>{now.name}</b><small>Step {Math.max(0, stepsFor(now, cooking).findIndex(s => s.id === cooking.step)) + 1}. Go back to it</small></a>
+            <a href="#/cook" onClick={() => cook({ away: false })}><b>{now.name}</b><small>Step {Math.max(0, stepsFor(now, cooking).findIndex(s => s.id === cooking.step)) + 1}. Go back to it</small></a>
             <Timers timers={cooking.timers} />
           </div>
         )}

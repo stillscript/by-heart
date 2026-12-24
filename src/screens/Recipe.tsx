@@ -74,7 +74,7 @@ export function RecipePage({ d, extra }: { d: Dish; extra?: string }) {
             {d.methods.length > 1 && <Pick label="Cook in" value={c.method} options={d.methods} show={m => METHOD[m]} onPick={method => set({ method })} />}
           </div>
         )}
-        <button className="open-macros" onClick={() => setSheet('worked')} aria-label="Per serving. How this is worked out"><Macros n={per} note="Per serving, about" /></button>
+        <button className="open-macros" onClick={() => setSheet('worked')} aria-label="Per serving. How this is worked out"><Macros n={per} note="Per serving, about" /><Icon n="next" /></button>
         <footer>
           {cooking ? (
             <>
@@ -185,8 +185,8 @@ export function RecipePage({ d, extra }: { d: Dish; extra?: string }) {
       )}
       {sheet === 'worked' && (
         <Sheet title="Per serving" button="Close" onClose={() => setSheet(undefined)}>
-          <p>Added up from the weight of every ingredient and USDA values. It counts all the oil, butter and skin, and leaves out bones. Real food varies, so treat it as close, not exact.</p>
           <ul className="plainlist nums">{nutrients.map(k => <li key={k}><span>{NAMES[k]}</span><b>{per[k] === null ? 'Not known' : `${Math.round(per[k])}${k === 'kcal' || k === 'sodium' ? '' : ' g'}`}</b></li>)}</ul>
+          <p>Added up from the weight of every ingredient and USDA values. It counts all the oil, butter and skin, and leaves out bones. Real food varies, so treat it as close, not exact.</p>
         </Sheet>
       )}
     </main>

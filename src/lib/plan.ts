@@ -23,7 +23,7 @@ export const macros = (d: Dish, c: Choice) => nutrition(d, c, dish);
 /** The one grey line under a dish, the same everywhere. */
 export function facts(d: Dish, c: Choice) {
   const n = macros(d, c);
-  return `${long(minutes(d, c))}, about ${Math.round(n.kcal! / 10) * 10} kcal, ${Math.round(n.p!)} g protein`;
+  return `${long(minutes(d, c))}, ${Math.round(n.kcal! / 10) * 10} kcal, ${Math.round(n.p!)} g protein`.replace(/(?<!,) /g, '\u00a0');
 }
 
 /** Pans many kitchens lack. A cast iron pan and a steel one stand in for each other. */

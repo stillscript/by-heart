@@ -40,14 +40,13 @@ export function Week() {
                 const past = between(iso(c.since ?? c.at), today) > 4;
                 return (
                   <li key={c.id} className="box">
-                    <p><b>{dish(c.recipe)?.name}</b><small>{c.left} {c.left === 1 ? 'portion' : 'portions'} in the fridge. {past ? 'Past 4 days, so throw it out.' : by <= today ? 'Eat it today.' : `Eat by ${dayName(by).toLowerCase() === 'tomorrow' ? 'tomorrow' : dayName(by)}.`}</small></p>
+                    <p><a href={`#/meal/${c.id}`}><b>{dish(c.recipe)?.name}</b></a><small>{c.left} {c.left === 1 ? 'portion' : 'portions'} in the fridge. {past ? 'Past 4 days, so throw it out.' : by <= today ? 'Eat it today.' : `Eat by ${dayName(by).toLowerCase() === 'tomorrow' ? 'tomorrow' : dayName(by)}.`}</small></p>
                     <div className="acts">
                       {past ? <button onClick={() => edit('cooked', c.id, { left: 0 })}>Thrown out</button> : (
                         <>
                           <button onClick={() => edit('cooked', c.id, { left: c.left! - 1 })}>Ate one</button>
                           {!c.since && <button onClick={() => edit('cooked', c.id, { left: c.left! - 1, frozen: (c.frozen ?? 0) + 1 })}>Froze one</button>}
                           {dishes.some(d => d.from?.recipe === c.recipe) && <a href={`#/dish/${c.recipe}/new`}>Make it new</a>}
-                          <a href={`#/meal/${c.id}`}>Details</a>
                         </>
                       )}
                     </div>
@@ -111,7 +110,7 @@ function Day({ date }: { date: string }) {
       <div>
         {done.map(c => <a key={c.id} className="done" href={`#/meal/${c.id}`}>{dish(c.recipe)?.name}<small>Cooked</small></a>)}
         {meals.map(p => <Meal key={p.id} p={p} />)}
-        <a className={meals.length ? 'add also' : 'add'} href={`#/pick/${date}`} aria-label={`Choose a meal for ${name}`}>{meals.length ? 'Add' : 'Choose a meal'}</a>
+        <a className={meals.length ? 'add also' : 'add'} href={`#/pick/${date}`} aria-label={meals.length ? `Add a meal for ${name}` : `Choose a meal for ${name}`}>{meals.length ? 'Add' : 'Choose a meal'}</a>
       </div>
     </li>
   );
