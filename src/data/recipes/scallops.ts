@@ -83,7 +83,7 @@ export default {
     // Brown butter is made early and calmly, not at the last minute.
     {
       id: 'brown', part: 'Brown butter', hands: 'on', min: { 1: 5, 2: 6, 4: 8 },
-      short: 'Small bowl ready. Swirl the butter until the specks are hazelnut brown, then pour at once.',
+      short: 'Small ceramic or metal bowl ready. Swirl the butter until the specks are hazelnut brown, then pour at once.',
       text: 'Put a small ceramic or metal bowl by the stove.\nMelt the butter, swirling all the time. When the specks are brown and smell of toasted nuts, pour it all out at once.',
       pan: 'saucepan', tools: ['smallBowl', 'mitts'],
       heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames about half an inch tall, under the base only' },
@@ -263,7 +263,7 @@ export default {
     },
     {
       id: 'season', part: 'Scallops', hands: 'on', raw: true, min: { 1: 2, 2: 3, 4: 4 },
-      short: 'Fresh towels, blot very dry. Salt lightly, both flat sides.',
+      short: 'Fresh towels, blot very dry. Salt lightly, both flat sides. Wash hands, 20 seconds.',
       text: 'Take the scallops out. Blot every side very dry with fresh paper towels.\nSprinkle the salt lightly over both flat sides. Then wash your hands for 20 seconds.',
       tools: ['plate'],
       uses: [{ ing: 'kosherSalt', g: { 1: 0.35, 2: 0.7, 4: 1.4 } }],
@@ -305,13 +305,13 @@ export default {
       why: 'Clockwise means you turn them in the same order, so each gets the same time.',
       wrong: [
         { sign: 'No sizzle on the first one', fix: 'Lift it out, wait 1 minute for the pan to heat, and start again.' },
-        { sign: 'Liquid pools in the pan', fix: 'They were wet or crowded. Tip the liquid out, turn the flame up a little, and leave them until it is dry and sizzling again.' },
+        { sign: 'Liquid pools in the pan', fix: 'They were wet or crowded. Burner off. Soak it up with a thick wad of paper towel held in the tongs, then light the burner again and leave them until they sizzle.' },
         { sign: 'Oil spits at you', fix: 'Step back and lay a sheet of foil loosely over the pan, with gaps for steam.' },
       ],
     },
     {
       id: 'turn-sear', part: 'Scallops', hands: 'on', min: 2, method: 'sear',
-      short: 'First side timer: turn in order, {timer:secondSide}. Second side timer: check, then out.',
+      short: 'First side timer: turn in order, {timer:secondSide}. Second side timer: {temp:shellfish}. Clean plate.',
       text: 'First side timer rings: turn in the same order, {timer:secondSide} more.\nSecond side timer rings: done means {temp:shellfish}. Spatula, clean plate.',
       pan: 'stainless', tools: ['tongs', 'fishSpatula', 'plate'],
       heat: { on: 'burner', burner: 'front-right', level: 'medium-high', flame: 'Flames just reaching the edge of the pan' },
@@ -327,8 +327,8 @@ export default {
     },
     {
       id: 'rounds-sear-two', part: 'Scallops', hands: 'on', min: 6, method: 'sear', servings: [2],
-      short: 'Wipe the pan. Oil, last 6. Turn timer: turn. Round timer: check, then out.',
-      text: 'Wipe the pan with a paper towel held in tongs. Add the oil and the last 6.\nTurn timer rings in {timer:turn}: turn them. Round timer rings: check, then onto the plate.',
+      short: 'Burner off, wipe the pan. Burner on, oil, last 6. Turn timer: turn. Round timer: check, then out.',
+      text: 'Burner off. Wipe the pan with paper towel in tongs. Burner on, oil, last 6.\nTurn timer rings in {timer:turn}: turn them. Round timer rings: check, then onto the plate.',
       pan: 'stainless', tools: ['tongs', 'fishSpatula', 'plate'],
       heat: { on: 'burner', burner: 'front-right', level: 'medium-high', flame: 'Flames just reaching the edge of the pan' },
       cue: 'The oil shimmers before they go in, and you hear the same sharp sizzle.',
@@ -343,8 +343,8 @@ export default {
     },
     {
       id: 'rounds-sear-four', part: 'Scallops', hands: 'on', min: 12, method: 'sear', servings: [4],
-      short: 'Two more rounds of 8. Wipe, half the oil each. Turn timer: turn. Round timer: check, out.',
-      text: 'Two more rounds of 8. Each time, wipe the pan and add half the oil.\nTurn timer rings in {timer:turnFour}: turn them. Round timer rings: check, then onto the plate.',
+      short: 'Two more rounds of 8. Burner off to wipe, half the oil. Turn timer: turn. Round timer: check, out.',
+      text: 'Two more rounds of 8. Each: burner off, wipe, burner on, half the oil.\nTurn timer rings in {timer:turnFour}: turn them. Round timer rings: check, then onto the plate.',
       pan: 'stainless', tools: ['tongs', 'fishSpatula', 'plate'],
       heat: { on: 'burner', burner: 'front-right', level: 'medium-high', flame: 'Flames just reaching the edge of the pan' },
       cue: 'The oil shimmers before they go in, and you hear the same sharp sizzle.',
@@ -388,13 +388,13 @@ export default {
       why: 'Clockwise means you turn them in the same order, so each gets the same time.',
       wrong: [
         { sign: 'Almost no sizzle', fix: 'The pan is too cool. Leave them still and give this side 1 more minute.' },
-        { sign: 'Liquid pools in the pan', fix: 'Tip it out and carry on. Nothing browns in a puddle.' },
+        { sign: 'Liquid pools in the pan', fix: 'Burner off. Soak it up with a thick wad of paper towel held in the tongs, then light the burner again. Nothing browns in a puddle.' },
         { sign: 'Your tongs have metal tips', fix: 'Use them only to hold the scallop, and do not let them scrape. Turn with a rubber spatula.' },
       ],
     },
     {
       id: 'turn-nonstick', part: 'Scallops', hands: 'on', min: 3, method: 'nonstick',
-      short: 'First side timer: butter in, turn in order, {timer:secondNonstick}. Second side timer: check, out.',
+      short: 'First side timer: butter, turn, {timer:secondNonstick}. Second side timer: {temp:shellfish}. Clean plate.',
       text: {
         1: 'First side timer rings: butter in, turn them in order, {timer:secondNonstick} more.\nSecond side timer rings: done means {temp:shellfish}. Spatula, clean plate.',
         2: 'First side timer rings: half the butter in, turn in order, {timer:secondNonstick} more.\nSecond side timer rings: done means {temp:shellfish}. Spatula, clean plate.',
@@ -415,11 +415,11 @@ export default {
     },
     {
       id: 'rounds-nonstick', part: 'Scallops', hands: 'on', min: { 1: 7, 2: 7, 4: 20 }, method: 'nonstick', servings: [2, 4],
-      short: { 1: '', 2: 'Wipe, oil, last 6. Turn timer: rest of the butter, turn. Round timer: check, out.', 4: 'Three more rounds of 6: wipe, oil. Turn timer: butter, turn. Round timer: check, out.' },
+      short: { 1: '', 2: 'Burner off to wipe. Oil, last 6. Turn timer: rest of the butter, turn. Round timer: check, out.', 4: 'Three more rounds of 6: burner off to wipe, oil. Turn timer: butter, turn. Round timer: check, out.' },
       text: {
-        1: 'Wipe the pan, then cook the rest the same way.\nTurn timer rings in {timer:turnNonstick}: turn them. Round timer rings: check, then onto the plate.',
-        2: 'Wipe the pan. Add the oil and the last 6.\nTurn timer rings in {timer:turnNonstick}: rest of the butter in, turn them. Round timer rings: check, then onto the plate.',
-        4: 'Three more rounds of 6. Wipe, add a third of the oil.\nTurn timer rings in {timer:turnNonstick}: butter in, turn them. Round timer rings: check, then onto the plate.',
+        1: 'Burner off, wipe, then cook the rest the same way.\nTurn timer rings in {timer:turnNonstick}: turn them. Round timer rings: check, then onto the plate.',
+        2: 'Burner off, wipe. Burner on, oil, last 6.\nTurn timer rings in {timer:turnNonstick}: rest of the butter in, turn. Round timer rings: check, then onto the plate.',
+        4: 'Three more rounds of 6. Each: burner off, wipe, burner on, ⅓ of the oil.\nTurn timer rings in {timer:turnNonstick}: butter in, turn. Round timer: check, onto the plate.',
       },
       pan: 'nonstick', tools: ['tongs', 'spatula', 'plate'],
       heat: { on: 'burner', burner: 'front-right', level: 'medium', flame: 'Flames about half an inch tall, well inside the edge of the pan' },

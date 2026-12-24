@@ -275,9 +275,9 @@ export default {
 
     // Gravy while it rests. The sheet slopes, so nobody has to pour hot fat.
     {
-      id: 'slope', part: 'Gravy', hands: 'on', min: 2,
-      short: 'Onions to a plate. Both trivets under one short end, dry towel under the other.',
-      text: 'Move the onions to a plate with the spatula.\nMitts on: put a thick, dry, folded towel under one short end of the sheet, and both trivets, stacked, under the other.',
+      id: 'slope', part: 'Gravy', hands: 'on', min: 6,
+      short: 'Onions to a plate. Wait 5 minutes, hot fat. Both trivets under one short end, dry towel under the other.',
+      text: 'Move the onions to a plate with the spatula. Wait 5 minutes, the fat is very hot.\nMitts on: thick, dry towel under one short end, both trivets, stacked, under the other.',
       pan: 'sheet', tools: ['fishSpatula', 'plate', 'mitts', 'trivet'],
       why: 'The juices collect at the low end, so you never have to pour hot fat.',
       wrong: [
@@ -507,7 +507,7 @@ export default {
     { out: 'thyme', in: 'rosemary', ratio: 1, note: 'One sprig is enough. It tastes stronger and more like pine.', text: { gravy: 'Add the juice and stock a splash at a time, whisking smooth each time. Add the rosemary.\nBubble for 3 to 4 minutes. Turn the heat off and pull out the rosemary.' } },
     { out: 'honey', in: 'brownSugar', ratio: 0.8, note: 'A darker, more caramel taste.', text: { 'carrots-steam': 'Add stock, butter, sugar and salt to the carrots. Heat on the front left burner until it bubbles, about 3 minutes.\nPut the lid on for {timer:carrots}.' } },
   ],
-  freeze: 'Freeze one or two portions of meat today, flat in a bag with the gravy poured over so it stays moist. Keep the carrots in the fridge, because they turn soft in the freezer.',
+  freeze: 'Freeze one or two portions of meat today, flat in a bag with the gravy poured over so it stays moist. Keep the carrots in the fridge, because they turn soft in the freezer. Thaw overnight in the fridge.',
   plating: [
     'Breast slices in a fan, skin up.',
     'Drumstick or thigh leaning on them.',

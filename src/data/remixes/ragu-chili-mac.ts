@@ -107,8 +107,8 @@ export default {
     },
     {
       id: 'check', part: 'Skillet', hands: 'on', min: 2,
-      short: 'Pasta timer: bite a piece, then probe the middle: {temp:leftovers}.',
-      text: 'Pasta timer rings: cool one piece and bite it. It should be tender with a little firmness.\nPile it up and probe the middle: {temp:leftovers}.',
+      short: 'Pasta timer: probe the middle for {temp:leftovers}, then cool a piece and bite it.',
+      text: 'Pasta timer rings: pile it up and probe the middle: {temp:leftovers}.\nThen cool one piece and bite it. It should be tender with a little firmness.',
       pan: 'skillet', tools: ['thermometer', 'woodenSpoon'],
       heat: { on: 'burner', burner: 'front-right', level: 'medium', flame: 'Flames about halfway to the edge of the pan' },
       cue: 'It bubbles all over, and the spoon leaves a trail that closes slowly.',

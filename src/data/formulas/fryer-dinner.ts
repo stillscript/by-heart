@@ -10,25 +10,25 @@ interface Protein {
 const PROTEIN = {
   bonelessThighs: {
     name: 'chicken', it: 'it', timer: 'Chicken', g: 150, cut: 'whole thighs, patted dry', setF: 400, min: { 1: 14, 2: 15 }, oil: 2.25, salt: 1.4,
-    prep: 'Pat the chicken dry. Do not rinse it. Rub on the oil and spices, both sides.', quick: 'Dry the chicken, rub with oil and spices.', halfway: 'turn the chicken over',
+    prep: 'Pat the chicken dry. Do not rinse it. Rub the spice oil on both sides.', quick: 'Dry the chicken, rub with the spice oil.', halfway: 'turn the chicken over',
     probe: { temp: 'thighs', probe: 'In from the side, into the thickest part of every thigh.' }, done: 'probe every thigh for {temp:thighs}', more: 3,
     wash: 'board, bowls, counter, faucet, handles and phone', cue: 'Deep brown edges, and the juice sizzles in the drawer.', wrong: { sign: 'The thighs are folded up', fix: 'Open them out flat, so they are one even thickness.' },
   },
   chickenBreast: {
     name: 'chicken', it: 'it', timer: 'Chicken', g: 160, cut: 'pressed to an even ¾ inch', setF: 400, min: { 1: 11, 2: 12 }, oil: 4.5, salt: 1.4,
-    prep: 'Pat the chicken dry, do not rinse it. Press the thick end down to ¾ inch. Rub on the oil and spices.', quick: 'Dry the chicken, press it to ¾ inch, rub with oil and spices.', halfway: 'turn the chicken over',
+    prep: 'Pat the chicken dry, do not rinse it. Press the thick end down to ¾ inch. Rub on the spice oil.', quick: 'Dry the chicken, press it to ¾ inch, rub with the spice oil.', halfway: 'turn the chicken over',
     probe: { temp: 'poultry', probe: 'In from the side, into the thickest part of every piece.' }, done: 'probe every piece for {temp:poultry}', more: 2,
-    wash: 'board, bowls, counter, faucet, handles and phone', cue: 'Golden outside, and it springs back when pressed.', wrong: { sign: 'The breast is huge', fix: 'Lay it flat and cut it in half through the side, like opening a book. Thin pieces cook evenly.' },
+    wash: 'board, knife, bowls, counter, faucet, handles and phone', cue: 'Golden outside, and it springs back when pressed.', wrong: { sign: 'The breast is huge', fix: 'Lay it flat and cut it in half through the side, like opening a book. Thin pieces cook evenly.' },
   },
   salmon: {
     name: 'salmon', it: 'it', timer: 'Salmon', g: 170, cut: '1 fillet each, skin on', setF: 400, min: { 1: 8, 2: 9 }, oil: 2.25, salt: 1.4,
-    prep: 'Pat the salmon dry. Rub the oil and spices over the top and sides. The skin goes down.', quick: 'Dry the salmon, oil and spices on top. Skin down.',
+    prep: 'Pat the salmon dry. Rub the spice oil over the top and sides. The skin goes down.', quick: 'Dry the salmon, spice oil on top. Skin down.',
     probe: { temp: 'fish', probe: 'Into the thickest part, from the side, without touching the skin.' }, done: '', more: 2,
     wash: 'board, bowls, counter and faucet', cue: 'The top is browned, and the fish separates into flakes when you press it.', wrong: { sign: 'You feel a bone', fix: 'Pull it out with your fingertips or clean tweezers, in the direction it points.' },
   },
   porkChop: {
     name: 'pork', it: 'it', timer: 'Pork', g: 170, cut: '1 chop each, about 1 inch thick', setF: 400, min: { 1: 11, 2: 12 }, oil: 4.5, salt: 1.4,
-    prep: 'Pat the pork dry. Rub the oil and spices all over, the edges too.', quick: 'Dry the pork, rub with oil and spices.', halfway: 'turn the pork over', rest: true,
+    prep: 'Pat the pork dry. Rub the spice oil all over, the edges too.', quick: 'Dry the pork, rub with the spice oil.', halfway: 'turn the pork over', rest: true,
     probe: { temp: 'whole', probe: 'In from the side, to the middle of every chop. Then it rests 3 minutes.' }, done: 'probe every chop for {temp:whole}', more: 2,
     wash: 'board, bowls, counter and faucet', cue: 'Browned on top, and firm but springy when pressed.', wrong: { sign: 'The chop is much thinner than 1 inch', fix: 'Start checking it 4 minutes sooner. Thin chops dry out fast.' },
   },
@@ -80,6 +80,8 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 function make(picks: Picks) {
   const pid = pick<keyof typeof PROTEIN>(picks, 'protein', 'bonelessThighs')[0];
   const p: Protein = PROTEIN[pid];
+  // Raw hands never reach for the bottle, so the oil goes in with the spices.
+  const early = !!p.wash && p.oil > 0;
   const ids = pick<keyof typeof VEG>(picks, 'vegetables', 'broccoli');
   const share = ids.length > 1 ? 0.5 : 1;
   const veg = ids.map(ing => ({ ing, ...(VEG[ing] as Veg) })).map(v => ({ ...v, g: v.g * share })).sort((a, b) => b.min - a.min);
@@ -180,9 +182,9 @@ function make(picks: Picks) {
     },
     {
       id: 'spice', part: 'Spices', hands: 'on', min: 1, pan: 'fryer', tools: ['smallBowl', 'spoons', 'trivet'],
-      short: `Mix the spices. Put the left drawer on the trivet, air fryer off.`,
-      text: `Mix the ${p.salt ? 'salt, ' : ''}paprika${p.salt ? '' : ' and'}${p.salt ? ' and' : ''} pepper in the small bowl.\nWith the air fryer off, set the left drawer on the trivet by the board.`,
-      uses: [...(p.salt ? [{ ing: 'kosherSalt' as const, g: by(p.salt) }] : []), { ing: 'smokedPaprika', g: by(1.15) }, { ing: 'blackPepper', g: by(0.3) }],
+      short: `Mix the spices${early ? ' and oil' : ''}. Put the left drawer on the trivet, air fryer off.`,
+      text: `Mix the ${early ? 'oil, ' : ''}${p.salt ? 'salt, ' : ''}paprika${p.salt ? '' : ' and'}${p.salt ? ' and' : ''} pepper in the small bowl.\nWith the air fryer off, set the left drawer on the trivet by the board.`,
+      uses: [...(p.salt ? [{ ing: 'kosherSalt' as const, g: by(p.salt) }] : []), { ing: 'smokedPaprika', g: by(1.15) }, { ing: 'blackPepper', g: by(0.3) }, ...(early ? [{ ing: 'neutralOil' as const, g: by(p.oil) }] : [])],
       why: p.wash ? 'Hands that touched raw meat should never touch a jar or a handle.' : 'Mixed first, the spices spread evenly.',
       wrong: [{ sign: 'The metal rack is not in the drawer', fix: 'Put it in now. Food sitting in its own fat goes soft underneath.' }],
     },
@@ -190,7 +192,7 @@ function make(picks: Picks) {
       id: 'protein', part: p.timer, hands: 'on', min: pid === 'tofu' ? 4 : { 1: 2, 2: 3 }, ...(p.wash ? { raw: true as const } : {}), pan: 'fryer', tools: ['board', ...(pid === 'tofu' || pid === 'italianSausage' ? ['chefKnife' as const] : [])],
       short: `${p.quick} Into the drawer, space between.`,
       text: `${p.prep}\n${pid === 'tofu' ? 'Spread it in the left drawer in one layer' : `Lay ${p.it} in the left drawer with space between`}.`,
-      uses: [{ ing: pid, g: by(p.g), cut: p.cut, ...(pid === 'italianSausage' ? { eaten: 0.92 } : {}) }, ...(p.oil ? [{ ing: 'neutralOil' as const, g: by(p.oil) }] : []), ...(pid === 'tofu' ? [{ ing: 'cornstarch' as const, g: by(5.4) }] : [])],
+      uses: [{ ing: pid, g: by(p.g), cut: p.cut, ...(pid === 'italianSausage' ? { eaten: 0.92 } : {}) }, ...(p.oil && !early ? [{ ing: 'neutralOil' as const, g: by(p.oil) }] : []), ...(pid === 'tofu' ? [{ ing: 'cornstarch' as const, g: by(5.4) }] : [])],
       why: 'Dry outsides brown. Wet ones steam.',
       wrong: [p.wrong, ...(p.wash ? [{ sign: 'It smells sour or feels slimy', fix: 'Throw it away. Cooking will not make it safe. Use tofu or eggs tonight.' }] : [])],
     },
@@ -205,10 +207,10 @@ function make(picks: Picks) {
     {
       id: 'check', part: p.timer, hands: 'on', min: 2, pan: 'fryer', tools: [...(p.probe ? ['thermometer' as const] : []), 'tongs', 'mitts', 'trivet', 'plate'],
       short: pid === 'salmon'
-        ? 'Salmon timer: safe minimum {temp:fish}, or {lower:fish} for a softer center. Vegetables timer: right off.'
+        ? 'Salmon timer: safe minimum {temp:fish}. Below it, softer: {lower:fish}. Clean plate. Vegetables timer: right off.'
         : `${p.timer} timer: ${p.probe ? `{temp:${p.probe.temp}} in every piece` : 'crisp and gold'}. ${p.probe ? 'Low' : 'Pale'}? ${p.more} more minutes. Vegetables timer: right off.`,
       text: pid === 'salmon'
-        ? 'Salmon timer rings: drawer on the trivet, probe. Safe minimum {temp:fish}. Many cooks stop at {lower:fish} for a softer center.\nVegetables timer rings: right drawer off.'
+        ? 'Salmon timer rings: drawer on the trivet, probe. Safe minimum {temp:fish}. Softer, below it: {lower:fish}. Low? 2 more minutes.\nClean plate. Vegetables timer: right off.'
         : `${p.timer} timer rings: drawer on the trivet, ${p.done}. ${p.probe ? 'Low' : 'Pale'}? ${p.more} more minutes.\nVegetables timer rings: right drawer off.\n${p.rest ? 'Clean plate, rest 3 minutes' : 'Clean tongs, clean plate'}.`,
       heat: { on: 'fryer', left: pBox, right: vBox }, cue: `${p.cue} Vegetables are tender with brown edges.`,
       ...(p.probe ? { check: p.probe } : {}),

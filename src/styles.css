@@ -287,7 +287,7 @@ label.plain { display: flex; align-items: center; min-height: 48px; cursor: poin
 .range rect { fill: var(--well); } .range circle { fill: none; stroke: var(--soft); stroke-width: 1.5; }
 .range .lit { fill: var(--hot); stroke: none; }
 .check dl { display: flex; flex-wrap: wrap; gap: 6px 24px; }
-.check dt { color: var(--soft); } .check dd { font-size: 1.75rem; font-weight: 720; line-height: 1.1; margin: 0; }
+.check dt { color: var(--soft); } .check dd { font-size: 1.75rem; font-weight: 720; line-height: 1.1; margin: 0; } dd::first-letter { text-transform: uppercase; }
 .check p { display: flex; gap: 10px; margin-top: 12px; font-size: 1.125rem; }
 
 .ahead { display: none; order: 9; color: var(--soft); font-size: 1.125rem; }
@@ -369,7 +369,7 @@ label.plain { display: flex; align-items: center; min-height: 48px; cursor: poin
 @media (max-height: 499px) and (min-width: 800px) {
   .cook-page { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0 20px; align-content: start; }
   .cook .uses li { grid-template-columns: 3.6em minmax(0, 1fr); } .cook .uses small { display: block; margin: 0; }
-  .drawer { padding: 6px 10px 8px; } .drawer small { white-space: nowrap; } .check dl { gap: 14px; } .check dd { font-size: 1.375rem; white-space: nowrap; }
+  .drawer { padding: 6px 10px 8px; } .drawer small { white-space: nowrap; } .check dl { gap: 14px; } .check dd { font-size: 1.375rem; }
   .say, .bench { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .more, .cook-page:not(:has(.bench > :not(.ahead))) .say { grid-column: 1 / -1; }
 }
@@ -414,7 +414,7 @@ label.plain { display: flex; align-items: center; min-height: 48px; cursor: poin
   .cook:not(.counter):has(.check) { --step: max(clamp(32px, 4.6cqi + max(0px, 100svh - 867px) * .05, 60px), min(1.75rem, 8cqi)); --edge: 28px; }
   .counter:has(.check) { --step: max(clamp(32px, 4.4cqi, 56px), min(1.75rem, 8cqi)); }
   .bench:has(.check) .drawer { padding-bottom: 10px; } .bench:has(.check) .drawer::after { display: none; }
-  .counter .bench:has(.check) { display: flex; gap: 12px; } .counter .check dl { gap: 16px; } .counter .check dd { font-size: 1.5rem; white-space: nowrap; } .counter .check p { margin-top: 8px; }
+  .counter .bench:has(.check) { display: flex; gap: 12px; } .counter .check dl { gap: 16px; } .counter .check dd { font-size: 1.5rem; } .counter .check p { margin-top: 8px; }
   .counter .bench:has(.check) .drawer { padding: 6px 12px; } .counter .bench:has(.check) .drawer::after { display: none; }
   .bench { padding-bottom: 12px; }
   .recipe { --edge: 32px; }

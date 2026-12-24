@@ -239,14 +239,14 @@ export default {
       cue: 'Pink creeps up the sides to about halfway. The top is still gray and glassy.',
       why: 'Most of the cooking happens on the first side, so that one gets the color.',
       wrong: [
-        { sign: 'A puddle of water in the pan', fix: 'They were damp. Tilt the pan, spoon the water into the sink, and carry on. They will be paler but still good.' },
+        { sign: 'A puddle of water in the pan', fix: 'They were damp. Burner off, spoon the water into a cup, then light the burner again. They will be paler but still good.' },
         { sign: 'They stick', fix: 'Wait 20 seconds. They let go once they have browned.' },
       ],
     },
     {
       id: 'shrimp-check', part: 'Shrimp', hands: 'on', min: 2,
-      short: 'About 1 minute more. {temp:shellfish}, then onto a clean plate.',
-      text: 'Cook 1 minute more. Lift the biggest shrimp onto a saucer and cut it open.\n{temp:shellfish} all through: move them all to a clean plate with a clean spoon.',
+      short: 'About 1 minute more, until {temp:shellfish}. Then onto a clean plate.',
+      text: 'Cook 1 minute more. Lift the biggest shrimp onto a saucer and cut it open.\nIt must be {temp:shellfish} all through. Then move them all to a clean plate, clean spoon.',
       pan: 'skillet', tools: ['slottedSpoon', 'plate', 'chefKnife'],
       heat: { on: 'burner', burner: 'front-right', level: 'medium', flame: 'Flames reach about halfway to the pan, not touching it' },
       cue: 'Curled into a loose C, pink outside, white and firm inside.',
@@ -260,8 +260,8 @@ export default {
     },
     {
       id: 'shrimp-second', part: 'Shrimp', hands: 'on', min: 6, servings: [4],
-      short: 'Rest of the oil, rest of the shrimp. 2 minutes, turn, 1 minute, check.',
-      text: 'Add the rest of the oil, then the other half of the shrimp, with tongs.\nCook 2 minutes, turn, 1 minute. {temp:shellfish} all through: onto the same clean plate.',
+      short: 'Rest of the oil, rest of the shrimp. 2 minutes, turn, 1 minute. {temp:shellfish}. Clean spoon.',
+      text: 'Add the rest of the oil, then the other half of the shrimp, with tongs.\nCook 2 minutes, turn, 1 minute. Cut one: {temp:shellfish} all through? Onto the same clean plate.',
       pan: 'skillet', tools: ['tongs', 'slottedSpoon', 'plate'],
       heat: { on: 'burner', burner: 'front-right', level: 'medium', flame: 'Flames reach about halfway to the pan, not touching it' },
       cue: 'The same as before: a loose C, pink outside, white inside.',
@@ -287,6 +287,7 @@ export default {
       ],
       why: 'Garlic burns in seconds in a pan hot enough for shrimp.',
       wrong: [
+        { sign: 'The raw shrimp plate or tongs are still out', fix: 'Put them in the sink now and wash your hands. Use only clean things from here.' },
         { sign: 'The garlic turns brown', fix: 'Go straight to the next step. The lemon and water stop it cooking.' },
         { sign: 'The garlic is black or smells bitter', fix: 'Wipe the pan out and start again with fresh garlic and butter. It cannot be hidden.' },
       ],

@@ -141,7 +141,7 @@ export default {
       why: 'Egg sets the moment it meets hot soup. Leaving it alone keeps the ribbons long.',
       wrong: [
         { sign: 'The soup turns cloudy with tiny bits', fix: 'It was stirred too fast. It tastes the same. Stir more slowly next time.' },
-        { sign: 'The egg still looks wet', fix: 'Put the lid on for 1 more minute, then probe again.' },
+        { sign: 'The egg looks wet, or it reads low', fix: 'Burner on low, lid on for 1 more minute. Wash the probe, then check again.' },
         { sign: 'The egg sinks and sticks', fix: 'Slide the wooden spoon along the bottom once, gently.' },
       ],
     },

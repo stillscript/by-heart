@@ -49,6 +49,9 @@ export function usual(d: Dish, s: Saved): Choice {
 
 export const upcoming = (s: Saved, today = iso()) => s.plan.filter(p => !p.date || p.date >= today).toSorted((a, b) => (a.date || '9').localeCompare(b.date || '9'));
 
+/** A meal that didn't happen waits under "Soon" for a week, so the food bought for it isn't forgotten. */
+export const missed = (plan: Planned[], today = iso()) => plan.filter(p => !p.date || p.date >= today || (p.recipe && between(p.date, today) <= 7)).map(p => (p.date && p.date < today ? { ...p, date: '' } : p));
+
 export interface Want { ing: IngredientId; g: number; meals: Planned[]; have: boolean }
 /** Everything the planned meals need, duplicates combined. `have` is what is already in the house. */
 export function wants(s: Saved, today = iso()): Want[] {

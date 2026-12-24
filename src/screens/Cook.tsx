@@ -121,7 +121,7 @@ export function Cook({ recipe, cooking }: { recipe: Dish; cooking: Cooking }) {
 
       {sheet === 'help' && (
         <Sheet title="What’s happening?" button="Back to the step" onClose={() => setSheet(undefined)}>
-          <dl>{step.wrong?.map(w => <div key={w.sign}><dt>{w.sign}</dt><dd>{fill(w.fix)}</dd></div>)}</dl>
+          <dl>{step.wrong?.map(w => <div key={w.sign}><dt>{w.sign}</dt><dd>{fill(w.fix, cooking.started)}</dd></div>)}</dl>
           <details className="more-of"><summary>Every safe temperature</summary><Temps /></details>
         </Sheet>
       )}

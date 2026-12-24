@@ -185,7 +185,7 @@ export default {
       wrong: [
         { sign: 'Pieces stick up out of the sauce', fix: 'Press them under with the clean spoon and turn them over halfway.' },
         { sign: 'It boils hard', fix: 'Turn the flame down until you can count the bubbles.' },
-        { sign: 'The skillet is too full to stir', fix: 'Turn the heat off and carefully move everything to the enamel pot. Carry on there.' },
+        { sign: 'The skillet is too full to stir', fix: 'Turn the burner off and ladle everything into the enamel pot. Carry on there, and wash the ladle.' },
       ],
     },
     {

@@ -93,10 +93,12 @@ export function finish(tag: 'B' | 'F', from?: { recipe: string; portions: number
   if (!cooking) return;
   const { recipe, servings, method, swaps, picks, guest } = cooking;
   const parent = from && cooked.findLast(c => c.recipe === from.recipe && c.left);
+  // Opened from the recipe list instead of the plan, it still counts as today's meal.
+  const planned = cooking.plan ?? plan.find(p => p.recipe === recipe && p.date === new Date().toLocaleDateString('sv'))?.id;
   const meal: Cooked = { id: newId(), recipe, at: Date.now(), servings, method, swaps, picks, left: tag === 'B' ? Math.max(0, servings - (guest ? 2 : 1)) : 0, since: parent && (parent.since ?? parent.at) };
   save({
     cooking: null,
-    plan: plan.filter(p => p.id !== cooking.plan),
+    plan: plan.filter(p => p.id !== planned),
     cooked: [...cooked.map(c => (c === parent ? { ...c, left: Math.max(0, c.left! - from!.portions) } : c)), meal],
   });
   return meal.id;

@@ -109,7 +109,7 @@ export default {
     {
       id: 'toss', part: 'Pasta', hands: 'on', min: 5,
       short: 'Pasta timer: save a mug of water, drain, toss in the sauce 2 minutes. Low.',
-      text: 'Pasta timer rings: scoop out a mug of the water, front-right burner off. Drain the pasta in the sink.\nStir it into the sauce with a splash from the mug for 2 minutes.',
+      text: 'Pasta timer rings: scoop out a mug of the water, front-right burner off. Drain, pouring away from you.\nStir it into the sauce with a splash from the mug for 2 minutes.',
       pan: 'enamelPot', tools: ['colander', 'mitts', 'woodenSpoon'],
       heat: { on: 'burner', burner: 'back-left', level: 'medium-low', flame: 'Short, steady flames that stay under the middle of the pot' },
       cue: 'The sauce clings to every tube and nothing runs on the bottom. The pasta is firm but not chalky.',

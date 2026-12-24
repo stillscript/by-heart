@@ -245,7 +245,7 @@ export default {
       wrong: [
         { sign: 'Flat', fix: 'Add a small pinch of salt, stir and wait a minute before you taste again.' },
         { sign: 'Harsh or sour', fix: 'Stir in a pinch of sugar. More simmering softens it too.' },
-        { sign: 'It sticks to the bottom', fix: 'Turn the flame down and stir in a splash of water. If it is black underneath, do not scrape. Pour the sauce into another pot.' },
+        { sign: 'It sticks to the bottom', fix: 'Turn the flame down and stir in a splash of water. If it is black underneath, do not scrape. Burner off, and ladle the sauce into another pot.' },
       ],
     },
 
@@ -353,7 +353,7 @@ export default {
     },
     {
       id: 'drain', part: 'Pasta', hands: 'on', min: 2,
-      short: 'Boil timer: scoop out a mug of the water, then drain.',
+      short: 'Boil timer: burner off. Save a mug of the water, then drain, pouring away from you.',
       text: 'Boil timer rings: turn the burner off. Scoop out a mug of the cloudy water and keep it.\nDrain the rest in the colander, pouring away from you.',
       pan: 'aluminumPot', tools: ['colander', 'mitts'],
       cue: 'Bite one piece: it bends easily and is still a little firm in the center.',

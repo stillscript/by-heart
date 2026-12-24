@@ -17,8 +17,8 @@ export default {
   steps: [
     {
       id: 'box', part: 'Chicken', hands: 'on', min: { 1: 3, 2: 5 },
-      short: 'Check the eat-by day. Chicken in big bites. Gravy apart.',
-      text: 'Check the label: today must be the eat-by day or earlier.\nPull the chicken into large bites, about an inch. Keep the gravy apart.',
+      short: 'Check the eat-by day, rice too. Chicken in big bites. Gravy apart.',
+      text: 'Check the labels on the chicken and any boxed rice: today must be the eat-by day or earlier.\nPull the chicken into large bites, about an inch. Keep the gravy apart.',
       tools: ['board'],
       why: 'Larger pieces stay juicy in the sauce. Thin shreds dry out.',
       wrong: [
@@ -103,8 +103,8 @@ export default {
     },
     {
       id: 'check', part: 'Chicken', hands: 'on', min: 1,
-      short: 'Curry timer: thickest chicken piece needs {temp:leftovers}.',
-      text: 'Curry timer rings: stir, then lift out the thickest piece of chicken and probe it.\nIt needs {temp:leftovers}. Low? 2 more minutes, lid on.',
+      short: 'Curry timer: thickest chicken piece and the rice need {temp:leftovers}.',
+      text: 'Curry timer rings: stir, then probe the thickest piece of chicken and the middle of the rice.\nBoth need {temp:leftovers}. Low? 2 more minutes, lid on.',
       pan: 'skillet', tools: ['thermometer', 'woodenSpoon'],
       heat: { on: 'burner', burner: 'front-right', level: 'medium-low', flame: 'Small, steady flames, well below the pan' },
       cue: 'The whole pan bubbles, not only the edges, and the rice steams.',

@@ -19,7 +19,7 @@ export function stepsFor(d: Dish, c: Choice): Step[] {
     .filter(s => (!s.method || s.method === c.method) && (!s.servings || s.servings.includes(n)) && !(c.short && at(s.short, n) === '' && !s.timers))
     .map(s => ({
       ...s,
-      text: (c.short && at(s.short, n)) || at(swaps.find(w => w.text?.[s.id])?.text?.[s.id] ?? s.text, n),
+      text: at(swaps.find(w => w.text?.[s.id])?.text?.[s.id] ?? ((c.short && at(s.short, n)) || s.text), n),
       uses: s.uses?.map(u => {
         const w = swaps.find(x => x.out === u.ing);
         return w ? { ...u, ing: w.in, g: at(u.g, n) * w.ratio } : u;

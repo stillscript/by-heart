@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { dish, dishes } from '../data/dishes.ts';
-import { between, dayName, eatBy, facts, iso, plus, reminders, shortDate, suggest, toBuy, upcoming, usual } from '../lib/plan.ts';
+import { between, dayName, eatBy, facts, iso, missed, plus, reminders, shortDate, suggest, toBuy, upcoming, usual } from '../lib/plan.ts';
 import { go } from '../lib/nav.ts';
 import { edit, newId, save, saved, useSaved, type Planned } from '../lib/store.ts';
 import { begin } from '../lib/begin.ts';
@@ -19,6 +19,7 @@ export function Week() {
   const frozen = s.cooked.filter(c => c.frozen);
   const again = [...new Set([...s.favorites, ...s.cooked.toReversed().map(c => c.recipe)])].filter(id => dish(id) && !coming.some(p => p.recipe === id)).slice(0, 3);
   const jobs = reminders(s);
+  useEffect(() => { if (saved().plan.some(p => p.date && p.date < today)) save({ plan: missed(saved().plan) }); }, [today]);
   const stale = s.cooked.length > 0 && Date.now() - (s.backup ?? s.cooked[0].at) > 30 * 864e5;
 
   return (

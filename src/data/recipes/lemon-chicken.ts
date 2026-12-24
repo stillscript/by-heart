@@ -208,7 +208,7 @@ export default {
     // Nonstick only: a little flour stands in for the browned bits.
     {
       id: 'flour', part: 'Chicken', hands: 'on', min: { 1: 1, 2: 2, 4: 3 }, method: 'nonstick',
-      short: 'Measured flour over both sides, turning with tongs. Shake off extra.',
+      short: 'Measured flour over both sides, turning with tongs. Shake off extra. Wash hands.',
       text: 'Measure the flour into a mug. Then take the chicken out and blot it dry.\nShake on half the flour, turn the pieces with tongs, shake on the rest. Wash your hands.',
       tools: ['tongs', 'plate', 'spoons'],
       uses: [{ ing: 'flour', g: { 1: 5.2, 2: 10.4, 4: 20.8 } }],
@@ -300,7 +300,7 @@ export default {
     },
     {
       id: 'round-two-check-sear', part: 'Chicken', hands: 'on', min: 5, method: 'sear', servings: [4],
-      short: 'Round two timer: turn, {timer:flip2}. Last flip timer: every piece {temp:poultry}. Clean tongs, clean plate.',
+      short: 'Round two timer: turn, {timer:flip2}, wash tongs. Last flip timer: every piece {temp:poultry}. Clean plate.',
       text: 'Round two timer rings: turn them, {timer:flip2}. Wash the tongs.\nLast flip timer rings: probe each for {temp:poultry}. Low? 1 more minute, check again. Clean plate.',
       heat: { on: 'burner', burner: 'front-right', level: 'medium', flame: 'Flames about halfway out to the edge of the pan' },
       pan: 'stainless', tools: ['tongs', 'thermometer', 'plate'],
@@ -380,7 +380,7 @@ export default {
     },
     {
       id: 'round-two-check-nonstick', part: 'Chicken', hands: 'on', min: 5, method: 'nonstick', servings: [4],
-      short: 'Round two timer: turn, {timer:flip2}. Last flip timer: every piece {temp:poultry}. Clean tongs, clean plate.',
+      short: 'Round two timer: turn, {timer:flip2}, wash tongs. Last flip timer: every piece {temp:poultry}. Clean plate.',
       text: 'Round two timer rings: turn them, {timer:flip2}. Wash the tongs.\nLast flip timer rings: probe each for {temp:poultry}. Low? 1 more minute, check again. Clean plate.',
       heat: { on: 'burner', burner: 'front-right', level: 'medium', flame: 'Flames about halfway out to the edge of the pan' },
       pan: 'nonstick', tools: ['tongs', 'thermometer', 'plate'],
@@ -513,9 +513,10 @@ export default {
     },
     {
       id: 'eat', part: 'Dinner', hands: 'off', min: 20, kind: 'eat',
-      short: 'Eat. Leftover rice in the fridge within 1 hour, spread shallow. Chicken within 2.',
-      text: 'Sit down and eat.\nSpread leftover rice in a shallow box and put it in the fridge within 1 hour. Chicken goes in within 2 hours.',
+      short: 'Eat. Then rice straight into the fridge, spread shallow. Chicken within 2 hours. Eat both by {day:3}.',
+      text: 'Sit down and eat. Right after, spread leftover rice in a shallow box and put it in the fridge.\nChicken goes in within 2 hours. Eat both by {day:3}.',
       wrong: [
+        { sign: 'You want the leftovers hot', fix: 'Heat chicken and rice until the middle reads {temp:leftovers}. Do it once only, then throw away what is left.' },
         { sign: 'It needs something', fix: 'Squeeze the lemon wedge over the chicken and beans.' },
         { sign: 'The meat looks a little pink', fix: 'Color does not tell you. If every piece read {temp:poultry} or more, it is safe. If you did not check, cook it until it does.' },
         { sign: 'The rice sat out for hours', fix: 'Throw it away. Reheating does not make old warm rice safe.' },

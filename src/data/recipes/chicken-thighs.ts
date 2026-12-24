@@ -558,7 +558,7 @@ export default {
     },
     { out: 'yukonGold', in: 'sweetPotato', ratio: 1, note: 'Softer and sweeter, and never quite as crisp. Check them 5 minutes early.' },
   ],
-  freeze: 'Freeze two thighs flat in a bag today. Keep the potatoes in the fridge, because they turn grainy in the freezer.',
+  freeze: 'Freeze two thighs flat in a bag today. Keep the potatoes in the fridge, because they turn grainy in the freezer. Thaw overnight in the fridge.',
   plating: [
     'Potatoes left of center, in a pile.',
     'Beans beside them, lined up.',

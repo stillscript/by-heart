@@ -11,9 +11,9 @@ export default {
   methods: ['stove'],
   scaleNote: {
     stove: {
-      1: 'One egg and one thick slice of bacon. Carbonara does not reheat well, so cook only what you will eat.',
-      2: 'Two eggs and two thick slices of bacon. Cook only what you will eat tonight.',
-      4: 'Four eggs and four thick slices of bacon. Use your biggest bowl and have warm plates ready.',
+      1: 'One egg and one thick slice of bacon. Carbonara does not reheat well, so cook only what you will eat. Buy pasteurized eggs if you can, because this sauce stays soft.',
+      2: 'Two eggs and two thick slices of bacon. Cook only what you will eat tonight. Buy pasteurized eggs if you can, because this sauce stays soft.',
+      4: 'Four eggs and four thick slices of bacon. Use your biggest bowl and have warm plates ready. Buy pasteurized eggs if you can, because this sauce stays soft.',
     },
   },
   steps: [
@@ -97,7 +97,7 @@ export default {
     {
       id: 'eggs', part: 'Sauce', hands: 'on', min: { 1: 2, 2: 2, 4: 3 },
       short: 'Hands washed. Eggs into the cheese. Whisk to a thick paste.',
-      text: 'Wash your hands. Crack the eggs one at a time into a mug, then tip each into the cheese.\nWhisk to a thick paste, and leave the whisk in the bowl.',
+      text: 'Use pasteurized eggs if you can. Wash your hands, then crack them one at a time into a mug and tip into the cheese.\nWhisk to a thick paste.',
       tools: ['bowl', 'whisk'],
       uses: [{ ing: 'egg', g: { 1: 50, 2: 100, 4: 200 } }],
       why: 'This sauce stays soft, so pasteurized eggs, sold in the shell, are the safer choice.',
@@ -215,7 +215,7 @@ export default {
       cue: 'The sauce turns from thin and yellow to thick and glossy, and clings to the strands instead of pooling.',
       why: 'Only the heat of the pasta cooks the egg. Constant stirring keeps any spot from setting.',
       wrong: [
-        { sign: 'Thin and soupy', fix: 'Turn the pasta pot on to low. Rest the bowl on top, clear of the water, and stir until it thickens. Hold it with mitts. Lift it off the moment it does.' },
+        { sign: 'Thin and soupy', fix: 'Metal or heatproof glass bowl: rest it on the pasta pot over low heat, hold it with mitts, and stir until it thickens. Plastic bowl: tip it all into the skillet on low and stir.' },
         { sign: 'Thick, sticky or dry', fix: 'Stir in hot pasta water, 1 tablespoon at a time, until it flows again.' },
         { sign: 'It turns grainy, like scrambled egg', fix: 'Take it off any heat. Stir in 2 tablespoons of hot pasta water, hard and fast. It will not be silky, but it is good to eat.' },
         { sign: 'You want eggs cooked to the safe mark', fix: 'Tip it all back in the skillet on low and stir until the egg is set. It turns into bits of egg, and still tastes good.' },

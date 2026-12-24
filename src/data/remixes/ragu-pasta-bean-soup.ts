@@ -115,8 +115,8 @@ export default {
     },
     {
       id: 'check', part: 'Soup', hands: 'on', min: 2,
-      short: 'Pasta timer: bite a piece, then probe the middle: {temp:leftovers}. Rosemary out.',
-      text: 'Pasta timer rings: cool one piece and bite it. It should be tender.\nProbe the middle of the pot: {temp:leftovers}. Take out the rosemary.',
+      short: 'Pasta timer: probe the middle for {temp:leftovers}, then bite a cooled piece. Rosemary out.',
+      text: 'Pasta timer rings: probe the middle of the pot: {temp:leftovers}. Take out the rosemary.\nThen cool one piece of pasta and bite it. It should be tender.',
       pan: 'enamelPot', tools: ['thermometer', 'tongs'],
       heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames about halfway to the edge of the pot' },
       cue: 'It bubbles all over, and the broth coats the spoon lightly.',

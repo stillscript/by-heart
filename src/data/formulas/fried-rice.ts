@@ -9,15 +9,15 @@ interface Protein {
 }
 interface Veg { name: string; g: number; cut: string; prep: string; /** When it goes in, counted back from the end. */ left: 6 | 4 | 2; note?: string }
 
-const pan = 'Add the oil to the skillet. When it slides like water, ';
+const pan = 'Oil in the skillet. Once it runs like water, ';
 const pieces = 'in one layer for {timer:protein}. Leave it 2 minutes, then stir now and then.';
 const PROTEIN = {
   bonelessThighs: {
     name: 'chicken', it: 'it', timer: 'Chicken', g: 150, cut: '¾ inch pieces', min: [7, 9],
     prep: 'Pat the chicken dry, do not rinse it, and cut it into ¾ inch pieces.', quick: 'cut the chicken into ¾ inch pieces',
     cook: `${pan}add the chicken ${pieces}`, cue: 'A steady sizzle, and gold patches underneath before you stir.',
-    ready: 'Probe the three biggest pieces for {temp:poultry}. Low? 2 more minutes, then check again.', readyShort: 'biggest pieces need {temp:poultry}. Low? 2 more minutes.',
-    check: { temp: 'poultry', probe: 'Into the middle of the three biggest pieces, from the side.' }, wash: 'board, knife, first plate, counter, faucet, handles and phone',
+    ready: 'Probe the three biggest pieces for {temp:poultry}. Low? 2 more minutes, check again.', readyShort: 'biggest pieces need {temp:poultry}. Low? 2 more minutes.',
+    check: { temp: 'poultry', probe: 'Into the middle of the three biggest pieces, from the side.' }, wash: 'board, knife, counter, faucet, handles and phone',
     wrong: { sign: 'The pieces stick', fix: 'Leave them 1 more minute. Meat lets go of the pan once it has browned.' },
   },
   chickenBreast: {
@@ -25,31 +25,31 @@ const PROTEIN = {
     prep: 'Pat the chicken dry, do not rinse it, and cut it into ¾ inch pieces.', quick: 'cut the chicken into ¾ inch pieces',
     cook: `${pan}add the chicken ${pieces}`, cue: 'A steady sizzle, and the pieces turn from pink to white with gold patches.',
     ready: 'Probe the three biggest pieces for {temp:poultry}. Low? 1 more minute, then check again.', readyShort: 'biggest pieces need {temp:poultry}. Low? 1 more minute.',
-    check: { temp: 'poultry', probe: 'Into the middle of the three biggest pieces, from the side.' }, wash: 'board, knife, first plate, counter, faucet, handles and phone',
+    check: { temp: 'poultry', probe: 'Into the middle of the three biggest pieces, from the side.' }, wash: 'board, knife, counter, faucet, handles and phone',
     wrong: { sign: 'It looks dry', fix: 'It went a little long. The sauce covers for it. Next time start checking a minute sooner.' },
   },
   shrimp: {
     name: 'shrimp', it: 'them', timer: 'Shrimp', g: 150, cut: 'whole, patted dry', min: [4, 5],
     prep: 'Pat the shrimp very dry with paper towels. Leave them whole.', quick: 'pat the shrimp very dry',
     cook: `${pan}lay the shrimp in flat for {timer:protein}. Turn each one over halfway.`, cue: 'They curl into a loose C and turn pink, one side then the other.',
-    ready: 'Cut the thickest one open. It should be pearly or white, not gray and glassy. If not, 1 more minute.', readyShort: 'pearly or white all through? If not, 1 more minute.',
-    check: { temp: 'shellfish', probe: 'Cut the thickest shrimp in half and look at the middle.' }, wash: 'board, first plate, counter and faucet',
-    wrong: { sign: 'Water pools in the pan', fix: 'They were wet or still icy. Tip the water out over the sink and carry on.' },
+    ready: 'Cut the thickest one open. It should be pearly or white, not glassy. If not, 1 more minute.', readyShort: 'pearly or white all through? If not, 1 more minute.',
+    check: { temp: 'shellfish', probe: 'Cut the thickest shrimp in half and look at the middle.' }, wash: 'board, counter and faucet',
+    wrong: { sign: 'Water pools in the pan', fix: 'They were wet or still icy. Burner off, spoon the water into a cup, then light it again.' },
   },
   egg: {
     name: 'eggs', it: 'them', timer: 'Eggs', g: 150, cut: 'beaten', min: [2, 3],
     prep: 'Beat 3 eggs a person until no streaks of white are left.', quick: 'beat 3 eggs a person',
     cook: `${pan}pour in the eggs. Wait 20 seconds, then push the set edges to the middle for {timer:protein}.`, cue: 'Soft yellow folds form, and the liquid part shrinks with every push.',
     ready: 'No wet or runny egg should be left. If there is, fold for 30 more seconds.', readyShort: 'nothing runny left? If not, 30 more seconds.',
-    check: { temp: 'eggs', probe: 'Look between the folds. All of the egg is firm, with nothing shiny and liquid.' }, wash: 'egg bowl, fork, counter and faucet',
+    check: { temp: 'eggs', probe: 'Look between the folds. All of the egg is firm, with nothing shiny and liquid.' }, wash: 'counter and faucet',
     wrong: { sign: 'It turns brown and lacy', fix: 'The pan is too hot. Lift it off the flame for a few seconds and turn the knob down.' },
   },
   porkChop: {
     name: 'pork', it: 'it', timer: 'Pork', g: 150, cut: '¾ inch pieces', min: [6, 8],
     prep: 'Pat the pork dry and cut it into ¾ inch pieces.', quick: 'cut the pork into ¾ inch pieces',
     cook: `${pan}add the pork ${pieces}`, cue: 'A steady sizzle, and gold patches underneath before you stir.',
-    ready: 'Probe the three biggest pieces for {temp:whole}. Low? 1 more minute, then check again.', readyShort: 'biggest pieces need {temp:whole}. Low? 1 more minute.',
-    check: { temp: 'whole', probe: 'Into the middle of the three biggest pieces. Then let it rest 3 minutes.' }, wash: 'board, knife, first plate, counter and faucet',
+    ready: 'Probe the three biggest pieces for {temp:whole}. Low? 1 more minute, check again.', readyShort: 'biggest pieces need {temp:whole}. Low? 1 more minute.',
+    check: { temp: 'whole', probe: 'Into the middle of the three biggest pieces. Then let it rest 3 minutes.' }, wash: 'board, knife, counter and faucet',
     wrong: { sign: 'It feels tough when you taste it later', fix: 'It went past the mark. Cut the pieces thinner across the grain, the lines running through the meat.' },
   },
   tofu: {
@@ -182,15 +182,15 @@ function make(picks: Picks) {
     } satisfies Step]),
     {
       id: 'cook', part: p.timer, hands: 'on', min: { 1: p.min[0], 2: p.min[1] }, pan: 'skillet', tools: ['spatula'],
-      short: `Front-right burner, medium. Oil, then the ${p.name}, {timer:protein}.`,
-      text: p.cook, heat: hot(), cue: p.cue,
+      short: `Front-right burner, medium. Oil, then the ${p.name}, {timer:protein}.${p.wash && pid !== 'egg' ? ' Wash the empty plate and your hands.' : ''}`,
+      text: p.cook + (p.wash && pid !== 'egg' ? '\nWash the plate and hands.' : ''), heat: hot(), cue: p.cue,
       uses: [{ ing: 'neutralOil', g: by(4.5) }], timers: [{ id: 'protein', name: p.timer, min: { 1: p.min[0], 2: p.min[1] } }],
       wrong: [{ sign: 'No sizzle', fix: `The pan is not hot yet. Leave the ${p.name} alone until you hear it.` }, p.wrong],
     },
     {
       id: 'check', part: p.timer, hands: 'on', min: 1, pan: 'skillet', tools: [...(p.check && !['shrimp', 'egg'].includes(pid) ? ['thermometer' as const] : []), 'plate', 'spatula'],
-      short: `${p.timer} timer: ${p.readyShort} Clean plate.`,
-      text: `${p.timer} timer rings: ${p.ready[0].toLowerCase()}${p.ready.slice(1)}\nUse a clean spoon to move ${p.it} to a clean plate${pid === 'porkChop' ? ' to rest' : ''}.`,
+      short: `${p.timer} timer: ${p.readyShort} Clean plate.${p.check ? ` Wash the ${pid === 'egg' ? 'egg bowl, whisk and ' : ''}spatula.` : ''}`,
+      text: `${p.timer} timer rings: ${p.ready[0].toLowerCase()}${p.ready.slice(1)}\nClean spoon, onto a clean plate.${p.check ? ` Wash the ${pid === 'egg' ? 'egg bowl, whisk and ' : ''}spatula.` : ''}`,
       heat: hot(), cue: pid === 'egg' ? 'Soft, matte folds with no shine of raw egg.' : pid === 'shrimp' ? 'Pink outside, with no gray patches.' : p.check ? 'Browned outside, and no raw look at the cut edges.' : 'Gold and crisp at the edges.',
       ...(p.check ? { check: p.check } : {}),
       why: 'It cooks once more with the sauce, so taking it out now keeps it tender.',

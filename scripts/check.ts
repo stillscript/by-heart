@@ -85,7 +85,9 @@ for (const { file, source, dish } of dishes) {
       for (const s of shown) {
         const text = at(s.text, n);
         if (typeof text !== 'string') { bad(s.id, `no text for ${n}`); continue; }
-        if (text.length > (mode ? 120 : 170)) bad(s.id, `${mode ? 'short ' : ''}text is ${text.length} characters, the limit is ${mode ? 120 : 170}`);
+        // A swap keeps its full wording in the short version, so the change is never lost.
+        const max = mode && !dish.swaps?.some(w => c.swaps?.[w.out] === w.in && w.text?.[s.id]) ? 120 : 170;
+        if (text.length > max) bad(s.id, `${mode ? 'short ' : ''}text is ${text.length} characters, the limit is ${max}`);
         for (const [, id] of text.matchAll(/\{timer:(\w+)\}/g)) if (!s.timers?.some(t => t.id === id)) bad(s.id, `unknown {timer:${id}}`);
         for (const t of s.timers ?? []) if (!(at(t.min, n) > 0)) bad(s.id, `timer ${t.id} has no minutes for ${n}`);
       }

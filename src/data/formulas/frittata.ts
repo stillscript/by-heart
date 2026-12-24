@@ -134,8 +134,8 @@ function make(picks: Picks) {
     },
     {
       id: 'side', part: 'Side', hands: 'on', min: { 1: 3, 2: 8 },
-      short: `Wash the egg bowl and your hands. Dress the ${side.name}.`,
-      text: `Wash the egg bowl, whisk, counter and your hands with hot soapy water.\nThen ${side.prep} with the oil, a squeeze of lemon and the salt.`,
+      short: `Wash the egg bowl, spatula and your hands. Dress the ${side.name}.`,
+      text: `With hot soapy water, wash the egg bowl, whisk, spatula, counter and hands.\nThen ${side.prep} with the oil, a squeeze of lemon and the salt.`,
       tools: ['bowl', 'board', 'chefKnife'],
       uses: [{ ing: sid, g: by(side.g), cut: side.cut }, { ing: 'oliveOil', g: by(4.5) }, { ing: 'lemon', g: by(30), cut: 'a quarter each, squeezed', eaten: 0.35 }, { ing: 'kosherSalt', g: by(0.35) }],
       why: 'Eggs and cheese are rich. Something cold and sharp beside them wakes them up.',

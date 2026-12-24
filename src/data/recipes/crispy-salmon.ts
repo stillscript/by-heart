@@ -218,7 +218,7 @@ export default {
     {
       id: 'flip', part: 'Salmon', hands: 'on', min: { 1: 4, 2: 4, 4: 5 },
       short: 'Skin timer: skin deep gold, pale color most of the way up. Flip, {timer:second}.',
-      text: 'Skin timer rings: when the skin is deep gold and the sides are pale most of the way up, turn the fish over.\nCook for {timer:second}.',
+      text: 'Skin timer rings: when the skin is deep gold and the sides are pale most of the way up, turn the fish over, away from you.\nCook for {timer:second}.',
       heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames about halfway out to the edge of the pan' },
       pan: 'nonstick', tools: ['spatula'],
       cue: 'The skin sounds hard when tapped. The color on the side has changed from dark to pale, about three quarters of the way up.',
@@ -247,7 +247,7 @@ export default {
     },
     {
       id: 'fish-out', part: 'Salmon', hands: 'on', min: 1,
-      short: 'Burner off. Fish onto a clean plate, skin up, uncovered.',
+      short: 'Burner off. Wash the spatula. Fish onto a clean plate, skin up, uncovered.',
       text: 'Turn the burner off. Wash the spatula, then lift the fish onto a clean plate, skin up. Leave it uncovered.',
       pan: 'nonstick', tools: ['spatula', 'plate'],
       why: 'Skin that faces down on a plate steams itself soft.',
@@ -279,8 +279,8 @@ export default {
     },
     {
       id: 'eat', part: 'Dinner', hands: 'off', min: 20, kind: 'eat',
-      short: 'Eat now, while the skin cracks. Leftovers in the fridge within 2 hours.',
-      text: 'Sit down and eat right away, while the skin is crisp.\nLeftovers go in the fridge within 2 hours.',
+      short: 'Eat now, while the skin cracks. Leftovers in the fridge within 2 hours. Eat by {day:3}.',
+      text: 'Sit down and eat right away, while the skin is crisp.\nLeftovers go in the fridge within 2 hours. Eat them by {day:3}, cold or reheated to {temp:leftovers}.',
       wrong: [
         { sign: 'The fish tastes rich and heavy', fix: 'Squeeze the lemon wedge over the flesh, not the skin.' },
         { sign: 'The middle is softer than you like', fix: 'Put it back in the pan on medium for 1 to 2 minutes and check for {temp:fish}.' },

@@ -300,7 +300,7 @@ export default {
       why: 'Tough meat is full of collagen. Hours of gentle, wet heat melt it into silk.',
       wrong: [
         { sign: 'The pot is too heavy to lift safely', fix: 'Ask for help, or keep it on the stove and follow the stove version from here.' },
-        { sign: 'You need to leave the house', fix: 'Never leave the oven on with nobody home. Turn it off, and put everything in shallow boxes in the fridge within 2 hours. Finish the braise the next day.' },
+        { sign: 'You need to leave the house', fix: 'Never leave the oven on with nobody home. Stay until every rib reads {temp:braise}. Then heat off, shallow boxes, fridge within 2 hours, and finish the next day. Below that, half-cooked meat is not safe to keep.' },
         { sign: 'Something burns on the oven floor', fix: 'The pot was too full and dripped. Turn the oven down a little, and wipe the floor once it is cold.' },
       ],
     },
@@ -320,7 +320,7 @@ export default {
       wrong: [
         { sign: 'It keeps boiling hard', fix: 'Turn the flame as low as it goes and set the lid slightly open. Add a splash of water every 30 minutes.' },
         { sign: 'The flame goes out', fix: 'Turn the knob off, wait a minute with the fan on, then relight it slightly higher.' },
-        { sign: 'You need to leave the house', fix: 'Never leave a flame on with nobody home. Turn it off, and put everything in shallow boxes in the fridge within 2 hours. Finish the braise the next day.' },
+        { sign: 'You need to leave the house', fix: 'Never leave a flame on with nobody home. Stay until every rib reads {temp:braise}. Then heat off, shallow boxes, fridge within 2 hours, and finish the next day. Below that, half-cooked meat is not safe to keep.' },
       ],
     },
     {
@@ -442,7 +442,7 @@ export default {
     },
     {
       id: 'lift', part: 'Beef', hands: 'on', min: 1,
-      short: 'Ribs to a clean plate, pot lid over. Thyme and bay out. Pot sits for {timer:settle}.',
+      short: 'Clean tongs, ribs to a clean plate, pot lid over. Thyme and bay out. Pot sits for {timer:settle}.',
       text: 'With clean tongs, move the ribs to a clean plate. Set the pot lid over them.\nFish out the thyme and bay. Leave the pot still for {timer:settle}.',
       tools: ['tongs', 'plate', 'mitts'],
       timers: [{ id: 'settle', name: 'Settle', min: 5 }],
@@ -466,8 +466,8 @@ export default {
     },
     ...(['oven', 'stove'] as const).map(method => ({
       id: `reduce-${method}`, part: 'Sauce', hands: 'on' as const, min: { 1: 5, 2: 8, 4: 12 }, method,
-      short: 'Front right, medium, no lid. Boil until a spoon leaves a trail. Stir more as it thickens.',
-      text: 'Put the pot on the front right burner, medium, no lid. Let it boil down.\nStir more as it thickens. It is ready when the spoon leaves a trail that closes slowly.',
+      short: 'Mitts: pot to front right, medium, no lid. Boil until a spoon leaves a trail. Stir more as it thickens.',
+      text: 'With mitts, put the pot on the front right burner, medium, no lid. Boil it down.\nStir more as it thickens. It is ready when the spoon leaves a trail that closes slowly.',
       pan: method === 'oven' ? 'dutchOven' as const : 'enamelPot' as const, tools: ['woodenSpoon' as const, 'mitts' as const],
       heat: { on: 'burner' as const, burner: 'front-right' as const, level: 'medium' as const, flame: 'Flames about halfway to the edge of the pot' },
       cue: 'Bubbles get bigger and slower, and the sauce coats the back of the spoon.',
@@ -607,13 +607,13 @@ export default {
           4: 'Start polenta timer rings: boil 1½ cups of water and the salt in the saucepan, front left.\nAdd the cauliflower in 1 inch florets. Low, lid on, {timer:whisk}.',
         },
         'polenta-whisk': 'Whisk timer rings: turn the florets over so all of them get time in the water.\nLid back on, lowest flame, for {timer:soft}. They should end up very soft.',
-        'polenta-finish': 'Once the Polenta timer has rung, turn its burner off and drain the cauliflower well.\nMash it with a fork, then stir in the butter and Parmesan. Lid on.',
+        'polenta-finish': 'Once the Polenta timer has rung, burner off. Drain in the colander, pouring away from you.\nMash with a fork, stir in the butter and Parmesan. Lid on.',
         plate: 'Spoon the cauliflower into a pool and press a dip in the middle.\nSet a rib in the dip, spoon the sauce over it, and lean the greens beside it.',
         pack: 'Pull the meat off the bones. Put it in shallow boxes with the sauce.\nPut the cauliflower and the greens in their own shallow boxes. Fridge within 2 hours.',
       },
     },
   ],
-  freeze: 'Freeze two portions of meat in sauce today, off the bone, in flat freezer bags once cold. Best within 3 months. Keep the polenta and greens in the fridge, since both turn watery in the freezer.',
+  freeze: 'Freeze two portions of meat in sauce today, off the bone, in flat freezer bags once cold. Best within 3 months. Keep the polenta and greens in the fridge, since both turn watery in the freezer. Thaw overnight in the fridge.',
   plating: [
     'Polenta in a wide pool, off center.',
     'Rib in the dip, bone to the back.',

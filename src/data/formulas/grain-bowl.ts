@@ -13,7 +13,7 @@ interface Protein {
   prep: string; quick: string; cook: string; cue: string; ready: string; readyShort: string; check?: { temp: TempKey; probe: string }; wrong: Problem;
 }
 const pan = 'Skillet back on medium with the oil. ';
-const chicken = { name: 'chicken', it: 'it', timer: 'Chicken', g: 150, cut: '¾ inch pieces', oil: 4.5, salt: 0.7, raw: 'board, knife, plate, counter, faucet, handles and phone', prep: 'Pat the chicken dry, do not rinse it, and cut it into ¾ inch pieces.', quick: 'cut the chicken into ¾ inch pieces' } as const;
+const chicken = { name: 'chicken', it: 'it', timer: 'Chicken', g: 150, cut: '¾ inch pieces', oil: 4.5, salt: 0.7, raw: 'board, knife, counter, faucet, handles and phone', prep: 'Pat the chicken dry, do not rinse it, and cut it into ¾ inch pieces.', quick: 'cut the chicken into ¾ inch pieces' } as const;
 const PROTEIN = {
   bonelessThighs: {
     ...chicken, min: [7, 9], cook: `${pan}Add the chicken in one layer for {timer:protein}. Leave it 2 minutes, then stir now and then.`, cue: 'A steady sizzle, and gold patches underneath before you stir.',
@@ -32,16 +32,16 @@ const PROTEIN = {
     ready: 'taste one. It should be crisp outside and soft inside. If not, 2 more minutes.', readyShort: 'crisp outside, soft inside? If not, 2 more minutes.', wrong: { sign: 'They pop out of the pan', fix: 'They were damp. Rest the lid on, tilted, until it calms down.' },
   },
   salmon: {
-    name: 'salmon', it: 'it', timer: 'Salmon', g: 170, cut: '1 fillet each, skin on', min: [9, 10], oil: 2.25, salt: 0.7, raw: 'board, plate, counter and faucet',
+    name: 'salmon', it: 'it', timer: 'Salmon', g: 170, cut: '1 fillet each, skin on', min: [9, 10], oil: 2.25, salt: 0.7, raw: 'board, counter and faucet',
     prep: 'Pat the salmon very dry, the skin too.', quick: 'pat the salmon very dry', cook: `${pan}Lay the salmon in, skin down, for {timer:protein}. Leave it 6 minutes, then turn it over.`, cue: 'The pale color climbs up the side. Turn it when it is most of the way up.',
-    ready: 'probe it. Safe minimum {temp:fish}. Many cooks stop at {lower:fish} for a softer center.', readyShort: 'safe minimum {temp:fish}, or {lower:fish} for a softer center.',
+    ready: 'probe it. Safe minimum {temp:fish}. Many cooks stop at {lower:fish} for a softer center.', readyShort: 'safe minimum {temp:fish}. Below it, softer: {lower:fish}.',
     check: { temp: 'fish', probe: 'Into the thickest part, from the side.' }, wrong: { sign: 'The skin sticks', fix: 'Wait 1 more minute. It lets go when it is crisp.' },
   },
   shrimp: {
-    name: 'shrimp', it: 'them', timer: 'Shrimp', g: 150, cut: 'whole, patted dry', min: [4, 5], oil: 4.5, salt: 0.35, raw: 'board, plate, counter and faucet', look: true,
+    name: 'shrimp', it: 'them', timer: 'Shrimp', g: 150, cut: 'whole, patted dry', min: [4, 5], oil: 4.5, salt: 0.35, raw: 'board, counter and faucet', look: true,
     prep: 'Pat the shrimp very dry with paper towels.', quick: 'pat the shrimp very dry', cook: `${pan}Lay the shrimp in flat for {timer:protein}. Turn each one over halfway.`, cue: 'They curl into a loose C and turn pink, one side then the other.',
     ready: 'cut the thickest one open. It should be pearly or white, not gray and glassy. If not, 1 more minute.', readyShort: 'pearly or white all through? If not, 1 more minute.',
-    check: { temp: 'shellfish', probe: 'Cut the thickest shrimp in half and look at the middle.' }, wrong: { sign: 'Water pools in the pan', fix: 'They were wet or still icy. Tip the water out over the sink and carry on.' },
+    check: { temp: 'shellfish', probe: 'Cut the thickest shrimp in half and look at the middle.' }, wrong: { sign: 'Water pools in the pan', fix: 'They were wet or still icy. Burner off, spoon the water into a cup, then light it again.' },
   },
   chickenBreast: {
     ...chicken, min: [6, 8], cook: `${pan}Add the chicken in one layer for {timer:protein}. Leave it 2 minutes, then stir now and then.`, cue: 'A steady sizzle, and the pieces turn from pink to white with gold patches.',
@@ -216,8 +216,8 @@ function make(picks: Picks) {
     } satisfies Step] : []),
     {
       id: 'cook', part: p.timer, hands: 'on', min: { 1: p.min[0], 2: p.min[1] }, pan: 'skillet', tools: ['spatula'],
-      short: pid === 'egg' ? 'Medium-low. Oil, 2 eggs a person, salt. Lid on, {timer:protein}. Wash hands.' : `Front-right, medium. Oil, then the ${p.name}, {timer:protein}.`,
-      text: p.cook, heat: hot(pid === 'egg' ? 'medium-low' : 'medium'), cue: p.cue,
+      short: pid === 'egg' ? 'Medium-low. Oil, 2 eggs a person, salt. Lid on, {timer:protein}. Wash hands.' : `Front-right, medium. Oil, then the ${p.name}, {timer:protein}.${p.raw ? ' Wash the empty plate and your hands.' : ''}`,
+      text: p.cook + (p.raw ? '\nWash the empty plate and your hands.' : ''), heat: hot(pid === 'egg' ? 'medium-low' : 'medium'), cue: p.cue,
       uses: [{ ing: 'neutralOil', g: by(p.oil) }, ...(pid === 'egg' ? [{ ing: pid, g: by(p.g), cut: p.cut }, { ing: 'kosherSalt' as const, g: by(p.salt) }] : [])], timers: [{ id: 'protein', name: p.timer, min: { 1: p.min[0], 2: p.min[1] } }],
       wrong: [{ sign: 'No sizzle', fix: `The pan is not hot yet. Leave the ${p.name} alone until you hear it.` }, p.wrong],
     },

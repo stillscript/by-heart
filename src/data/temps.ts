@@ -22,7 +22,7 @@ export const temps = {
   steak: { food: 'Thick steak, slow oven then hot pan', safe: '145°F', note: 'Then rest 3 minutes', lower: '130 to 135°F', lowerNote: 'Medium rare', pull: '130°F', pullLower: '115°F' },
   braise: { food: 'Short ribs and other braises', safe: '145°F', best: 'About 200°F', bestNote: 'Safe much earlier, but tough until here' },
   fish: { food: 'Fish', safe: '145°F', note: 'Or opaque and flakes easily', lower: '125 to 130°F', lowerNote: 'Softer center, how many cooks like salmon' },
-  shellfish: { food: 'Shrimp, scallops, lobster, crab', safe: 'Pearly or white, and opaque' },
+  shellfish: { food: 'Shrimp, scallops, lobster, crab', safe: 'pearly or white, and opaque' },
   clams: { food: 'Clams, mussels, oysters', safe: 'Shells open during cooking' },
   eggs: { food: 'Eggs', safe: 'Yolk and white firm', lower: 'White set, yolk soft', lowerNote: 'Pasteurized eggs lower the risk' },
   eggDish: { food: 'Egg dishes, such as frittata', safe: '160°F' },

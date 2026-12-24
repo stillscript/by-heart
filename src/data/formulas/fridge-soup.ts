@@ -157,8 +157,16 @@ function make(picks: Picks) {
         { sign: 'It is getting thick', fix: 'Add hot water, half a cup at a time.' },
       ],
     })),
+    ...(rice ? [{
+      id: 'check', part: 'Soup', hands: 'on', min: Math.max(1, lastMin - 1), pan: 'enamelPot', tools: ['thermometer'],
+      short: `${lastRing}: probe for {temp:leftovers}. Low? 2 more minutes.`,
+      text: `${lastRing} rings: stir, then probe the middle of the soup for {temp:leftovers}.\nLow? Simmer 2 more minutes, stir and check again.`,
+      heat: SIMMER, cue: 'Bubbling all over, not only at the edge.', check: { temp: 'leftovers', probe: 'Hold the tip in the middle of the soup, not against the pot.' },
+      why: 'Cold rice drops the heat of the whole pot, so it needs checking.',
+      wrong: [{ sign: 'The number keeps moving', fix: 'Stir and wait until it settles.' }, { sign: 'The rice drank the broth', fix: 'Add half a cup of hot water and bring it back to a simmer.' }],
+    } satisfies Step] : []),
     {
-      id: 'taste-broth', part: 'Soup', hands: 'on', min: Math.max(1, lastMin - 1), kind: 'taste',
+      id: 'taste-broth', part: 'Soup', hands: 'on', min: rice ? 1 : Math.max(1, lastMin - 1), kind: 'taste',
       short: 'Taste the broth. Savory, a bit under-salted. Grate the Parmesan.',
       text: `Let a spoonful of broth cool, then taste it. It should be savory, but a little plain.\nGrate the Parmesan and ${hid === 'basil' ? 'tear' : hid === 'scallion' ? 'slice' : 'chop'} the ${herb} while it simmers.`,
       tools: ['zester', 'board', 'chefKnife'],
@@ -168,14 +176,6 @@ function make(picks: Picks) {
         { sign: 'It tastes salty already', fix: 'Add half a cup of water, and go easy on the Parmesan.' },
       ],
     },
-    ...(rice ? [{
-      id: 'check', part: 'Soup', hands: 'on', min: 1, pan: 'enamelPot', tools: ['thermometer'],
-      short: `${lastRing}: probe for {temp:leftovers}. Low? 2 more minutes.`,
-      text: `${lastRing} rings: stir, then probe the middle of the soup for {temp:leftovers}.\nLow? Simmer 2 more minutes, stir and check again.`,
-      heat: SIMMER, cue: 'Bubbling all over, not only at the edge.', check: { temp: 'leftovers', probe: 'Hold the tip in the middle of the soup, not against the pot.' },
-      why: 'Cold rice drops the heat of the whole pot, so it needs checking.',
-      wrong: [{ sign: 'The number keeps moving', fix: 'Stir and wait until it settles.' }, { sign: 'The rice drank the broth', fix: 'Add half a cup of hot water and bring it back to a simmer.' }],
-    } satisfies Step] : []),
     {
       id: 'finish', part: 'Finish', hands: 'on', min: 1, tools: ['woodenSpoon'],
       short: `${rice ? 'Burner' : `${lastRing}: burner`} off. ${greens.simmer ? '' : `${cap(greens.name)}, `}${greens.simmer ? cap(acid.name.slice(4)) : acid.name.slice(4)} and half the Parmesan in.`,

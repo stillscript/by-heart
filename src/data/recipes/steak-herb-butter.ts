@@ -178,6 +178,7 @@ export default {
       tools: ['board', 'chefKnife'],
       why: 'The vegetables go on this board next. Hands go last because they touch everything else.',
       wrong: [
+        { sign: 'You need to stop for a while', fix: 'Put the steak on the lowest fridge shelf, on its sheet or plate. Take it out again when you carry on.' },
         { sign: 'You touched a raw steak spot after washing', fix: 'Wipe the spot with hot soapy water, then wash your hands again for 20 seconds.' },
         { sign: 'The dish towel touched raw meat', fix: 'Put it in the laundry and take a clean one.' },
       ],
@@ -388,20 +389,20 @@ export default {
     },
     {
       id: 'sear', part: 'Steak', hands: 'on', min: 4, method: 'sear',
-      short: 'Pan timer: blot, oil in, steak in. Turn every minute for {timer:sear}.',
+      short: 'Pan timer: blot, oil the steak, lay it in the dry pan. Turn every minute for {timer:sear}.',
       text: {
-        1: 'Pan timer rings: blot the steak dry. Add the oil and tilt the pan.\nLay the steak in, away from you. Turn it every minute for {timer:sear}.',
-        2: 'Pan timer rings: blot the steak dry. Add the oil and tilt the pan.\nLay the steak in, away from you. Turn it every minute for {timer:sear}.',
-        4: 'Pan timer rings: blot both steaks. Add half the oil and tilt the pan.\nLay one steak in, away from you. Turn it every minute for {timer:sear}.',
+        1: 'Pan timer rings: blot the steak and spread the oil on both sides with a spoon.\nLay it in the dry pan, away from you. Turn it every minute for {timer:sear}.',
+        2: 'Pan timer rings: blot the steak and spread the oil on both sides with a spoon.\nLay it in the dry pan, away from you. Turn it every minute for {timer:sear}.',
+        4: 'Pan timer rings: blot both steaks. Spread half the oil on one with a spoon.\nLay it in the dry pan, away from you. Turn it every minute for {timer:sear}.',
       },
-      pan: 'castIron', tools: ['tongs', 'mitts'],
+      pan: 'castIron', tools: ['tongs', 'mitts', 'spoons'],
       heat: { on: 'burner', burner: 'front-right', level: 'high', flame: 'Flames covering the whole base of the pan, not climbing the sides' },
       cue: 'A loud, steady sizzle at once. Each side turns deep brown with darker edges.',
       uses: [{ ing: 'neutralOil', g: { 1: 9, 2: 9, 4: 18 }, eaten: 0.5 }],
       timers: [{ id: 'sear', name: 'Sear', min: 3 }],
       why: 'Turning often browns both sides while neither side gets too hot.',
       wrong: [
-        { sign: 'The oil catches fire', fix: 'Burner off. Slide a baking sheet over the pan and leave it. Never use water. If it spreads, get out and call 911.' },
+        { sign: 'The oil catches fire', fix: 'Burner off. Slide a metal lid or a clean baking sheet over the pan and leave it. Never use water. If it spreads, get out and call 911.' },
         { sign: 'Only a quiet sizzle', fix: 'The pan was not hot enough. Leave the steak still for a full 2 minutes before you turn it.' },
         { sign: 'It sticks', fix: 'Wait 30 seconds and try again. It lets go when the crust has formed.' },
         { sign: 'Thick smoke', fix: 'Turn the burner to medium. The pan holds plenty of heat to finish.' },
@@ -424,8 +425,8 @@ export default {
     },
     {
       id: 'second', part: 'Steak', hands: 'on', min: 7, method: 'sear', servings: [4],
-      short: 'First steak to a clean plate. Oil, next steak in, {timer:second}. Second steak timer: brown the fat, probe.',
-      text: 'First steak onto a clean plate. High flame 1 minute, then the last oil and steak two, {timer:second}.\nTurn every minute. Second steak timer rings: brown the fat, probe.',
+      short: 'First steak to a clean plate. Oil steak two, lay it in, {timer:second}. Second steak timer: brown the fat, probe.',
+      text: 'First steak onto a clean plate. High flame, 1 minute. Oil steak two, lay it in, {timer:second}.\nTurn every minute. Second steak timer rings: brown the fat, probe.',
       pan: 'castIron', tools: ['tongs', 'thermometer', 'plate', 'mitts'],
       heat: { on: 'burner', burner: 'front-right', level: 'high', flame: 'Flames covering the whole base of the pan, not climbing the sides' },
       cue: 'The same loud sizzle as the first one, and the same deep brown.',
@@ -441,13 +442,13 @@ export default {
     // Air fryer: the same idea, with hot air for the crust.
     {
       id: 'crust', part: 'Steak', hands: 'on', min: { 1: 5, 2: 5, 4: 6 }, method: 'fryer',
-      short: 'Oil the steak. Hot setting for {timer:crust}.',
+      short: 'Steak onto a plate, blot, oil, back in. Hot setting for {timer:crust}.',
       text: {
-        1: 'Blot the steak dry and coat both sides with the oil.\nTurn the left drawer up as shown. Cook for {timer:crust}.',
-        2: 'Blot the steak dry and coat both sides with the oil.\nTurn the left drawer up as shown. Cook for {timer:crust}.',
-        4: 'Blot both steaks dry and coat every side with the oil.\nTurn both drawers up as shown. Cook for {timer:crust}.',
+        1: 'Lift the steak onto a plate with tongs. Blot it, oil both sides, put it back.\nTurn the left drawer up as shown. Cook for {timer:crust}.',
+        2: 'Lift the steak onto a plate with tongs. Blot it, oil both sides, put it back.\nTurn the left drawer up as shown. Cook for {timer:crust}.',
+        4: 'Lift the steaks onto a plate with tongs. Blot them, oil every side, put them back.\nTurn both drawers up as shown. Cook for {timer:crust}.',
       },
-      pan: 'fryer', tools: ['tongs', 'mitts', 'trivet', 'spoons'],
+      pan: 'fryer', tools: ['tongs', 'mitts', 'trivet', 'spoons', 'plate'],
       heat: {
         1: { on: 'fryer', left: { food: 'Steak', setF: 400 } },
         2: { on: 'fryer', left: { food: 'Steak', setF: 400 } },
