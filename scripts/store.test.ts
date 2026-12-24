@@ -25,7 +25,7 @@ assert.deepEqual([old.cooking?.away, old.cooking?.timers], [true, []], 'but wait
 
 save({ cooking: { ...cooking, plan: 'p1' }, plan: [{ id: 'p1', date: '2027-01-03', recipe: 'x', servings: 2, method: 'oven' }], cooked: [{ id: 'old', recipe: 'x', at: 5, servings: 4, method: 'oven', left: 3 }] });
 cook({ step: 'plate' });
-const id = finish('F', { recipe: 'x', portions: 2 });
+const id = finish('F', { portions: 2, left: saved().cooked, frozen: [] });
 assert.equal(saved().cooking, null);
 const disk = JSON.parse(kept.get('byheart.data')!);
 assert.equal(disk.cooked.at(-1).id, id, 'finishing is remembered');

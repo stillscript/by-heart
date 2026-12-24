@@ -156,7 +156,7 @@ a.primary, a.quiet, label.quiet { display: grid; align-content: center; text-ali
 .page .go + .pick { margin-top: 14px; }
 .see { position: sticky; bottom: calc(var(--bar) + 12px + env(safe-area-inset-bottom)); }
 .empty { font-size: 1.125rem; color: var(--soft); text-wrap: pretty; margin-top: 8px; }
-.go { display: flex; align-items: center; gap: 12px; min-height: 56px; margin-top: 12px; padding: 0 14px; border-radius: 14px; background: var(--well); font-weight: 650; text-decoration: none; } .go .icon { color: var(--herb); } .go .icon:last-child { margin-left: auto; }
+.go { width: 100%; text-align: left; display: flex; align-items: center; gap: 12px; min-height: 56px; margin-top: 12px; padding: 0 14px; border-radius: 14px; background: var(--well); font-weight: 650; text-decoration: none; } .go .icon { color: var(--herb); } .go .icon:last-child { margin-left: auto; }
 .dock { position: fixed; inset: auto 0 0; z-index: 1; background: var(--plate); }
 .tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .tabs a { min-height: var(--bar); display: grid; place-items: center; align-content: center; gap: 3px; text-decoration: none; color: var(--soft); font-weight: 600; line-height: 1.1; }
@@ -169,6 +169,7 @@ a.primary, a.quiet, label.quiet { display: grid; align-content: center; text-ali
 .cover > a:first-child { display: flex; flex-direction: column; justify-content: flex-end; min-height: min(34svh, 300px); padding: 18px 20px; border-radius: 16px; text-decoration: none; }
 .cover span { font-weight: 650; } .cover strong { font: 400 clamp(1.875rem, 8.5cqi, 2.625rem)/1.08 var(--display); margin: 4px 0 10px; text-wrap: balance; } .cover small { color: inherit; font-size: 1.0625rem; } .cover small + small { margin-top: 6px; opacity: .85; }
 .has-photo > a:first-child { padding: 0; background: none; color: var(--ink); min-height: 0; } .has-photo img { width: 100%; height: min(34svh, 340px); object-fit: cover; border-radius: 16px; margin-bottom: 12px; } .has-photo > a strong { font-size: 1.75rem; margin: 2px 0 4px; } .has-photo > a:first-child small { color: var(--soft); }
+.warn { margin-top: 12px; padding: 12px 16px; border-left: 4px solid var(--ink); background: var(--well); border-radius: 0 12px 12px 0; font-weight: 600; }
 .jobs li { margin-top: 12px; padding: 12px 16px; border-left: 4px solid var(--herb); background: var(--well); border-radius: 0 12px 12px 0; }
 .box { padding: 12px 0; border-top: 1px solid var(--line); } ul > .box:first-child { border: 0; } .box small { display: block; font-size: 1rem; } .box p > a { display: block; padding: 13px 0; margin: -13px 0; text-underline-offset: 4px; }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; } .acts > :not(.primary, .quiet) { display: grid; place-items: center; min-height: 48px; padding: 0 14px; border-radius: 12px; background: var(--well); font-weight: 600; text-decoration: none; }
@@ -229,6 +230,7 @@ label.plain { display: flex; align-items: center; min-height: 48px; cursor: poin
   .recipe > section { position: sticky; top: 0; height: 100dvh; overflow: auto; display: flex; flex-direction: column; padding: max(28px, env(safe-area-inset-top)) 32px 0 max(28px, env(safe-area-inset-left)); border-right: 1px solid var(--line); }
   .recipe > section > * { flex: none; }
   .recipe > section > img { width: 100%; height: auto; flex: 1 1 0; min-height: 0; margin: 0 0 18px; border-radius: 14px; }
+  .recipe > section > img:has(~ .warn) { display: none; }
   .recipe h1 { font-size: clamp(1.75rem, 3.7cqi, 3rem); }
   .recipe article { padding: 0 max(28px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) 36px; }
   .recipe footer { position: sticky; bottom: 0; margin-top: auto; padding-inline: 0; border: 0; }
@@ -262,7 +264,7 @@ label.plain { display: flex; align-items: center; min-height: 48px; cursor: poin
 .part b { color: var(--ink); }
 .say h1 { font-size: var(--step); font-weight: 560; line-height: 1.24; letter-spacing: -.005em; text-wrap: pretty; }
 .say .line { display: block; } .say .line + .line { margin-top: .32em; }
-.hold { white-space: nowrap; }
+.hold { white-space: nowrap; } .hold .time { white-space: normal; }
 .cook .time { min-height: 0; font-weight: 720; color: var(--herb); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; position: relative; }
 .cook .time::after { content: ''; position: absolute; inset: -14px -8px; }
 /* While a timer waits to be started, starting it is the main thing to do */
@@ -504,3 +506,4 @@ label.plain { display: flex; align-items: center; min-height: 48px; cursor: poin
 @keyframes step { from { opacity: 0; transform: translateX(14px); } }
 @keyframes done { to { background: var(--ink); color: var(--plate); border-color: var(--ink); } }
 @media (prefers-reduced-motion: reduce) { *:not(.more), ::before, ::after { animation: none !important; transition: none !important; } .timer.done { outline: 3px solid var(--ink); outline-offset: -6px; } }
+.stackup { display: grid; gap: 12px; margin: 16px 0; }

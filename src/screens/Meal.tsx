@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { dish } from '../data/dishes.ts';
 import { nutrients } from '../data/ingredients.ts';
 import type { Dish } from '../data/types.ts';
-import { dayInText, eatBy, iso } from '../lib/plan.ts';
+import { eatBy, iso, leftoverNote, onDay, spoiled } from '../lib/plan.ts';
 import { keepPhoto, useOwnPhoto } from '../lib/photos.ts';
 import { portion, tallyLine } from '../lib/tally.ts';
 import { edit, save, toggle, useSaved, type Cooked } from '../lib/store.ts';
@@ -23,13 +23,12 @@ export function Meal({ id }: { id: string }) {
   if (!c || !d) return <main className="page"><section><Top home="#/recipes" name="Recipes" /><p className="empty">This meal is no longer here.</p></section></main>;
   const set = (patch: Partial<Cooked>) => edit('cooked', id, patch);
   const fav = favorites.includes(d.id);
-  const day = dayInText(iso(c.at));
   return (
     <main className="page meal">
       <section>
         <Top home="#/week" name="Week" />
         <h1>{d.name}</h1>
-        <p className="note">Cooked {/^[ty]/.test(day) ? day : `on ${day}`}, for {c.servings}.</p>
+        <p className="note">Cooked {onDay(iso(c.at))}, for {c.servings}.</p>
         <Shot c={c} />
       </section>
       <section>
@@ -40,10 +39,10 @@ export function Meal({ id }: { id: string }) {
         {(d.tag === 'B' || c.servings > 1) && (
           <>
             <h2>What is left</h2>
-            <Count label="Portions in the fridge" value={c.left ?? 0} onPick={left => set({ left })} />
-            <Count label="Portions in the freezer" value={c.frozen ?? 0} onPick={frozen => set({ frozen, left: Math.max(0, (c.left ?? 0) - Math.max(0, frozen - (c.frozen ?? 0))) })} />
-            {!!c.left && <p className="note">Eat what is in the fridge by {dayInText(eatBy(c))}.{c.left > 2 && ` ${d.freeze ?? 'Freeze what you will not eat by then, today.'}`}</p>}
-            {!!c.left && <Remixes of={d.id} />}
+            <Count label="Portions in the fridge" value={c.left ?? 0} max={spoiled(c) ? c.left ?? 0 : undefined} onPick={left => set({ left })} />
+            <Count label="Portions in the freezer" value={c.frozen ?? 0} max={spoiled(c) ? c.frozen ?? 0 : undefined} onPick={frozen => set({ frozen, left: Math.max(0, (c.left ?? 0) - Math.max(0, frozen - (c.frozen ?? 0))) })} />
+            {!!c.left && <p className="note">{leftoverNote(c)}{c.left > 2 && iso() < eatBy(c) && ` ${d.freeze ?? 'Freeze what you will not eat by then, today.'}`}</p>}
+            {!!c.left && !spoiled(c) && <Remixes of={d.id} />}
           </>
         )}
         <Tally d={d} c={c} set={set} />
@@ -77,8 +76,8 @@ function Shot({ c }: { c: Cooked }) {
   );
 }
 
-const Count = ({ label, value, onPick, min = 0 }: { label: string; value: number; onPick: (n: number) => void; min?: number }) => (
-  <div className="count" role="group" aria-label={label}><span>{label}</span><button data-repeat disabled={value <= min} aria-label="One fewer" onClick={() => onPick(value - 1)}>−</button><b role="status">{value}</b><button data-repeat aria-label="One more" onClick={() => onPick(value + 1)}>+</button></div>
+const Count = ({ label, value, onPick, min = 0, max = Infinity }: { label: string; value: number; onPick: (n: number) => void; min?: number; max?: number }) => (
+  <div className="count" role="group" aria-label={label}><span>{label}</span><button data-repeat disabled={value <= min} aria-label="One fewer" onClick={() => onPick(value - 1)}>−</button><b role="status">{value}</b><button data-repeat disabled={value >= max} aria-label="One more" onClick={() => onPick(value + 1)}>+</button></div>
 );
 
 /** Numbers for the food log: shown, correctable, then copied as one line. */

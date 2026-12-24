@@ -109,7 +109,7 @@ export default {
     {
       id: 'wash', part: 'Chicken', hands: 'on', min: 4, kind: 'wash',
       short: 'Wash board, knife, bowl, any tongs. Wipe counter, faucet, handles, phone. Hands last, 20 seconds.',
-      text: 'Trash wrapper, towels. Hot soapy wash: board, knife, bowl, any tongs.\nWipe counter, faucet, handles. Disinfecting wipe for this phone. Hands last, 20 seconds.',
+      text: 'Trash the wrapper and towels. Wash the board, knife, bowl and tongs, hot and soapy.\nDisinfecting wipe: counter, faucet, handles, phone. Wash your hands last, 20 seconds.',
       tools: ['board', 'chefKnife', 'smallBowl', 'tongs'],
       why: 'You carve on this board later, so it has to be properly clean.',
       wrong: [

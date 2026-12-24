@@ -6,7 +6,8 @@ import { temps, type Temp, type TempKey } from '../data/temps.ts';
 import { about, amount, at, fill, heatOf, minutesToPlate, stepsFor, token } from '../lib/recipe.ts';
 import { useWakeLock } from '../lib/device.ts';
 import { back, go as visit } from '../lib/nav.ts';
-import { cook, finish, save, useSaved, type Cooking, type RunningTimer } from '../lib/store.ts';
+import { leftovers } from '../lib/plan.ts';
+import { cook, finish, save, saved, useSaved, type Cooking, type RunningTimer } from '../lib/store.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { Sheet } from '../ui/Sheet.tsx';
 import { Station } from '../ui/Station.tsx';
@@ -121,7 +122,7 @@ export function Cook({ recipe, cooking }: { recipe: Dish; cooking: Cooking }) {
       <nav className="cook-nav">
         <button className="prev" disabled={i === 0} aria-label="Back" onClick={() => go(i - 1)}><Icon n="back" size={30} /></button>
         <button className="oops" onClick={() => setSheet('help')}>Something’s wrong</button>
-        <button className="next" onClick={() => (next ? go(i + 1) : visit(`#/meal/${finish(recipe.tag, recipe.from && { recipe: recipe.from.recipe, portions: at(recipe.from.portions, n) })}`, true))}>{!next ? 'Finish' : next.kind === 'eat' ? 'Eat' : 'Next'}<Icon n={next ? 'next' : 'check'} size={30} /></button>
+        <button className="next" onClick={() => (next ? go(i + 1) : visit(`#/meal/${finish(recipe.tag, recipe.from && { ...leftovers(saved(), recipe.from.recipe), portions: at(recipe.from.portions, n) })}`, true))}>{!next ? 'Finish' : next.kind === 'eat' ? 'Eat' : 'Next'}<Icon n={next ? 'next' : 'check'} size={30} /></button>
       </nav>
 
       <p className="unseen" role="status" key="said">{`Step ${i + 1}. ${fill(at(step.text, n).replace(/\{timer:(\w+)\}/g, (_, id) => `${at(step.timers!.find(t => t.id === id)!.min, n)} minutes`), cooking.started)}`}</p>

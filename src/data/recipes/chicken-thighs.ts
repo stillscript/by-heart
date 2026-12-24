@@ -213,9 +213,9 @@ export default {
       id: 'wash', part: 'Chicken', hands: 'on', min: 3, kind: 'wash',
       short: 'Wash board, knife, bowl, tongs. Wipe counter, faucet, handles, phone. Hands last, 20 seconds.',
       text: {
-        1: 'Trash wrapper and towels. Wash board, knife, bowl in hot soapy water.\nWipe counter, faucet, handles. Disinfecting wipe for this phone. Hands last, 20 seconds.',
-        2: 'Trash wrapper and towels. Wash board, knife, bowl in hot soapy water.\nWipe counter, faucet, handles. Disinfecting wipe for this phone. Hands last, 20 seconds.',
-        4: 'Trash wrapper, towels. Hot soapy wash: board, knife, bowl, any tongs.\nWipe counter, faucet, handles. Disinfecting wipe for this phone. Hands last, 20 seconds.',
+        1: 'Trash the wrapper and towels. Wash the board, knife and bowl, hot and soapy.\nDisinfecting wipe: counter, faucet, handles, phone. Wash your hands last, 20 seconds.',
+        2: 'Trash the wrapper and towels. Wash the board, knife and bowl, hot and soapy.\nDisinfecting wipe: counter, faucet, handles, phone. Wash your hands last, 20 seconds.',
+        4: 'Trash the wrapper and towels. Wash the board, knife, bowl and tongs, hot and soapy.\nDisinfecting wipe: counter, faucet, handles, phone. Wash your hands last, 20 seconds.',
       },
       tools: ['board', 'chefKnife', 'smallBowl', 'tongs'],
       why: 'Hands go last because they touch everything else.',
@@ -519,7 +519,7 @@ export default {
     {
       id: 'eat', part: 'Dinner', hands: 'off', min: 20, kind: 'eat',
       short: 'Eat. Leftovers in the fridge within 2 hours.',
-      text: 'Sit down and eat while the skin is crisp.\nLeftovers go in the fridge within 2 hours.',
+      text: 'Sit down and eat while the skin is crisp.\nPacking up can wait, but not more than 2 hours.',
       wrong: [
         { sign: 'The meat looks pink near the bone', fix: 'Color does not tell you. If every thigh read {temp:thighs} or more, it is safe. If you did not check, or one was low, cook it until it reads {temp:thighs}.' },
         { sign: 'It needs something', fix: 'Squeeze the lemon wedge over the beans and the meat. If it still tastes flat, add a small pinch of salt.' },

@@ -72,13 +72,13 @@ export function amount(id: IngredientId, g: number, salt: Salt): { main: string;
 }
 
 /** What goes in the cart: whole things, the way a shop sells them. */
-export function inShop(id: IngredientId, g: number, salt: Salt): string {
+export function inShop(id: IngredientId, g: number, salt: Salt, more?: boolean): string {
   const { buy, each, kind } = ingredients[id];
   const { main, also } = amount(id, g, salt);
-  const unit = buy ?? each;
-  if (!unit) return kind === 'staple' ? `One pack lasts. This takes ${also && g >= 15 ? also : main}` : main;
+  const unit = more ? each : buy ?? each;
+  if (!unit) return more ? `${main} more` : kind === 'staple' ? `One pack lasts. This takes ${also && g >= 15 ? also : main}` : main;
   const n = Math.max(1, Math.ceil(g / unit[0] - 0.1));
-  return `${n} ${unit[n > 1 ? 2 : 1]}${buy ? '' : `, ${main}`}`;
+  return `${n} ${more ? 'more ' : ''}${unit[n > 1 ? 2 : 1]}${buy ? '' : `, ${main}`}`;
 }
 
 /** Everything that goes in, added up across the steps. */

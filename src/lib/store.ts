@@ -34,6 +34,8 @@ export interface Saved {
   stores: Partial<Record<IngredientId, Store>>;
   /** Ticked off on this shop, and things typed in by hand */
   cart: string[];
+  /** The day the first thing in the cart was ticked. Raw food counts its days from here. */
+  cartDay?: string;
   extras: string[];
   /** Fresh things to use up */
   using: IngredientId[];
@@ -87,20 +89,30 @@ export function cook(patch: Partial<Cooking>) {
   if (state.cooking) save({ cooking: { ...state.cooking, ...patch } });
 }
 
-/** Turns the cook into a remembered meal, and returns its id. */
-export function finish(tag: 'B' | 'F', from?: { recipe: string; portions: number }): string | undefined {
+/** Turns the cook into a remembered meal, and returns its id. `from` is the leftovers it can use, best first. */
+export function finish(tag: 'B' | 'F', from?: { portions: number; left: Cooked[]; frozen: Cooked[] }): string | undefined {
   const { cooking, cooked, plan, using } = state;
   if (!cooking) return;
   const { recipe, servings, method, swaps, picks, guest } = cooking;
-  const parent = from && cooked.findLast(c => c.recipe === from.recipe && c.left);
+  const used = new Map<string, Cooked>();
+  let need = from?.portions ?? 0;
+  let since: number | undefined;
+  for (const place of ['left', 'frozen'] as const) for (const c of from?.[place] ?? []) {
+    const n = Math.min(need, c[place]!);
+    if (!n) continue;
+    need -= n;
+    used.set(c.id, { ...(used.get(c.id) ?? c), [place]: c[place]! - n });
+    // Frozen food took a night to thaw, so it starts a day old.
+    since = Math.min(since ?? Infinity, place === 'left' ? c.since ?? c.at : Date.now() - 864e5);
+  }
   // Opened from the recipe list instead of the plan, it still counts as today's meal.
   const planned = cooking.plan ?? plan.find(p => p.recipe === recipe && p.date === new Date().toLocaleDateString('sv'))?.id;
-  const meal: Cooked = { id: newId(), recipe, at: Date.now(), servings, method, swaps, picks, left: tag === 'B' ? Math.max(0, servings - (guest ? 2 : 1)) : 0, since: parent && (parent.since ?? parent.at) };
+  const meal: Cooked = { id: newId(), recipe, at: Date.now(), servings, method, swaps, picks, left: tag === 'B' ? Math.max(0, servings - (guest ? 2 : 1)) : 0, since };
   save({
     cooking: null,
     plan: plan.filter(p => p.id !== planned),
     using: using.filter(i => !Object.values(picks ?? {}).flat().includes(i)),
-    cooked: [...cooked.map(c => (c === parent ? { ...c, left: Math.max(0, c.left! - from!.portions) } : c)), meal],
+    cooked: [...cooked.map(c => used.get(c.id) ?? c), meal],
   });
   return meal.id;
 }

@@ -19,6 +19,7 @@ export function dayName(date: string, today = iso()) {
 
 /** The same day in the middle of a sentence: "today", but "Tuesday". */
 export const dayInText = (date: string) => dayName(date).replace(/^(Today|Tomorrow|Yesterday)$/, w => w.toLowerCase());
+export const onDay = (date: string) => dayInText(date).replace(/^[A-Z]/, d => `on ${d}`);
 
 export const long = (min: number) => [min >= 60 && `${Math.floor(min / 60)} hr`, (min % 60 || min < 60) && `${min % 60} min`].filter(Boolean).join(' ');
 export const minutes = (d: Dish, c: Choice) => Math.round(minutesToPlate(stepsFor(d, c), 0, c.servings) / 5) * 5;
@@ -51,19 +52,20 @@ export function usual(d: Dish, s: Saved, using: IngredientId[] = []): Choice {
 
 export const upcoming = (s: Saved, today = iso()) => s.plan.filter(p => !p.date || p.date >= today).toSorted((a, b) => (a.date || '9').localeCompare(b.date || '9'));
 
-/** A meal that didn't happen waits under "Soon" for a week, so the food bought for it isn't forgotten. */
-export const missed = (plan: Planned[], today = iso()) => plan.filter(p => !p.date || p.date >= today || (p.recipe && between(p.date, today) <= 7)).map(p => (p.date && p.date < today ? { ...p, date: '', frozen: false } : p));
+/** A meal that didn't happen waits under "Soon", for a week or longer if raw food was bought, so the food bought for it isn't forgotten. */
+export const missed = (plan: Planned[], today = iso()) => plan.filter(p => !p.date || p.date >= today || (p.recipe && (between(p.date, today) <= 7 || p.bought?.some(i => ingredients[i].keep)))).map(p => (p.date && p.date < today ? { ...p, date: '', frozen: false } : p));
 
+const food = (i: IngredientId) => ingredients[i].name.split(',')[0].toLowerCase();
 /** Raw meat or fish that has been in the fridge too long. It no longer counts as in the house. */
-const tooOld = (p: Planned, ing: IngredientId, today: string) => !p.frozen && !!p.shopped && between(p.shopped, today) > (ingredients[ing].keep ?? Infinity);
+export const tooOld = (p: Planned, ing: IngredientId, today = iso()) => !!p.bought?.includes(ing) && !p.frozen && !!p.shopped && between(p.shopped, today) > (ingredients[ing].keep ?? Infinity);
 
-export interface Want { ing: IngredientId; g: number; meals: Planned[]; have: boolean }
+export interface Want { ing: IngredientId; g: number; meals: Planned[]; have: boolean; /** Some of it is here already */ more?: boolean }
 /** Everything the planned meals need, duplicates combined. `have` is what is already in the house. */
 export function wants(s: Saved, today = iso()): Want[] {
   const sum = new Map<string, Want>();
-  const add = (p: Planned, ing: IngredientId, g: number, have: boolean) => {
+  const add = (p: Planned, ing: IngredientId, g: number, have: boolean, more?: boolean) => {
     const w = sum.get(ing + have) ?? { ing, g: 0, meals: [], have };
-    if (g > 0) sum.set(ing + have, { ...w, g: w.g + g, meals: [...w.meals, p] });
+    if (g > 0) sum.set(ing + have, { ...w, more: w.meals.length ? w.more && more : more, g: w.g + g, meals: [...w.meals, p] });
   };
   for (const p of upcoming(s, today)) {
     const d = dish(p.recipe);
@@ -71,7 +73,7 @@ export function wants(s: Saved, today = iso()): Want[] {
       const shelf = ingredients[ing].kind === 'staple' && s.pantry[ing] === 'have';
       const here = shelf ? g : p.bought?.includes(ing) && !tooOld(p, ing, today) ? Math.min(g, p.got?.[ing] ?? g) : 0;
       add(p, ing, here, true);
-      add(p, ing, g - here, false);
+      add(p, ing, g - here, false, here > 0);
     }
   }
   return [...sum.values()];
@@ -83,13 +85,18 @@ export function stocked(plan: Planned[], ids: IngredientId[], today = iso()): Pl
     const d = dish(p.recipe);
     const mine = d && (!p.date || p.date >= today) ? shopping(d, p).filter(x => ids.includes(x.ing)) : [];
     if (!mine.length) return p;
-    const newRaw = mine.some(({ ing }) => ingredients[ing].keep && (!p.bought?.includes(ing) || tooOld(p, ing, today)));
+    const isNew = (i: IngredientId) => !p.bought?.includes(i) || tooOld(p, i, today);
+    const raw = mine.filter(x => ingredients[x.ing].keep);
+    const newRaw = raw.some(x => isNew(x.ing));
+    // Something raw from before is still good, so its earlier day counts.
+    const older = p.bought?.some(i => ingredients[i].keep && !isNew(i));
+    const more = raw.some(x => x.g > (p.got?.[x.ing] ?? x.g));
     return {
       ...p,
       bought: [...new Set([...(p.bought ?? []), ...mine.map(x => x.ing)])],
       got: { ...p.got, ...Object.fromEntries(mine.map(x => [x.ing, x.g])) },
-      shopped: newRaw ? today : p.shopped ?? today,
-      frozen: newRaw ? false : p.frozen,
+      shopped: newRaw && !older || more && p.frozen ? today : p.shopped ?? today,
+      frozen: newRaw || more ? false : p.frozen,
     };
   });
 }
@@ -97,25 +104,65 @@ export const toBuy = (s: Saved, p?: Planned) => wants(s).filter(w => !w.have && 
 
 /** Three days in the fridge, and never past four. Food made from leftovers keeps the first date. */
 export const eatBy = (c: Cooked) => plus(iso(c.since ?? c.at), 3);
+export const spoiled = (c: Cooked, date = iso()) => date > plus(eatBy(c), 1);
+/** What to do with the portions in the fridge. */
+export function leftoverNote(c: Cooked, today = iso()) {
+  const days = between(eatBy(c), today);
+  return days > 1 ? 'Past 4 days, so throw it out.' : days === 1 ? 'One day past its label. Eat it today or throw it out.' : days === 0 ? 'Eat it today.' : `Eat it by ${dayInText(eatBy(c))}.`;
+}
+
+/** Safe leftovers of a dish on a day: the fridge first, then the freezer, oldest first. */
+export const leftovers = (s: Saved, recipe: string, date = iso()) => {
+  const all = s.cooked.filter(c => c.recipe === recipe);
+  return { left: all.filter(c => c.left && !spoiled(c, date)), frozen: all.filter(c => c.frozen) };
+};
+/** What to do when a dinner from leftovers has to use the frozen ones. */
+export function thaw(s: Saved, d: Dish, p?: Planned, today = iso()): string | undefined {
+  if (!d.from) return;
+  const { left, frozen } = leftovers(s, d.from.recipe, p?.date || today);
+  if (left.length || !frozen.length) return;
+  const name = `the frozen ${dish(d.from.recipe)!.name}`;
+  const days = p?.date ? between(today, p.date) : 0;
+  return days > 1 ? `Use ${name} for this. Move it to the fridge the night before.`
+    : days === 1 ? `Move ${name} to the fridge tonight. You cook ${onDay(p!.date)}.`
+    : `Use ${name}. If it is still hard, thaw it in the microwave and cook it right away.`;
+}
+
+/** Why a meal should not be cooked as planned: raw food that is too old, or leftovers that are gone or will be. */
+export function trouble(s: Saved, d: Dish, p?: Planned, today = iso()): string | undefined {
+  const old = p?.bought?.find(i => tooOld(p, i, today));
+  if (old) return `Do not cook the ${food(old)} from ${shortDate(p!.shopped!)} unless it was frozen. It is too old. Buy it fresh first.`;
+  if (!d.from) return;
+  const name = dish(d.from.recipe)!.name;
+  const then = leftovers(s, d.from.recipe, p?.date || today);
+  if (then.left.length || then.frozen.length) return;
+  const last = leftovers(s, d.from.recipe, today).left.at(-1);
+  return last ? `Move this one sooner. Your ${name} has to be eaten by ${dayInText(eatBy(last))}.` : `This needs leftover ${name}, and there is none safe to use. Cook that first.`;
+}
 
 export interface Job { text: string; /** Raw food that can be marked as frozen, or as thrown out once it is too old */ raw?: { plan: Planned; ing: IngredientId }; old?: boolean }
 /** Short things to do today so a later meal works, and so nothing raw is kept too long. */
 export function reminders(s: Saved, today = iso()): Job[] {
-  return upcoming(s, today).flatMap(p => (p.bought ?? []).flatMap((ing): Job[] => {
-    const { name, keep, thaw = 1 } = ingredients[ing];
+  return upcoming(s, today).flatMap(p => [...fromFreezer(s, p, today), ...(p.bought ?? []).flatMap((ing): Job[] => {
+    const { keep, thaw = 1 } = ingredients[ing];
     if (!keep || !p.shopped) return [];
-    const food = name.split(',')[0].toLowerCase();
     if (p.frozen) {
-      if (p.date === today) return [{ text: `Is the ${food} still frozen? Seal it in a bag, sink it in cold water, change the water every 30 minutes, then cook it right away.` }];
-      return p.date && between(today, p.date) <= thaw ? [{ text: `Move the ${food} from the freezer to the fridge tonight, on a plate. It is for ${dayInText(p.date)}.` }] : [];
+      if (p.date === today) return [{ text: `Still frozen? Seal the ${food(ing)} in a bag, sink it in cold water, change the water every 30 minutes, then cook it right away.` }];
+      return p.date && between(today, p.date) <= thaw ? [{ text: `Move the ${food(ing)} from the freezer to the fridge tonight, on a plate. You cook ${onDay(p.date)}.` }] : [];
     }
     const raw = { plan: p, ing };
     const last = plus(p.shopped, keep);
-    if (last < today) return [{ text: `The ${food} from ${shortDate(p.shopped)} is too old to cook if it stayed in the fridge. Throw it out.`, raw, old: true }];
-    if (!p.date) return [{ text: `Cook or freeze the ${food} by ${dayInText(last)}.`, raw }];
-    if (p.date > last) return [{ text: `Freeze the ${food} today, flat in a bag. You cook it on ${dayName(p.date)}, and it only keeps ${keep} days.`, raw }];
-    return today === p.shopped && keep <= 2 && p.date > today ? [{ text: `Keep the ${food} in the fridge, on the bottom shelf. Cook it by ${weekday(last)}.` }] : [];
-  }));
+    if (last < today) return [{ text: `Unless you froze it, throw out the ${food(ing)} from ${shortDate(p.shopped)}. It is too old to cook.`, raw, old: true }];
+    if (!p.date) return [{ text: `Cook or freeze the ${food(ing)} by ${dayInText(last)}.`, raw }];
+    if (p.date > last) return [{ text: `Freeze the ${food(ing)} today, flat in a bag. You cook ${onDay(p.date)}, and the fridge is only safe for ${keep} days.`, raw }];
+    return today === p.shopped && keep <= 2 && p.date > today ? [{ text: `Keep the ${food(ing)} in the fridge, on the bottom shelf. Cook by ${weekday(last)}.` }] : [];
+  })]);
+}
+/** The night before, and on the day. */
+function fromFreezer(s: Saved, p: Planned, today: string): Job[] {
+  const d = dish(p.recipe);
+  const text = d && p.date && between(today, p.date) < 2 && thaw(s, d, p, today);
+  return text ? [{ text }] : [];
 }
 
 /** An easy batch, a batch that teaches something new, and a fresh dish to look forward to. `kept` are the ones not being swapped. */

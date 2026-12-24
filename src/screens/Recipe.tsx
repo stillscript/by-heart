@@ -6,7 +6,7 @@ import { tools, type ToolId } from '../data/kitchen.ts';
 import { photos } from '../data/photos.ts';
 import { useNow, useReadingPlace } from '../lib/device.ts';
 import { back, begin, go } from '../lib/nav.ts';
-import { dayName, iso, long, macros, minutes, shortDate, usual } from '../lib/plan.ts';
+import { dayName, iso, long, macros, minutes, shortDate, thaw, trouble, upcoming, usual } from '../lib/plan.ts';
 import { about, amount, at, fill, servingsOf, shopping, stepsFor } from '../lib/recipe.ts';
 import { cook, edit, newId, save, toggle, useSaved, type Planned } from '../lib/store.ts';
 import { Days } from '../ui/Days.tsx';
@@ -17,6 +17,7 @@ import { Chips, Pick } from '../ui/Pick.tsx';
 import { Sheet } from '../ui/Sheet.tsx';
 import { Timers } from '../ui/Timers.tsx';
 import { workaround } from '../ui/ToolList.tsx';
+import { unplan } from '../ui/Told.tsx';
 import { ToolPic } from '../ui/ToolPic.tsx';
 import { NAMES } from './Meal.tsx';
 
@@ -27,7 +28,7 @@ export function RecipePage({ d, extra }: { d: Dish; extra?: string }) {
   const s = useSaved();
   const { cooked, salt, favorites } = s;
   const cooking = s.cooking?.recipe === d.id ? s.cooking : undefined;
-  const plan: Planned | undefined = extra === 'use' ? undefined : s.plan.find(p => p.id === extra) ?? s.plan.find(p => p.recipe === d.id && p.date >= iso());
+  const plan: Planned | undefined = extra === 'use' ? undefined : s.plan.find(p => p.id === extra) ?? upcoming(s).find(p => p.recipe === d.id);
   const times = cooked.filter(c => c.recipe === d.id);
   const [mine, setMine] = useState<Choice>(() => usual(d, s, extra === 'use' ? s.using : []));
   const [ticked, setTicked] = useState<IngredientId[]>([]);
@@ -54,6 +55,15 @@ export function RecipePage({ d, extra }: { d: Dish; extra?: string }) {
     setSheet(undefined);
   };
 
+  const remove = (p: Planned) => {
+    const raw = p.frozen ? undefined : p.bought?.find(i => ingredients[i].keep);
+    if (raw && !confirm(`You bought ${ingredients[raw].name.split(',')[0].toLowerCase()} for this. Off the plan, nothing will remind you to cook or freeze it. Take the meal off?`)) return;
+    unplan(p, d.name);
+    go('#/week');
+  };
+  const problem = cooking ? undefined : trouble(s, d, plan ?? upcoming(s).find(p => p.recipe === d.id));
+  const frozen = cooking ? undefined : thaw(s, d, plan);
+
   return (
     <main className="recipe" ref={page}>
       <section>
@@ -64,6 +74,8 @@ export function RecipePage({ d, extra }: { d: Dish; extra?: string }) {
         {photo && <img src={photo} alt={photos[d.id]?.src === photo ? photos[d.id].alt : `Your photo of ${d.name}`} />}
         <h1>{d.name}</h1>
         {note ? <p className="last"><b>Next time, you wrote:</b> {note}</p> : <p className="lede">{d.line}</p>}
+        {problem && <p className="warn" role="alert">{problem}</p>}
+        {frozen && <p className="last">{frozen}</p>}
         <button className="open-macros" onClick={() => setSheet('worked')} aria-label="Per serving. How this is worked out"><Macros n={per} note="Per serving, about" /><Icon n="next" /></button>
         {!cooking && (servingsOf(d).length > 1 || d.methods.length > 1) && (
           <div className="choices">
@@ -173,7 +185,7 @@ export function RecipePage({ d, extra }: { d: Dish; extra?: string }) {
         <details className="more-of"><summary>Sources</summary><ul className="plainlist">{d.sources.map(x => <li key={x.url}><a href={x.url} target="_blank" rel="noreferrer">{x.name}</a></li>)}</ul>{!d.tested && !times.length && <p className="note">Written after comparing search summaries of these recipes, not the full pages. Not cooked yet in this kitchen.</p>}</details>
       </article>
 
-      {sheet === 'days' && <Days title={plan ? 'Move it to' : 'Which day?'} value={plan?.date} onPick={place} onRemove={plan && (() => { save({ plan: s.plan.filter(p => p !== plan) }); setSheet(undefined); })} onClose={() => setSheet(undefined)} />}
+      {sheet === 'days' && <Days title={plan ? 'Move it to' : 'Which day?'} value={plan?.date} onPick={place} onRemove={plan && (() => remove(plan))} onClose={() => setSheet(undefined)} />}
       {sheet === 'missing' && (
         <Sheet title="Not ticked yet" button="Back to the recipe" onClose={() => setSheet(undefined)}>
           <dl>{missing.map(({ ing }) => <div key={ing}><dt>{ingredients[ing].name}</dt><dd>{ingredients[ing].swap ?? 'Nothing stands in for this one. It’s a Food Lion walk.'}</dd></div>)}</dl>

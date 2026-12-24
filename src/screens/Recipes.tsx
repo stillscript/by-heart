@@ -1,14 +1,15 @@
 import { useRef, useState } from 'react';
 import { dish, dishes, isFormula, recipes } from '../data/dishes.ts';
-import { ingredients, sections, type IngredientId, type Section } from '../data/ingredients.ts';
+import { ingredients, sections, type IngredientId } from '../data/ingredients.ts';
 import type { Dish } from '../data/types.ts';
-import { dayInText, dayName, matches, usual } from '../lib/plan.ts';
+import { dayInText, dayName, matches, spoiled, usual } from '../lib/plan.ts';
 import { back } from '../lib/nav.ts';
 import { stepsFor } from '../lib/recipe.ts';
-import { newId, save, useSaved } from '../lib/store.ts';
+import { newId, save, saved, useSaved } from '../lib/store.ts';
 import { DishRow } from '../ui/Dish.tsx';
 import { Icon } from '../ui/Icon.tsx';
 import { Chips, Pick } from '../ui/Pick.tsx';
+import { tell } from '../ui/Told.tsx';
 
 const groups: [string, string, Dish[]][] = [
   ['Cook once, eat for days', 'Four portions that reheat well.', recipes.filter(d => d.tag === 'B')],
@@ -48,26 +49,15 @@ export function Recipes() {
   );
 }
 
-let told: { id: string; at: number } | undefined;
-/** Shows for a few seconds after a meal lands on a day, with a way back. */
-export function Told() {
-  const { plan } = useSaved();
-  const [, setGone] = useState(told);
-  const p = plan.find(x => x.id === told?.id);
-  const time = told ? told.at + 8000 - Date.now() : 0;
-  if (!p || time <= 0) return null;
-  setTimeout(() => setGone(undefined), time);
-  return <p className="told" role="status"><span>{dish(p.recipe)?.name ?? p.text}: {dayName(p.date)}</span><button onClick={() => save({ plan: plan.filter(x => x !== p) })}>Undo</button></p>;
-}
-
 /** Puts a meal on a day in one tap. Favorites first, then meals cooked before, then everything. */
 export function PickMeal({ date }: { date: string }) {
   const s = useSaved();
   const [text, setText] = useState('');
   const put = (what: { recipe: string } | { text: string }) => {
     const d = 'recipe' in what ? dish(what.recipe) : undefined;
-    told = { id: newId(), at: Date.now() };
-    save({ plan: [...s.plan, { id: told.id, date, ...(d ? usual(d, s) : { servings: 1, method: 'stove' }), ...what }] });
+    const id = newId();
+    tell(`${d?.name ?? ('text' in what ? what.text : '')}: ${dayName(date)}`, () => save({ plan: saved().plan.filter(p => p.id !== id) }));
+    save({ plan: [...s.plan, { id, date, ...(d ? usual(d, s) : { servings: 1, method: 'stove' }), ...what }] });
     back('#/week');
   };
   const fav = s.favorites.map(id => dish(id)).filter(d => !!d);
@@ -94,13 +84,13 @@ export const Top = ({ home, name }: { home: string; name: string }) => (
 /** Only things some dish can use are offered. */
 const usable = new Set(dishes.flatMap(d => ('make' in d ? d.slots.flatMap(x => x.options.map(o => o.ing)) : stepsFor(d, { servings: 1 as const, method: d.methods[0] }).flatMap(x => x.uses?.map(u => u.ing) ?? []))));
 
-/** What a dinner is usually built on comes before the long list of vegetables. */
-const first: Section[] = ['Dairy & eggs', 'Meat & fish'];
+/** The things most often in a kitchen come before the long list. */
+const common: IngredientId[] = ['egg', 'cookedRice', 'spinach', 'bonelessThighs', 'chickenBreast', 'groundBeef', 'salmon', 'shrimp', 'broccoli', 'redPepper', 'chickpeas'];
 
 export function UseUp() {
   const s = useSaved();
   const found = matches(s, [...dishes.filter(isFormula), ...recipes]).slice(0, 10);
-  const fridge = s.cooked.filter(c => c.left);
+  const fridge = s.cooked.filter(c => c.left && !spoiled(c));
   const news = dishes.filter(d => d.from && fridge.some(c => c.recipe === d.from!.recipe));
   const results = useRef<HTMLElement>(null);
   const count = news.length + found.length;
@@ -114,8 +104,9 @@ export function UseUp() {
         <Top home="#/recipes" name="Recipes" />
         <h1>What needs using up?</h1>
         <p className="note">Tap what is in the kitchen. Staples come from your pantry list.</p>
-        {[...new Set([...first, ...sections])].map(sec => {
-          const list = (Object.keys(ingredients) as IngredientId[]).filter(i => ingredients[i].kind === 'fresh' && ingredients[i].section === sec && usable.has(i));
+        <Chips label="Often around" options={common} value={s.using} show={name} onPick={using => save({ using })} />
+        {sections.map(sec => {
+          const list = (Object.keys(ingredients) as IngredientId[]).filter(i => ingredients[i].kind === 'fresh' && ingredients[i].section === sec && usable.has(i) && !common.includes(i));
           return list.length > 0 && <Chips key={sec} label={sec} options={list} value={s.using} show={name} onPick={using => save({ using })} />;
         })}
         {s.using.length > 0 && <><button className="plain" onClick={() => save({ using: [] })}>Clear all</button><button className="primary see" onClick={() => results.current?.scrollIntoView()}>See {count} {count === 1 ? 'dinner' : 'dinners'}</button></>}

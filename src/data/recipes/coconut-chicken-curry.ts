@@ -38,7 +38,7 @@ export default {
     {
       id: 'aromatics', part: 'Sauce', hands: 'on', min: { 1: 3, 2: 4, 4: 5 },
       short: 'Chop the garlic, grate the ginger. Set them by the curry paste.',
-      text: 'Peel the garlic and chop it finely.\nScrape the skin off the ginger with a spoon and grate it.\nPut both on a small plate with the curry paste.',
+      text: 'Peel the garlic and chop it finely.\nScrape the skin off the ginger with a spoon and grate it.\nPut both on a plate with the curry paste.',
       tools: ['board', 'chefKnife', 'zester', 'spoons', 'plate'],
       uses: [
         { ing: 'garlic', g: { 1: 5, 2: 10, 4: 15 }, cut: 'finely chopped' },
@@ -225,7 +225,7 @@ export default {
     {
       id: 'check', part: 'Chicken', hands: 'on', min: 2,
       short: 'Vegetables timer: biggest pieces need {temp:thighs}, tender at {best:thighs}. Low? 2 minutes.',
-      text: 'Vegetables timer rings: lift out the 3 biggest pieces and probe each.\nSafe minimum {temp:thighs}, most tender at {best:thighs}. Low? 2 more minutes.\nThen put them back.',
+      text: 'Vegetables timer rings: probe the 3 biggest pieces on a plate. Put them back.\nSafe at {temp:thighs}, best {best:thighs}. Low? Wash the probe, cook 2 minutes, recheck.',
       pan: 'skillet', tools: ['thermometer', 'slottedSpoon', 'plate'],
       heat: { on: 'burner', burner: 'front-left', level: 'medium-low', flame: 'Short, steady flames that stay under the middle of the pan' },
       cue: 'The sauce coats the back of a spoon. A cut piece is the same color all through.',
