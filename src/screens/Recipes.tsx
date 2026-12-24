@@ -12,8 +12,11 @@ import { Chips, Pick } from '../ui/Pick.tsx';
 import { tell } from '../ui/Told.tsx';
 
 const groups: [string, string, Dish[]][] = [
-  ['Cook once, eat for days', 'Four portions that reheat well.', recipes.filter(d => d.tag === 'B')],
-  ['Fresh tonight', 'Best straight from the pan.', recipes.filter(d => d.tag === 'F')],
+  ['Easy staples', 'Good enough to make every week, simple enough to learn by heart.', recipes.filter(d => d.shelf === 'easy')],
+  ["Trader Joe's shortcuts", 'One good thing from the shop does half the work.', recipes.filter(d => d.shelf === 'tj')],
+  ['From one Costco chicken', 'A rotisserie chicken is enough for both.', recipes.filter(d => d.shelf === 'costco')],
+  ['Cook once, eat for days', 'Four portions that reheat well.', recipes.filter(d => d.tag === 'B' && !d.shelf)],
+  ['Fresh tonight', 'Best straight from the pan.', recipes.filter(d => d.tag === 'F' && !d.shelf)],
   ['From whatever is here', 'The same order every time, with your own choices.', dishes.filter(isFormula)],
   ['From leftovers', 'A new dinner from portions in the fridge.', dishes.filter(d => d.from)],
 ];

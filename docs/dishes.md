@@ -52,6 +52,12 @@ A capable adult who is new to cooking. Never assume a cooking term, a technique 
 ## Research
 Compare at least three trusted sources that tested their method, such as Serious Eats, America's Test Kitchen, RecipeTin Eats, King Arthur, Bon Appétit, NYT Cooking, USDA. Work out what they agree on, and why they differ. Write in your own words. List every one in `sources` with the exact page address you read. Never invent an address. `tested` stays `false`.
 
+## Easy staples and shop shortcuts
+- `shelf` puts a dish in its own list: `easy`, `tj` for Trader Joe's shortcuts, `costco` for dinners from one rotisserie chicken.
+- Rice next to something else, packing, labels and the wash after raw meat are shared steps in `src/data/parts.ts`. Use them instead of writing new ones.
+- Food the shop already cooked has aged before you start, so a batch made from it has `keeps: 2` and `label(2)`.
+- Bottled sauces and packed foods bring the salt. Add none until after tasting.
+
 ## Remixes, in `src/data/remixes/`
 A new dinner for one or two from packed portions of a batch dish, in about 20 minutes. It should taste like a different meal, not leftovers with a hat on. `from: { recipe, portions: { 1: 1, 2: 2 } }`, `serves: [1, 2]`, `tag: 'F'`. The parent's calories are added on their own, so `uses` lists only what is new. Name what comes from the box in the text. Reheat to {temp:leftovers} with a `check`. Say in a `wrong` or the text that it must be eaten by the original eat-by day, since a remix does not restart the clock. One source is enough. Same rules for everything else, but aim for 8 to 12 steps.
 

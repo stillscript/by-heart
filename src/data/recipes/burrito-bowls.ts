@@ -1,0 +1,165 @@
+import type { Recipe } from '../types.ts';
+import { eatWithRice, label, packRice, packUp, riceFluff, riceLow, riceOff, riceStart } from '../parts.ts';
+
+const LATER = 'For tonight only: lettuce in ribbons, chopped cilantro. Keep the rest whole. Halve the limes and grate the cheese.\nDrain the beans in the colander and rinse them.';
+
+// The recipe sites were read through search results, not opened as full pages. Reread them before setting `tested`.
+export default {
+  id: 'burrito-bowls',
+  name: 'Rotisserie Chicken Burrito Bowls',
+  line: 'Costco chicken warmed with cumin and salsa, over lime rice, with charred corn, black beans and crisp lettuce.',
+  tag: 'B',
+  shelf: 'costco',
+  level: 1,
+  skills: ['Taking a chicken apart', 'Cooking rice on the stove', 'Browning corn'],
+  lunch: true,
+  tested: false,
+  keeps: 2,
+  methods: ['stove'],
+  scaleNote: {
+    stove: {
+      1: 'One bowl. Most of the chicken is left for another dinner.',
+      2: 'Two bowls, from about a quarter of the chicken. Serve two, or eat one and pack one.',
+      4: 'Four bowls, from a bit more than half the chicken. Use the rest for tortilla soup by tomorrow.',
+    },
+  },
+  steps: [
+    {
+      id: 'pull', part: 'Chicken', hands: 'on', min: { 1: 6, 2: 8, 4: 10 },
+      short: { 1: 'Skin off. Pull the meat, weigh out 110 g. Box the rest, in the fridge now.', 2: 'Skin off. Pull the meat, weigh out 220 g. Box the rest, in the fridge now.', 4: 'Skin off. Pull the meat, weigh out 440 g. Box the rest, in the fridge now.' },
+      text: {
+        1: 'Wash your hands. Take the skin off the chicken and pull the meat off in bite-size pieces.\nWeigh out 110 g. Box the rest and put it in the fridge now.',
+        2: 'Wash your hands. Take the skin off the chicken and pull the meat off in bite-size pieces.\nWeigh out 220 g. Box the rest and put it in the fridge now.',
+        4: 'Wash your hands. Take the skin off the chicken and pull the meat off in bite-size pieces.\nWeigh out 440 g. Box the rest and put it in the fridge now.',
+      },
+      tools: ['board', 'scale', 'container'],
+      uses: [{ ing: 'rotisserieChicken', g: { 1: 110, 2: 220, 4: 440 }, cut: 'in bite-size pieces, no skin or bones' }],
+      why: 'It comes off the bone most easily while it is still warm. Cold works too, with more tugging.',
+      wrong: [
+        { sign: 'You bought it more than a day ago', fix: 'Eat this today and pack nothing. More than 3 days since you bought it: throw it away.' },
+        { sign: 'It was out of the fridge for over 2 hours', fix: 'Throw it away. Heating it again does not make it safe.' },
+        { sign: 'You find small bones', fix: 'Feel each piece with your fingers. The back and the wings hide the most.' },
+      ],
+    },
+    riceStart,
+    riceLow,
+    {
+      id: 'chop', part: 'Toppings', hands: 'on', min: { 1: 5, 2: 6, 4: 8 },
+      short: 'Tonight\'s lettuce in ribbons, cilantro chopped. Grate the cheese, halve the lime, drain and rinse the beans.',
+      text: {
+        1: 'Slice the lettuce into ribbons, grate the cheese and chop the cilantro. Halve the lime.\nDrain the beans in the colander and rinse them.',
+        2: LATER,
+        4: LATER,
+      },
+      tools: ['board', 'chefKnife', 'zester', 'canOpener', 'colander'],
+      uses: [
+        { ing: 'romaine', g: { 1: 50, 2: 100, 4: 200 }, cut: 'in thin ribbons' },
+        { ing: 'cheddar', g: { 1: 15, 2: 30, 4: 60 }, cut: 'finely grated' },
+        { ing: 'cilantro', g: { 1: 5, 2: 10, 4: 20 }, cut: 'roughly chopped' },
+        { ing: 'lime', g: { 1: 35, 2: 70, 4: 140 }, cut: 'halved', eaten: 0.35 },
+        { ing: 'blackBeans', g: { 1: 65, 2: 125, 4: 250 }, cut: 'drained and rinsed' },
+      ],
+      wrong: [{ sign: 'You are packing some of this', fix: 'Keep that share of the lettuce and lime whole. Cut them the day you eat them.' }],
+    },
+    {
+      id: 'corn', part: 'Corn', hands: 'on', min: { 1: 4, 2: 5, 4: 7 },
+      short: 'Oil, front-left, medium. Frozen corn in flat. Do not stir for {timer:corn}.',
+      text: 'Heat the oil in the skillet, front-left burner, medium, 1 minute.\nSpread the frozen corn out flat. Do not stir for {timer:corn}.',
+      pan: 'skillet', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames reaching halfway to the edge of the pan' },
+      cue: 'It hisses, then goes quiet and starts to pop. The underside has brown spots.',
+      uses: [
+        { ing: 'neutralOil', g: { 1: 4.5, 2: 7, 4: 12 } },
+        { ing: 'corn', g: { 1: 60, 2: 120, 4: 240 } },
+      ],
+      timers: [{ id: 'corn', name: 'Corn', min: { 1: 3, 2: 4, 4: 6 } }],
+      why: 'Brown spots make plain frozen corn taste toasted and sweet.',
+      wrong: [
+        { sign: 'Kernels jump out of the pan', fix: 'Rest the lid on top, slightly open, and turn the flame down a little.' },
+        { sign: 'It is wet and pale', fix: 'The ice has to boil off first. Give it 2 more minutes.' },
+      ],
+    },
+    riceOff,
+    {
+      id: 'warm', part: 'Chicken', hands: 'on', min: { 1: 4, 2: 5, 4: 7 },
+      short: 'Corn timer: cumin, chili powder, garlic powder, 30 seconds. Chicken, beans, salsa. Hot through, 3 to 5 minutes.',
+      text: 'Corn timer rings: stir in the cumin, chili powder and garlic powder for 30 seconds.\nAdd the chicken, beans and salsa. Stir for 3 to 5 minutes, until steaming.',
+      pan: 'skillet', tools: ['woodenSpoon', 'spoons'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames reaching halfway to the edge of the pan' },
+      cue: 'Steam rises everywhere, and the salsa has turned into a sauce that clings.',
+      uses: [
+        { ing: 'cumin', g: { 1: 1.1, 2: 2.1, 4: 4.2 } },
+        { ing: 'chiliPowder', g: { 1: 1.4, 2: 2.7, 4: 5.4 } },
+        { ing: 'garlicPowder', g: { 1: 0.4, 2: 0.8, 4: 1.6 } },
+        { ing: 'salsa', g: { 1: 50, 2: 100, 4: 200 } },
+      ],
+      why: 'The chicken is already cooked. It only needs heat and a sauce, or it dries out.',
+      wrong: [
+        { sign: 'The chicken falls to threads', fix: 'Stir less. Fold it over gently from the bottom.' },
+        { sign: 'It looks dry', fix: 'Add 2 spoonfuls of water and more salsa.' },
+      ],
+    },
+    {
+      id: 'check', part: 'Chicken', hands: 'on', min: 1,
+      short: 'Probe the middle of a pile: {temp:leftovers}. Burner off.',
+      text: 'Push the chicken into a pile and probe the middle. It must reach {temp:leftovers}.\nThere? Turn the burner off.',
+      pan: 'skillet', tools: ['thermometer'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames reaching halfway to the edge of the pan' },
+      cue: 'Bubbles at the edges of the sauce.',
+      check: { temp: 'leftovers', probe: 'Into the middle of the pile, into the biggest piece of chicken.' },
+      why: 'It cooled down after the shop cooked it, so it counts as leftovers.',
+      wrong: [
+        { sign: 'It reads low', fix: 'Lid on for 2 minutes, stir, then check again.' },
+        { sign: 'The numbers jump around', fix: 'The probe is between pieces. Push it into one thick piece.' },
+      ],
+    },
+    {
+      id: 'taste', part: 'Chicken', hands: 'on', min: 1, kind: 'taste',
+      short: 'Taste chicken with corn: savory, smoky, a little sweet. No salt before you taste.',
+      text: 'Taste a piece of chicken with some corn.\nIt should be savory, a little smoky, and sweet from the corn.',
+      why: 'The chicken and the salsa both bring salt, so none has been added.',
+      wrong: [
+        { sign: 'Dull', fix: 'Squeeze in some lime. Add salt only if that does not fix it.' },
+        { sign: 'Too salty', fix: 'Fold in a few more beans, and serve more rice with it.' },
+      ],
+    },
+    ...riceFluff('\nSqueeze in half the lime.', ' Squeeze in half the lime.'),
+    {
+      id: 'taste-rice', part: 'Rice', hands: 'on', min: 1, kind: 'taste',
+      short: 'Fold half the cilantro through the rice. Taste: fresh, light, clearly lime.',
+      text: 'Fold half the cilantro through the rice you are eating tonight. Taste it.\nIt should be fresh and light, and clearly taste of lime.',
+      tools: ['woodenSpoon'],
+      wrong: [
+        { sign: 'Plain', fix: 'More lime first, then a small pinch of salt.' },
+        { sign: 'Cilantro tastes like soap to you', fix: 'Many people have that. Leave it out and use sliced scallions.' },
+      ],
+    },
+    {
+      id: 'plate', part: 'Plate', hands: 'on', min: 2, kind: 'plate',
+      short: 'Rice, chicken, lettuce, cheese, cilantro. Lime on the rim.',
+      text: 'Rice in a wide bowl. Chicken on one side, lettuce on the other.\nCheese on the hot chicken, the last cilantro on top, a wedge of lime on the rim.',
+      tools: ['plate'],
+      why: 'Side by side, the lettuce stays cold and crisp.',
+      wrong: [{ sign: 'It looks flat', fix: 'Pile the lettuce high, and pull some corn and beans to the top.' }],
+    },
+    eatWithRice('Mix it as you go.', [{ sign: 'It needs crunch', fix: 'Break a few tortilla chips over the top.' }]),
+    packRice,
+    packUp('Chicken', 'Pack the lettuce apart, so it stays crisp.'),
+    label(2),
+  ],
+  cookedG: { 1: 490, 2: 980, 4: 1950 },
+  freeze: 'Freeze one or two portions of chicken and beans today, once cold, flat in a bag. Freeze the rice in its own bag.',
+  plating: ['Rice first, spread flat.', 'Chicken on one side, lettuce piled high on the other.', 'Corn and beans pulled to the top.', 'Cilantro last, lime on the rim.'],
+  reheat: [
+    'Put the chicken in the skillet with 2 spoonfuls of water. Lid on, front-left burner, medium, for about 5 minutes.',
+    'Put the rice in the saucepan with 1 spoonful of water. Lid on, center burner, low, for about 6 minutes. Stir once halfway.',
+    'Probe the middle of both. They must reach {temp:leftovers}.',
+    'Cut fresh lettuce and squeeze fresh lime over the bowl.',
+  ],
+  sources: [
+    { name: 'Laura Fuentes: Rotisserie Chicken Burrito Bowls', url: 'https://www.laurafuentes.com/rotisserie-chicken-burrito-bowls/' },
+    { name: 'Ambitious Kitchen: Better Than Chipotle Chicken Burrito Bowls', url: 'https://www.ambitiouskitchen.com/better-chipotle-diy-chicken-burrito-bowls/' },
+    { name: 'Bowl Me Over: Rotisserie Chicken Burrito Bowl', url: 'https://bowl-me-over.com/rotisserie-chicken-burrito-bowl/' },
+    { name: 'FoodSafety.gov: Safe Minimum Internal Temperatures', url: 'https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures' },
+  ],
+} satisfies Recipe;

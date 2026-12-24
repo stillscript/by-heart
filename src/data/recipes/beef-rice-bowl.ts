@@ -1,0 +1,187 @@
+import type { Recipe } from '../types.ts';
+import { eatWithRice, label, packRice, packUp, riceFluff, riceLow, riceOff, riceStart, washMeat } from '../parts.ts';
+
+const LATER = "Slice only tonight's cucumber, thin as a coin, into the small bowl. Add lime juice, a pinch of salt each, and toss.\nCut tonight's lime wedges. Keep the rest whole.";
+
+// The recipe sites were read through search results, not opened as full pages. Reread them before setting `tested`.
+export default {
+  id: 'beef-rice-bowl',
+  name: 'Ginger Soy Beef and Rice',
+  line: 'Browned beef in a sweet and salty ginger glaze, over rice, with spinach and cold lime cucumber.',
+  tag: 'B',
+  shelf: 'easy',
+  level: 1,
+  skills: ['Browning ground beef', 'Cooking rice on the stove', 'Making a quick glaze'],
+  tested: false,
+  methods: ['stove'],
+  scaleNote: {
+    stove: {
+      1: 'One portion, with nothing left over.',
+      2: 'Two portions. Serve two, or eat one and pack one.',
+      4: 'Four portions, in one full skillet. Eat one or two and pack the rest.',
+    },
+  },
+  steps: [
+    {
+      id: 'cucumber', part: 'Cucumber', hands: 'on', min: { 1: 3, 2: 4, 4: 6 },
+      short: 'Slice tonight\'s cucumber thin. Toss with lime juice and a pinch of salt. Cut lime wedges. Keep the rest whole.',
+      text: {
+        1: 'Slice the cucumber as thin as a coin. Put it in the small bowl.\nSqueeze half the lime over it, add the salt and toss. Cut the other half in wedges.',
+        2: LATER,
+        4: LATER,
+      },
+      tools: ['board', 'chefKnife', 'smallBowl'],
+      uses: [
+        { ing: 'cucumber', g: { 1: 80, 2: 160, 4: 320 }, cut: 'in thin slices' },
+        { ing: 'lime', g: { 1: 35, 2: 70, 4: 140 }, cut: 'half squeezed, half in wedges', eaten: 0.35 },
+        { ing: 'kosherSalt', g: { 1: 0.6, 2: 1.1, 4: 2.2 } },
+      ],
+      why: 'Salt and lime season the cucumber while you cook. It cools down the rich beef.',
+      wrong: [{ sign: 'You are packing some of this', fix: 'Keep that share of the cucumber whole and slice it the day you eat it.' }],
+    },
+    {
+      id: 'aromatics', part: 'Sauce', hands: 'on', min: { 1: 4, 2: 5, 4: 7 },
+      short: 'Chop the garlic, grate the ginger, slice the scallions. Keep the green parts apart.',
+      text: 'Chop the garlic finely. Grate the ginger, skin scraped off.\nSlice the scallions thin. Keep the dark green parts apart, for the top.',
+      tools: ['board', 'chefKnife', 'zester'],
+      uses: [
+        { ing: 'garlic', g: { 1: 5, 2: 10, 4: 20 }, cut: 'finely chopped' },
+        { ing: 'ginger', g: { 1: 5, 2: 10, 4: 20 }, cut: 'grated' },
+        { ing: 'scallion', g: { 1: 15, 2: 30, 4: 60 }, cut: 'thinly sliced' },
+      ],
+      why: 'Everything is ready before the pan is hot, because the last part goes fast.',
+      wrong: [{ sign: 'The ginger is stringy', fix: 'Grate across the strings, not along them. Leave the tough threads behind.' }],
+    },
+    {
+      id: 'sauce', part: 'Sauce', hands: 'on', min: 2,
+      short: 'Stir soy sauce, sugar, sesame oil, pepper flakes and 1 spoonful of water per person in a cup.',
+      text: 'In a cup, stir the soy sauce, brown sugar, sesame oil and pepper flakes.\nAdd 1 tablespoon of water for each portion.',
+      tools: ['spoons'],
+      uses: [
+        { ing: 'soySauce', g: { 1: 13, 2: 26, 4: 52 } },
+        { ing: 'brownSugar', g: { 1: 7, 2: 13.5, 4: 27 } },
+        { ing: 'sesameOil', g: { 1: 3, 2: 6, 4: 12 } },
+        { ing: 'chiliFlakes', g: { 1: 0.4, 2: 0.7, 4: 1.4 } },
+      ],
+      why: 'Many recipes use twice the sugar. Less lets you taste the beef.',
+      wrong: [{ sign: 'The sugar does not dissolve', fix: 'Leave it. It melts in the hot pan.' }],
+    },
+    {
+      id: 'taste-sauce', part: 'Sauce', hands: 'on', min: 1, kind: 'taste',
+      short: 'Taste a drop: very salty, then sweet, then warm.',
+      text: 'Dip a clean spoon in the sauce and taste a drop.\nIt should be too strong on its own: very salty, then sweet, then a little hot.',
+      why: 'Plain rice and beef will soften it, so it has to start strong.',
+      wrong: [
+        { sign: 'Only salty', fix: 'Stir in a pinch more sugar.' },
+        { sign: 'No heat at all', fix: 'Add another pinch of red pepper flakes, or chili crisp at the table.' },
+      ],
+    },
+    riceStart,
+    riceLow,
+    {
+      id: 'beef', part: 'Beef', hands: 'on', raw: true, min: { 1: 5, 2: 6, 4: 8 },
+      short: 'Oil and beef in the skillet, front-left, medium. Press flat. Do not touch for {timer:brown}.',
+      text: 'Put the oil and beef in the skillet, front-left burner, medium. Press the beef flat with the spoon.\nLeave it alone for {timer:brown}.',
+      pan: 'skillet', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames reaching halfway to the edge of the pan' },
+      cue: 'A steady sizzle. The underside turns dark brown, not grey.',
+      uses: [
+        { ing: 'neutralOil', g: { 1: 3, 2: 4.5, 4: 4.5 } },
+        { ing: 'groundBeef', g: { 1: 140, 2: 280, 4: 560 }, eaten: 0.95 },
+      ],
+      timers: [{ id: 'brown', name: 'Beef', min: { 1: 4, 2: 5, 4: 6 } }],
+      why: 'Brown is flavor. Stirring too early lets water out and boils the meat grey.',
+      wrong: [
+        { sign: 'It sits in liquid', fix: 'Keep going without stirring. The water boils off first, then the beef browns.' },
+        { sign: 'It smokes', fix: 'Turn the flame down a little and put the fan on.' },
+      ],
+    },
+    washMeat('beef'),
+    {
+      id: 'break', part: 'Beef', hands: 'on', min: { 1: 3, 2: 4, 4: 6 },
+      short: 'Beef timer: break into crumbs, 2 to 3 minutes, no pink. Probe a pile: {temp:ground}.',
+      text: 'Beef timer rings: turn the beef over and break it into small crumbs, 2 to 3 minutes.\nPile some up and probe the middle. Safe minimum {temp:ground}.',
+      pan: 'skillet', tools: ['woodenSpoon', 'thermometer'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames reaching halfway to the edge of the pan' },
+      cue: 'No pink left, with dark brown edges on many of the pieces.',
+      check: { temp: 'ground', probe: 'Into the middle of a small pile of the biggest pieces, not touching the pan.' },
+      wrong: [
+        { sign: 'It reads low', fix: 'Spread it out for 1 more minute. Wash the probe, then check again.' },
+        { sign: 'A pool of fat', fix: 'Tilt the pan and lift most of it out with a spoon, into a cup. Never down the sink.' },
+      ],
+    },
+    {
+      id: 'glaze', part: 'Beef', hands: 'on', min: 3,
+      short: 'Garlic, ginger, pale scallions, 1 minute. Sauce in, bubble until it coats the beef.',
+      text: 'Stir in the garlic, ginger and pale scallions for 1 minute.\nPour in the sauce and let it bubble for 1 to 2 minutes, until it clings to the beef.',
+      pan: 'skillet', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames reaching halfway to the edge of the pan' },
+      cue: 'The beef is shiny, and a spoon leaves a clear path across the pan.',
+      why: 'Garlic goes in late, because it burns in the time beef takes to brown.',
+      wrong: [
+        { sign: 'It went dry and sticky', fix: 'Stir in a spoonful or two of water.' },
+        { sign: 'Still watery', fix: 'Give it 1 more minute. It thickens fast at the end, so watch it.' },
+      ],
+    },
+    riceOff,
+    {
+      id: 'spinach', part: 'Vegetables', hands: 'on', min: 2,
+      short: 'Spinach in, fold for 1 minute until soft. Burner off, lid on.',
+      text: 'Add the spinach by the handful. Fold it through for about 1 minute, until it is just soft.\nTurn the burner off. Lid on while the rice rests.',
+      pan: 'skillet', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames reaching halfway to the edge of the pan' },
+      cue: 'The leaves go dark green and shrink to almost nothing.',
+      uses: [{ ing: 'spinach', g: { 1: 60, 2: 120, 4: 240 } }],
+      wrong: [
+        { sign: 'It does not fit', fix: 'Add half, wait 20 seconds for it to shrink, then add the rest.' },
+        { sign: 'It got watery', fix: 'Leave the burner on for 1 more minute without stirring.' },
+      ],
+    },
+    {
+      id: 'taste', part: 'Beef', hands: 'on', min: 1, kind: 'taste',
+      short: 'Taste beef with a slice of cucumber: salty, sweet, then sharp and cold.',
+      text: 'Taste the cooked beef together with a slice of cucumber.\nYou should notice salty and sweet, then sharp and cold.',
+      why: 'Taste the way you will eat it. Beef alone always seems too strong.',
+      wrong: [
+        { sign: 'Heavy', fix: 'Squeeze a lime wedge over the beef.' },
+        { sign: 'Flat', fix: 'Add a few drops of soy sauce.' },
+        { sign: 'Too salty', fix: 'Stir in a spoonful of water, and serve more rice with it.' },
+      ],
+    },
+    ...riceFluff(),
+    {
+      id: 'plate', part: 'Plate', hands: 'on', min: 2, kind: 'plate',
+      short: 'Rice, beef on one side, cucumber on the other. Dark scallions, lime.',
+      text: 'Spoon the rice into a wide bowl. Beef on one side, cucumber on the other.\nScatter the dark green scallions on top. Add a lime wedge.',
+      tools: ['plate'],
+      why: 'Cold cucumber beside hot beef keeps its crunch.',
+      wrong: [{ sign: 'It all looks brown', fix: 'Pull some spinach to the top and let the cucumber show.' }],
+    },
+    eatWithRice('Get some cucumber in every bite.', [{ sign: 'It needs something', fix: 'Lime first. Then chili crisp, if you have it.' }]),
+    packRice,
+    packUp('Beef', 'Pack no cucumber, it goes limp.'),
+    label(3),
+  ],
+  cookedG: { 1: 440, 2: 880, 4: 1750 },
+  swaps: [
+    {
+      out: 'spinach', in: 'broccoli', ratio: 1.5, note: 'More to bite on, and it holds up better in the fridge.',
+      text: { spinach: 'Add the broccoli in small pieces, with 3 spoonfuls of water. Lid on for 4 minutes, until a knife slides in.\nLid off for 1 minute. Turn the burner off.' },
+    },
+  ],
+  freeze: 'Freeze one or two portions of beef today, once cold, flat in a bag. Freeze the rice in its own bag. Thaw both overnight in the fridge.',
+  plating: ['Rice first, spread flat.', 'Beef on one side, cucumber on the other.', 'Dark green scallions over the beef.', 'Lime on the rim.'],
+  reheat: [
+    'Put the beef in the skillet with 1 spoonful of water, front-left burner, medium, for about 4 minutes. Stir now and then.',
+    'Put the rice in the saucepan with 1 spoonful of water. Lid on, center burner, low, for about 6 minutes. Stir once halfway.',
+    'Probe the middle of both. They must reach {temp:leftovers}.',
+    'Slice fresh cucumber and squeeze lime over it. Or top the bowl with a fried egg.',
+  ],
+  sources: [
+    { name: 'Damn Delicious: Korean Beef Bowl', url: 'https://damndelicious.net/2013/07/07/korean-beef-bowl/' },
+    { name: 'RecipeTin Eats: Asian Beef Bowls', url: 'https://recipetineats.com/asian-beef-bowls' },
+    { name: 'Taste of Home: Korean Beef and Rice', url: 'https://www.tasteofhome.com/recipes/korean-beef-and-rice/' },
+    { name: 'Skinnytaste: Korean Beef Rice Bowls', url: 'https://www.skinnytaste.com/korean-beef-rice-bowls/' },
+    { name: 'FoodSafety.gov: Safe Minimum Internal Temperatures', url: 'https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures' },
+  ],
+} satisfies Recipe;

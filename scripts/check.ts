@@ -24,7 +24,7 @@ for (const [id, x] of Object.entries(ingredients)) if (x.n.length !== 9 || x.n.s
 const raw: Partial<Record<IngredientId, TempKey[]>> = {
   chickenThighs: ['poultry', 'thighs'], bonelessThighs: ['poultry', 'thighs'], chickenBreast: ['poultry'], wholeChicken: ['poultry', 'thighs'],
   groundBeef: ['ground'], italianSausage: ['ground'], ribeye: ['whole', 'steak'], porkChop: ['whole'], shortRibs: ['braise', 'whole'],
-  salmon: ['fish'], shrimp: ['shellfish'], scallops: ['shellfish'], egg: ['eggs', 'eggDish'],
+  salmon: ['fish'], shrimp: ['shellfish'], scallops: ['shellfish'], shavedBeef: ['whole'], rotisserieChicken: ['leftovers'], gyoza: ['poultry'], egg: ['eggs', 'eggDish'],
 };
 const poultry = ['chickenThighs', 'bonelessThighs', 'chickenBreast', 'wholeChicken'];
 const acid = ['tomatoes', 'tomatoPaste', 'cherryTomatoes', 'lemon', 'lime', 'redWine', 'whiteWine', 'sherryVinegar'];
@@ -109,6 +109,10 @@ for (const { file, source, dish } of dishes) {
     if (index(s => s.kind === 'eat') !== index(s => s.kind === 'plate') + 1 || index(s => s.kind === 'plate') < 0) bad(where, 'eating comes straight after plating');
     if (steps.filter(s => s.kind === 'taste').length < 2) bad(where, 'needs two taste steps');
     if (dish.tag === 'B' && index(s => s.kind === 'pack') < 0) bad(where, 'needs a pack-away step');
+    // The day on the box has to be the day the app counts to.
+    const label = steps.find(s => s.id === 'label');
+    if (label && !at(label.text, n).includes(`{day:${dish.keeps ?? 3}}`)) bad('label', `must say {day:${dish.keeps ?? 3}}`);
+    if (dish.tag === 'B' && used.has('rotisserieChicken') && dish.keeps !== 2) bad('keeps', 'chicken that was cooked in the shop is a day older, so keeps: 2');
     const empty = index(s => s.kind === 'empty-oven');
     if (steps.some(s => s.heat && at(s.heat, n).on === 'oven') && !(empty >= 0 && empty < index(s => s.kind === 'preheat'))) bad(where, 'must empty the oven before preheating');
     if (poultry.some(p => used.has(p as IngredientId)) && index(s => s.kind === 'wash') < 0) bad(where, 'raw poultry needs a wash step');

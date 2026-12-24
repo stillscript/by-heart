@@ -108,7 +108,7 @@ export function Shop() {
       </section>
       {raw && (
         <Sheet title={`Already have the ${ingredients[raw].name.split(',')[0].toLowerCase()}?`} button="Older, or not sure. Buy new" quiet onClose={() => setRaw(undefined)}>
-          <p>Raw meat and fish only keep a few days in the fridge, so the date matters.</p>
+          <p>Meat and fish only keep a few days in the fridge, so the date matters.</p>
           <div className="stackup">
             <button className="quiet" onClick={() => found(raw, iso(), true)}>In the freezer</button>
             <button className="quiet" onClick={() => found(raw, iso())}>In the fridge, bought today</button>

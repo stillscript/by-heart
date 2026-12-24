@@ -70,6 +70,10 @@ export interface Recipe {
   lunch?: boolean;
   packs?: boolean;
   tested: boolean;
+  /** Its own list in Recipes: weeknight basics, Trader Joe's shortcuts, or dinners from one Costco chicken. */
+  shelf?: 'easy' | 'tj' | 'costco';
+  /** Days it keeps in the fridge once cooked. 3 if left out. Less when it starts with food that was already cooked. */
+  keeps?: 2;
   /** Best one first. */
   methods: Method[];
   /** Leave out when it scales to 1, 2 and 4. */

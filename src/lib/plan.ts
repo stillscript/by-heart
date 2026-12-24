@@ -103,7 +103,7 @@ export function stocked(plan: Planned[], ids: IngredientId[], today = iso()): Pl
 export const toBuy = (s: Saved, p?: Planned) => wants(s).filter(w => !w.have && !s.cart.includes(w.ing) && (!p || w.meals.includes(p)));
 
 /** Three days in the fridge, and never past four. Food made from leftovers keeps the first date. */
-export const eatBy = (c: Cooked) => plus(iso(c.since ?? c.at), 3);
+export const eatBy = (c: Cooked) => plus(iso(c.since ?? c.at), dish(c.recipe)?.keeps ?? 3);
 export const spoiled = (c: Cooked, date = iso()) => date > plus(eatBy(c), 1);
 /** What to do with the portions in the fridge. */
 export function leftoverNote(c: Cooked, today = iso()) {
@@ -128,9 +128,13 @@ export function thaw(s: Saved, d: Dish, p?: Planned, today = iso()): string | un
     : `Use ${name}. If it is still hard, thaw it in the microwave and cook it right away.`;
 }
 
+/** Food the shop cooked is too old to pack after a day, but still fine to eat hot until the third. */
+const shopCooked = (ing: IngredientId, shopped: string, today: string) => ing === 'rotisserieChicken' && between(shopped, today) <= 3;
+
 /** Why a meal should not be cooked as planned: raw food that is too old, or leftovers that are gone or will be. */
 export function trouble(s: Saved, d: Dish, p?: Planned, today = iso()): string | undefined {
   const old = p?.bought?.find(i => tooOld(p, i, today));
+  if (old && shopCooked(old, p!.shopped!, today)) return `The ${food(old)} is from ${shortDate(p!.shopped!)}. Cook only what you will eat today, and pack nothing.`;
   if (old) return `Do not cook the ${food(old)} from ${shortDate(p!.shopped!)} unless it was frozen. It is too old. Buy it fresh first.`;
   if (!d.from) return;
   const name = dish(d.from.recipe)!.name;
@@ -152,9 +156,10 @@ export function reminders(s: Saved, today = iso()): Job[] {
     }
     const raw = { plan: p, ing };
     const last = plus(p.shopped, keep);
+    if (last < today && shopCooked(ing, p.shopped, today)) return [{ text: `Eat the ${food(ing)} by ${dayInText(plus(p.shopped, 3))}. It is too old to cook ahead with.`, raw, old: true }];
     if (last < today) return [{ text: `Unless you froze it, throw out the ${food(ing)} from ${shortDate(p.shopped)}. It is too old to cook.`, raw, old: true }];
     if (!p.date) return [{ text: `Cook or freeze the ${food(ing)} by ${dayInText(last)}.`, raw }];
-    if (p.date > last) return [{ text: `Freeze the ${food(ing)} today, flat in a bag. You cook ${onDay(p.date)}, and the fridge is only safe for ${keep} days.`, raw }];
+    if (p.date > last) return [{ text: `Freeze the ${food(ing)} today, flat in a bag. You cook ${onDay(p.date)}, and it will not keep in the fridge until then.`, raw }];
     return today === p.shopped && keep <= 2 && p.date > today ? [{ text: `Keep the ${food(ing)} in the fridge, on the bottom shelf. Cook by ${weekday(last)}.` }] : [];
   })]);
 }

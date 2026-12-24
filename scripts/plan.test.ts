@@ -5,7 +5,7 @@ import { createServer } from 'vite';
 globalThis.localStorage = { getItem: () => null, setItem: () => {} } as unknown as Storage;
 // Dishes are gathered by Vite, so Vite loads them here too.
 const vite = await createServer({ server: { middlewareMode: true }, logLevel: 'error' });
-const { stocked, wants, reminders, missed, usual, suggest, trouble, leftovers } = await vite.ssrLoadModule('/src/lib/plan.ts') as typeof import('../src/lib/plan.ts');
+const { stocked, wants, reminders, missed, usual, suggest, trouble, leftovers, eatBy } = await vite.ssrLoadModule('/src/lib/plan.ts') as typeof import('../src/lib/plan.ts');
 const { dish } = await vite.ssrLoadModule('/src/data/dishes.ts') as typeof import('../src/data/dishes.ts');
 const { migrate } = await vite.ssrLoadModule('/src/lib/store.ts') as typeof import('../src/lib/store.ts');
 
@@ -45,5 +45,14 @@ assert.deepEqual([usual(rice, again).picks?.protein, usual(rice, again, again.us
 const ideas = suggest(base).map(x => x.dish);
 const swapped = suggest(base, [ideas[0].id], [undefined, ideas[1], ideas[2]]).map(x => x.dish);
 assert.deepEqual([swapped[0] === ideas[0], swapped[0] === ideas[1], swapped[1], swapped[2]], [false, false, ideas[1], ideas[2]], 'swapping one idea leaves the others alone');
+// A shop-cooked chicken: cook ahead with it by the next day, eat it hot until the third, and its batch keeps one day less.
+const bowls = { id: 'c', date: '2027-01-08', recipe: 'burrito-bowls', servings: 4 as const, method: 'stove' as const, shopped: '2027-01-04', bought: ['rotisserieChicken' as const] };
+const bird = (today: string) => trouble({ ...base, plan: [bowls] }, dish('burrito-bowls')!, bowls, today);
+assert.equal(bird('2027-01-05'), undefined);
+assert.match(bird('2027-01-07')!, /pack nothing/);
+assert.match(bird('2027-01-08')!, /Do not cook/);
+assert.match(reminders({ ...base, plan: [bowls] }, '2027-01-06')[0].text, /too old to cook ahead/);
+assert.match(reminders({ ...base, plan: [bowls] }, '2027-01-08')[0].text, /throw out/);
+assert.equal(eatBy({ id: 'x', recipe: 'burrito-bowls', at: +new Date('2027-01-05T18:00'), servings: 4, method: 'stove', left: 2 }), '2027-01-07');
 await vite.close();
 console.log('Shopping and planning pass.');

@@ -2,6 +2,11 @@
 const files = import.meta.glob<string>('./photos/*.webp', { eager: true, import: 'default', query: '?url' });
 
 const stock: Record<string, [pexels: number, alt: string]> = {
+  cheeseburgers: [14014041, 'A cheeseburger with two patties, lettuce and tomato, and potato wedges in front'],
+  'beef-tacos': [6400028, 'Two ground beef tacos on a grey plate, with lime, tomatoes and avocado'],
+  'beef-rice-bowl': [5774000, 'Browned beef and spinach over white rice in a stoneware bowl'],
+  'burrito-bowls': [16123122, 'A bowl with chicken in red sauce, black beans, corn, tomatoes and avocado'],
+  'curry-potstickers': [5409015, 'Dumplings in orange coconut curry with green vegetables'],
   'chicken-thighs': [15833952, 'Browned chicken thighs with crisp potato chunks and lettuce on a white plate'],
   shakshuka: [35672954, 'Shakshuka in a black skillet, with feta and chopped herbs'],
   'coconut-chicken-curry': [31653133, 'A bowl of red-orange coconut curry with pieces of chicken'],
