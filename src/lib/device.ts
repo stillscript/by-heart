@@ -15,27 +15,37 @@ export function useKept() {
 export function useWakeLock() {
   const [awake, setAwake] = useState(true);
   useEffect(() => {
-    let lock: WakeLockSentinel | undefined;
-    let over = false;
-    const ask = async () => {
+    let lock: Promise<WakeLockSentinel | undefined> | undefined;
+    const ask = () => {
       if (document.visibilityState !== 'visible') return;
-      try {
-        lock = await navigator.wakeLock.request('screen');
-        if (over) return void lock.release();
-        setAwake(true);
-      } catch {
-        setAwake(false);
-      }
+      lock = Promise.resolve(navigator.wakeLock?.request('screen')).catch(() => undefined);
+      void lock.then(got => setAwake(!!got));
     };
-    void ask();
+    ask();
     document.addEventListener('visibilitychange', ask);
     return () => {
-      over = true;
       document.removeEventListener('visibilitychange', ask);
-      void lock?.release();
+      void lock?.then(got => got?.release());
     };
   }, []);
   return awake;
+}
+
+/** The time, kept current while the page sits open. 0 stops the clock. */
+export function useNow(every: number) {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    if (!every) return;
+    const tick = () => setNow(Date.now());
+    tick();
+    const t = setInterval(tick, every);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [every]);
+  return now;
 }
 
 let audio: AudioContext | undefined;
@@ -80,12 +90,13 @@ export function useAlarm(ringing: RunningTimer[]) {
 export function useReadingPlace(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const root = ref.current!;
+    const mounted = new AbortController();
     const scroller = root.closest('dialog') ?? document.scrollingElement!;
     let line: Element | undefined;
     let top = 0;
     let settled = 0;
     const note = () => {
-      if (performance.now() - settled < 250) return; // our own move, not his
+      if (performance.now() - settled < 250) return; // our own move
       line = scroller.scrollTop > 0 ? [...root.querySelectorAll('article h2, article li, dialog h2, dialog li')].find(e => e.getBoundingClientRect().top >= 0) : undefined;
       top = line?.getBoundingClientRect().top ?? 0;
     };
@@ -93,12 +104,9 @@ export function useReadingPlace(ref: RefObject<HTMLElement | null>) {
       settled = performance.now();
       if (line) scroller.scrollTop += line.getBoundingClientRect().top - Math.min(top, innerHeight / 2);
     };
-    addEventListener('scroll', note, true);
-    addEventListener('resize', settle);
-    return () => {
-      removeEventListener('scroll', note, true);
-      removeEventListener('resize', settle);
-    };
+    addEventListener('scroll', note, { capture: true, signal: mounted.signal });
+    addEventListener('resize', settle, { signal: mounted.signal });
+    return () => mounted.abort();
   }, [ref]);
 }
 

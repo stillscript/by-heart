@@ -118,8 +118,8 @@ export default {
       id: 'egg', part: 'Egg', hands: 'on', min: 2,
       short: { 1: 'Push the rice aside. Egg in, stir until firm and dry: {temp:eggs}. Wash hands.', 2: 'Push the rice aside. 2 eggs in, stir until firm and dry: {temp:eggs}. Wash hands.' },
       text: {
-        1: 'Push the rice to one side. Crack the egg into the gap and stir it for about 1 minute.\nIt is done when no wet egg is left: {temp:eggs}.\nWash your hands.',
-        2: 'Push the rice to one side. Crack the 2 eggs into the gap and stir for about 2 minutes.\nDone when no wet egg is left: {temp:eggs}.\nWash your hands.',
+        1: 'Push the rice to one side. Crack the egg into the gap and stir it for about 1 minute.\nPress the biggest lump. {temp:eggs} means done.\nWash your hands.',
+        2: 'Push the rice to one side. Crack the 2 eggs into the gap and stir for about 2 minutes.\nPress the biggest lump. {temp:eggs} means done.\nWash your hands.',
       },
       pan: 'nonstick', tools: ['spatula'],
       heat: { on: 'burner', burner: 'front-right', level: 'medium', flame: 'Flames well inside the edge of the pan. This burner is strong' },
@@ -160,12 +160,12 @@ export default {
     },
     {
       id: 'plate', part: 'Plate', hands: 'on', min: 2, kind: 'plate',
-      short: 'Rice crust side up. Cucumber beside it. Scallion and basil.',
-      text: 'Pile the rice on a plate with the crisp pieces on top.\nLift the cucumber out of its juice and set it beside the rice.\nAdd the scallion, basil and lime.',
+      short: 'Rice crust side up. Cucumber beside it. Scallion and lime.',
+      text: 'Pile the rice on a plate with the crisp pieces on top.\nLift the cucumber out of its juice and set it beside the rice.\nScatter the scallion and add a lime wedge.',
       tools: ['plate'],
       why: 'Keep the wet cucumber off the crisp rice until you eat.',
       wrong: [
-        { sign: 'There is no basil left', fix: 'Use more scallion. The green is what it needs.' },
+        { sign: 'It looks brown all over', fix: 'Add more scallion, and any basil left from the curry.' },
         { sign: 'The crisp pieces are buried', fix: 'Lift a few out with the spatula and lay them on top.' },
       ],
     },
@@ -184,7 +184,7 @@ export default {
     'Rice in a rough pile, crisp side up.',
     'Chicken showing through the top.',
     'Cucumber in a small stack at the side.',
-    'Scallion and basil over the rice, lime at the edge.',
+    'Scallion over the rice, lime at the edge.',
   ],
   sources: [
     { name: "America's Test Kitchen: Garlic Fried Rice", url: 'https://www.americastestkitchen.com/recipes/14789-garlic-fried-rice' },

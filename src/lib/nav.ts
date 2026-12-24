@@ -1,5 +1,7 @@
 import { useLayoutEffect, useSyncExternalStore } from 'react';
-import { cook, saved } from './store.ts';
+import type { Choice, Dish } from '../data/types.ts';
+import { stepsFor } from './recipe.ts';
+import { cook, save, saved, type Planned } from './store.ts';
 
 /** Places are plain links such as #/dish/shakshuka, so swiping back works everywhere. */
 const places = new Map<string, number>();
@@ -26,6 +28,12 @@ export const go = (to: string, instead = false) => {
   else location.hash = to;
 };
 export const back = (home: string) => (moved ? history.back() : location.replace(home));
+
+export function begin(d: Dish, c: Choice, p?: Planned) {
+  const { servings, method, swaps, picks, short } = c;
+  save({ cooking: { recipe: d.id, step: stepsFor(d, c)[0].id, at: Date.now(), started: Date.now(), servings, method, swaps, picks, short, timers: [], plan: p?.id, guest: p?.guest } });
+  go('#/cook');
+}
 
 /** Leaving cook mode by swiping back keeps the step and timers, the same as its close button. */
 export function startNav() {

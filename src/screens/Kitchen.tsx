@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { dishes } from '../data/dishes.ts';
 import { ingredients, salts, sections, type IngredientId, type Salt } from '../data/ingredients.ts';
 import { tools, type ToolId } from '../data/kitchen.ts';
@@ -109,17 +109,12 @@ export function Temps() {
 function Settings() {
   const { salt, backup: last, pots } = useSaved();
   const kept = useKept();
-  const file = useRef<HTMLInputElement>(null);
   const [said, setSaid] = useState('');
   const keep = async () => {
     try {
       const f = await backup();
       if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f] });
-      else {
-        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(f), download: f.name });
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      }
+      else Object.assign(document.createElement('a'), { href: URL.createObjectURL(f), download: f.name }).click();
       save({ backup: Date.now() });
       setSaid('Backup saved.');
     } catch (e) {
@@ -146,8 +141,7 @@ function Settings() {
         {kept !== undefined && (kept ? ' The browser has agreed not to clear it.' : ' The browser has not promised to keep it.')}
       </p>
       <p className="note">A backup holds your plans, notes, settings and photos in one file. Save it to Files or iCloud Drive. {last ? `Last one: ${shortDate(iso(last))}.` : 'You have not saved one yet.'}</p>
-      <div className="acts"><button className="primary" onClick={keep}>Save a backup</button><button className="quiet" onClick={() => file.current?.click()}>Restore a backup</button></div>
-      <input ref={file} type="file" accept="application/json,.json" hidden onChange={e => { void load(e.target.files?.[0]); e.target.value = ''; }} />
+      <div className="acts"><button className="primary" onClick={keep}>Save a backup</button><label className="quiet">Restore a backup<input type="file" accept="application/json,.json" className="unseen" onChange={e => { void load(e.target.files?.[0]); e.target.value = ''; }} /></label></div>
       <p role="status">{said}</p>
       {pots.length > 0 && <><h2>Your pots</h2><ul className="list">{pots.map(p => <li key={p.name}><span className="tick"><b>{p.name}</b><small>{p.g} g empty</small></span><button className="swap" onClick={() => save({ pots: pots.filter(x => x !== p) })}>Remove</button></li>)}</ul></>}
       {Object.keys(photos).length > 0 && <><h2>Photo credits</h2><p className="note">From Pexels, free to use.</p><ul className="plainlist">{Object.values(photos).map(p => <li key={p.src}><a href={p.url} target="_blank" rel="noreferrer">{p.alt}</a></li>)}</ul></>}

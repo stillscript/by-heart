@@ -23,11 +23,9 @@ const get = (id: string) => run<Blob | undefined>('readonly', s => s.get(id));
 export async function keepPhoto(id: string, file: Blob) {
   const img = await createImageBitmap(file);
   const k = Math.min(1, 1600 / Math.max(img.width, img.height));
-  const canvas = document.createElement('canvas');
-  [canvas.width, canvas.height] = [img.width * k, img.height * k];
+  const canvas = new OffscreenCanvas(img.width * k, img.height * k);
   canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height);
-  const small = await new Promise<Blob | null>(done => canvas.toBlob(done, 'image/jpeg', 0.82));
-  if (!small) throw new Error('This photo could not be read.');
+  const small = await canvas.convertToBlob({ type: 'image/jpeg', quality: 0.82 });
   await run('readwrite', s => s.put(small, id));
 }
 

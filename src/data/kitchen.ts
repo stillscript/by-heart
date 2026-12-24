@@ -11,7 +11,7 @@ export const tools = {
   tongs: { name: 'Tongs', spot: 'Two long arms that spring open, with metal or heatproof tips.' },
   spoons: { name: 'Measuring spoons', spot: 'A ring of small spoons marked tsp and tbsp.' },
   smallBowl: { name: 'Small bowl', spot: 'A cereal bowl is fine.' },
-  zester: { name: 'Fine grater', spot: 'A long strip of tiny sharp teeth.', workaround: 'Peel off thin strips of yellow skin and chop them very finely.' },
+  zester: { name: 'Fine grater', spot: 'A long strip of tiny sharp teeth.', workaround: 'Chop it as finely as you can. For lemon, peel off thin strips of the yellow skin first.' },
   sheet: { name: 'Rimmed baking sheet', spot: 'A flat metal pan with a low edge all the way round.', workaround: 'Use the air fryer version instead.' },
   mitts: { name: 'Oven mitts', spot: 'Thick, dry gloves or folded towels. Never damp.' },
   trivet: { name: 'Trivets', spot: 'Heatproof pads that keep hot metal off the counter, which it can scorch or crack. You need two, one for each air fryer drawer.', workaround: 'Use a cool stove burner that is off, or a wooden board you are not cutting on.' },

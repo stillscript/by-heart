@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { useAlarm } from '../lib/device.ts';
+import { useState, type ReactNode } from 'react';
+import { useAlarm, useNow } from '../lib/device.ts';
 import { cook, type RunningTimer } from '../lib/store.ts';
 import { Icon } from './Icon.tsx';
 
@@ -7,22 +7,6 @@ const clock = (ms: number) => {
   const s = Math.max(0, Math.ceil(ms / 1000));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 };
-
-function useNow(on: boolean) {
-  const [now, setNow] = useState(Date.now);
-  useEffect(() => {
-    if (!on) return;
-    const tick = () => setNow(Date.now());
-    tick();
-    const t = setInterval(tick, 500);
-    document.addEventListener('visibilitychange', tick);
-    return () => {
-      clearInterval(t);
-      document.removeEventListener('visibilitychange', tick);
-    };
-  }, [on]);
-  return now;
-}
 
 interface Props {
   timers: RunningTimer[];
@@ -33,7 +17,7 @@ interface Props {
 
 /** Every running timer, soonest first. Each keeps its end time, so a paused app stays correct. */
 export function Timers({ timers, goTo, children }: Props) {
-  const now = useNow(timers.length > 0);
+  const now = useNow(timers.length && 500);
   const [open, setOpen] = useState<string>();
   // Finishing changes the key, so an open timer closes itself and rings like any other.
   const key = (t: RunningTimer) => `${t.id} ${t.end <= now}`;

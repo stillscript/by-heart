@@ -156,8 +156,8 @@ function make(picks: Picks) {
     },
     {
       id: 'protein', part: p.timer, hands: 'on', min: { 1: 3, 2: 4 }, ...(p.check ? { raw: true as const } : {}),
-      short: pid === 'egg' ? `Salt first, then ${p.quick}.` : `Salt and cornstarch on a plate, then ${p.quick}. Toss.`,
-      text: pid === 'egg' ? `Put the salt in a bowl. ${p.prep}` : `Put the salt and cornstarch on a plate.\n${p.prep} Toss ${p.it} on the plate.`,
+      short: pid === 'egg' ? `Salt first, then ${p.quick}.` : `Salt and cornstarch on a plate, then ${p.quick}. Roll ${p.it} in it.`,
+      text: pid === 'egg' ? `Put the salt in a bowl. ${p.prep}` : `Put the salt and cornstarch on a plate.\n${p.prep} Roll ${p.it} in the salt and cornstarch.`,
       tools: pid === 'egg' ? ['bowl', 'whisk'] : ['board', 'chefKnife', 'plate'],
       uses: [{ ing: 'kosherSalt', g: by(0.7) }, ...(pid === 'egg' ? [] : [{ ing: 'cornstarch' as const, g: by(2.7) }]), { ing: pid, g: by(p.g), cut: p.cut }],
       why: pid === 'egg' ? 'Salt keeps the eggs tender.' : 'A thin coat of cornstarch dries the outside, so it browns.',

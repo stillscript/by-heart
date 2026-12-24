@@ -23,7 +23,7 @@ export default {
     {
       id: 'veg', part: 'Vegetables', hands: 'on', min: { 1: 4, 2: 6, 4: 10 },
       short: 'Beans in short pieces, pepper in thin strips. Onto a plate.',
-      text: 'Rinse the beans and cut them into pieces as long as your thumb.\nCut the pepper off its core and into thin strips.\nPut both on a plate.',
+      text: 'Rinse the beans and cut them into 2 inch pieces, about the length of your thumb.\nCut the pepper off its core and into thin strips.\nPut both on a plate.',
       tools: ['board', 'chefKnife', 'plate'],
       uses: [
         { ing: 'greenBeans', g: { 1: 100, 2: 200, 4: 400 }, cut: 'in 2 inch pieces' },
@@ -39,7 +39,7 @@ export default {
       id: 'aromatics', part: 'Sauce', hands: 'on', min: { 1: 3, 2: 4, 4: 5 },
       short: 'Chop the garlic, grate the ginger. Set them by the curry paste.',
       text: 'Peel the garlic and chop it finely.\nScrape the skin off the ginger with a spoon and grate it.\nPut both on a small plate with the curry paste.',
-      tools: ['board', 'chefKnife', 'zester', 'spoons'],
+      tools: ['board', 'chefKnife', 'zester', 'spoons', 'plate'],
       uses: [
         { ing: 'garlic', g: { 1: 5, 2: 10, 4: 15 }, cut: 'finely chopped' },
         { ing: 'ginger', g: { 1: 4, 2: 8, 4: 14 }, cut: 'finely grated' },
@@ -54,7 +54,11 @@ export default {
     {
       id: 'measure', part: 'Sauce', hands: 'on', min: 2,
       short: 'Half the fish sauce in the large bowl. Half in the small bowl with the sugar.',
-      text: 'Put half the fish sauce in the large bowl, for the chicken.\nStir the other half with the sugar in the small bowl, for the sauce.',
+      text: {
+        1: 'Put half the fish sauce, a bit over ½ tsp, in the large bowl for the chicken.\nStir the other half with the sugar in the small bowl, for the sauce.',
+        2: 'Put half the fish sauce, 1¼ tsp, in the large bowl for the chicken.\nStir the other half with the sugar in the small bowl, for the sauce.',
+        4: 'Put half the fish sauce, 2½ tsp, in the large bowl for the chicken.\nStir the other half with the sugar in the small bowl, for the sauce.',
+      },
       tools: ['bowl', 'smallBowl', 'spoons'],
       uses: [
         { ing: 'fishSauce', g: { 1: 7.5, 2: 15, 4: 30 } },
@@ -221,7 +225,7 @@ export default {
     {
       id: 'check', part: 'Chicken', hands: 'on', min: 2,
       short: 'Vegetables timer: biggest pieces need {temp:thighs}, tender at {best:thighs}. Low? 2 minutes.',
-      text: 'Vegetables timer rings: lift out the 3 biggest pieces of chicken and probe each.\nSafe minimum {temp:thighs}, most tender at {best:thighs}. If low, cook 2 more minutes.',
+      text: 'Vegetables timer rings: lift out the 3 biggest pieces and probe each.\nSafe minimum {temp:thighs}, most tender at {best:thighs}. Low? 2 more minutes.\nThen put them back.',
       pan: 'skillet', tools: ['thermometer', 'slottedSpoon', 'plate'],
       heat: { on: 'burner', burner: 'front-left', level: 'medium-low', flame: 'Short, steady flames that stay under the middle of the pan' },
       cue: 'The sauce coats the back of a spoon. A cut piece is the same color all through.',
@@ -307,8 +311,8 @@ export default {
       short: { 1: 'Any spare rice: in the fridge within 1 hour of cooking.', 2: 'Chill rice timer or sooner: rice in the fridge, lid slightly open.', 4: 'Chill rice timer or sooner: rice in the fridge, lids slightly open.' },
       text: {
         1: 'If any rice is left, spread it in a shallow box.\nIt goes in the fridge within 1 hour of cooking.',
-        2: 'Put the rice in the fridge now, or as soon as the Chill rice timer rings.\nLeave the lid slightly open until it is cold.',
-        4: 'Put the rice in the fridge now, or as soon as the Chill rice timer rings.\nLeave the lids slightly open until it is cold.',
+        2: 'Put the rice in the fridge now, or as soon as the Chill rice timer rings.\nRest the lid on top, slightly open, and close it once the rice is cold.',
+        4: 'Put the rice in the fridge now, or as soon as the Chill rice timer rings.\nRest the lids on top, slightly open, and close them once the rice is cold.',
       },
       tools: ['container'],
       why: 'Rice has a shorter limit than other food, so it goes first.',

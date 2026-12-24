@@ -39,23 +39,30 @@ export function Cook({ recipe, cooking }: { recipe: Dish; cooking: Cooking }) {
     cook({ timers: [...timers.filter(t => !names(step, t)), ...waiting.map(t => ({ id: t.id, name: t.name, end: Date.now() + at(t.min, n) * 60000, heat: heatOf(heat) }))] });
     if (!timerNoticeSeen) setSheet('notice');
   };
+  // Any other time in a step starts a small timer of its own.
+  const time = (min: number) => {
+    cook({ timers: [...timers, { id: `${step.id} ${min}`, name: `${step.part}, ${min} min`, end: Date.now() + min * 60000, heat: heatOf(heat) }] });
+    if (!timerNoticeSeen) setSheet('notice');
+  };
   // Moving on from a step that a finished timer called for means it was dealt with.
   const go = (to: number) => {
-    cook({ step: steps[to].id, at: Date.now(), timers: timers.filter(t => !(to > i && t.end <= Date.now() && names(step, t))) });
+    cook({ step: steps[to].id, at: Date.now(), timers: timers.filter(t => !(to > i && t.end <= Date.now() && (names(step, t) || t.id.startsWith(`${step.id} `)))) });
   };
   const goTo = (t: RunningTimer) => {
     const to = steps.findIndex(s => names(s, t));
     return to < 0 || to === i ? undefined : () => cook({ step: steps[to].id, at: Date.now() });
   };
 
-  const line = (s: Step, text: string, live: boolean): ReactNode[] => text.split(/(\{\w+:\w+\}[.,]?|\b[A-Z][a-z ]+(?= timer\b))/).map((bit, k) => {
+  const line = (s: Step, text: string, live: boolean): ReactNode[] => text.split(/(\{\w+:\w+\}[.,]?|(?<!every |within )\b\d+(?: to \d+)?(?: more)? minutes?\b[.,]?|\b[A-Z][a-z ]+(?= timer\b))/).map((bit, k) => {
+    const [, plain, min, end] = bit.match(/^((\d+)[^.,]* minutes?)([.,]?)$/) ?? [];
+    if (min) return live && !timers.some(t => t.id === `${step.id} ${min}`) ? <span key={k} className="hold"><button className="time" onClick={() => time(Number(min))}>{plain}</button>{end}</span> : bit;
     const [, kind, id, stop] = bit.match(/^\{(\w+):(\w+)\}([.,]?)$/) ?? [];
     if (timerNames.has(bit)) return <b key={k}>{bit}</b>;
     if (kind && kind !== 'timer') return <b key={k}>{token(kind, id, cooking.started)}{stop}</b>;
     const t = kind && s.timers?.find(x => x.id === id);
     if (!t) return bit;
-    const time = `${at(t.min, n)} minutes`;
-    return live && waiting.includes(t) ? <span key={k} className="hold"><button className="time" onClick={start}>{time}</button>{stop}</span> : time + stop;
+    const words = `${at(t.min, n)} minutes`;
+    return live && waiting.includes(t) ? <span key={k} className="hold"><button className="time" onClick={start}>{words}</button>{stop}</span> : words + stop;
   });
   // Each action gets its own line, so the eye can come back to the right one.
   const words = (s: Step, live = true) => at(s.text, n).split('\n').map(text => <span key={text} className="line">{line(s, text, live)} </span>);
@@ -140,6 +147,7 @@ function useSamePlace(step: string) {
   const page = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = page.current!;
+    const mounted = new AbortController();
     const key = 'byheart.scroll';
     const [was, top] = (sessionStorage.getItem(key) ?? '').split(':');
     let y = was === step ? Number(top) : 0;
@@ -151,12 +159,9 @@ function useSamePlace(step: string) {
     };
     const settle = () => requestAnimationFrame(restore);
     restore();
-    el.addEventListener('scroll', note);
-    addEventListener('resize', settle);
-    return () => {
-      el.removeEventListener('scroll', note);
-      removeEventListener('resize', settle);
-    };
+    el.addEventListener('scroll', note, { signal: mounted.signal });
+    addEventListener('resize', settle, { signal: mounted.signal });
+    return () => mounted.abort();
   }, [step]);
   return page;
 }

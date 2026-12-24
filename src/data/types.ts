@@ -7,11 +7,10 @@ export type Servings = 1 | 2 | 4;
 export type By<T> = T | { 1: T; 2: T; 4?: T };
 /** `sear` needs cast iron or stainless steel. A dish that uses it also offers `nonstick`, an honest version for the pans already here. */
 export type Method = 'fryer' | 'oven' | 'stove' | 'sear' | 'nonstick';
-export type Level = 'low' | 'medium-low' | 'medium' | 'medium-high' | 'high';
 export type Burner = 'front-left' | 'front-right' | 'back-left' | 'back-right' | 'center';
 
 export type Heat =
-  | { on: 'burner'; burner: Burner; level: Level; flame: string }
+  | { on: 'burner'; burner: Burner; level: 'low' | 'medium-low' | 'medium' | 'medium-high' | 'high'; flame: string }
   | { on: 'oven'; setF: number }
   /** What sits in each air fryer drawer. Leave a drawer out when it is off. */
   | { on: 'fryer'; left?: { food: string; setF: number }; right?: { food: string; setF: number } };
@@ -23,7 +22,6 @@ export interface Use {
   /** The share that gets eaten. Leave out when it is all of it. Less for bones, squeezed lemons, fat poured off, pasta water. */
   eaten?: number;
 }
-export interface Timer { id: string; name: string; min: By<number> }
 export interface Problem { sign: string; fix: string }
 
 export interface Step {
@@ -43,7 +41,7 @@ export interface Step {
   tools?: ToolId[];
   /** Ingredients going in during this step. The shopping and ingredient lists are the sum of these. */
   uses?: Use[];
-  timers?: Timer[];
+  timers?: { id: string; name: string; min: By<number> }[];
   /** Food temperature to check here, and where the probe goes. */
   check?: { temp: TempKey; probe: string };
   kind?: 'taste' | 'wash' | 'pack' | 'empty-oven' | 'preheat' | 'plate' | 'eat';

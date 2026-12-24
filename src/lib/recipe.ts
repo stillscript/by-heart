@@ -71,10 +71,20 @@ export function amount(id: IngredientId, g: number, salt: Salt): { main: string;
   return { main: grams, also: `${count(k)} ${k > 1 ? each[2] : each[1]}` };
 }
 
+/** What goes in the cart: whole things, the way a shop sells them. */
+export function inShop(id: IngredientId, g: number, salt: Salt): string {
+  const { buy, each, kind } = ingredients[id];
+  const { main, also } = amount(id, g, salt);
+  const unit = buy ?? each;
+  if (!unit) return kind === 'staple' ? `One pack lasts. This takes ${also && g >= 15 ? also : main}` : main;
+  const n = Math.max(1, Math.ceil(g / unit[0] - 0.1));
+  return `${n} ${unit[n > 1 ? 2 : 1]}${buy ? '' : `, ${main}`}`;
+}
+
 /** Everything that goes in, added up across the steps. */
-export function shopping(steps: Step[], n: Servings): { ing: IngredientId; g: number }[] {
+export function shopping(d: Dish, c: Choice): { ing: IngredientId; g: number }[] {
   const sum = new Map<IngredientId, number>();
-  for (const s of steps) for (const u of s.uses ?? []) sum.set(u.ing, (sum.get(u.ing) ?? 0) + at(u.g, n));
+  for (const s of stepsFor(d, c)) for (const u of s.uses ?? []) sum.set(u.ing, (sum.get(u.ing) ?? 0) + at(u.g, c.servings));
   return [...sum].map(([ing, g]) => ({ ing, g }));
 }
 

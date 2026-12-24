@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { dish, dishes } from '../data/dishes.ts';
+import { dish } from '../data/dishes.ts';
 import { nutrients } from '../data/ingredients.ts';
 import type { Dish } from '../data/types.ts';
-import { dayName, eatBy, iso } from '../lib/plan.ts';
+import { dayInText, eatBy, iso } from '../lib/plan.ts';
 import { keepPhoto, useOwnPhoto } from '../lib/photos.ts';
 import { portion, tallyLine } from '../lib/tally.ts';
 import { edit, save, toggle, useSaved, type Cooked } from '../lib/store.ts';
+import { Remixes } from '../ui/Dish.tsx';
 import { Icon } from '../ui/Icon.tsx';
 import { Macros } from '../ui/Macros.tsx';
 import { Pick } from '../ui/Pick.tsx';
@@ -22,13 +23,13 @@ export function Meal({ id }: { id: string }) {
   if (!c || !d) return <main className="page"><section><Top home="#/recipes" name="Recipes" /><p className="empty">This meal is no longer here.</p></section></main>;
   const set = (patch: Partial<Cooked>) => edit('cooked', id, patch);
   const fav = favorites.includes(d.id);
-  const day = dayName(iso(c.at));
+  const day = dayInText(iso(c.at));
   return (
     <main className="page meal">
       <section>
         <Top home="#/week" name="Week" />
         <h1>{d.name}</h1>
-        <p className="note">{/^(To|Yes)/.test(day) ? `Cooked ${day.toLowerCase()}` : `Cooked on ${day}`}, for {c.servings}.</p>
+        <p className="note">Cooked {/^[ty]/.test(day) ? day : `on ${day}`}, for {c.servings}.</p>
         <Shot c={c} />
       </section>
       <section>
@@ -40,9 +41,9 @@ export function Meal({ id }: { id: string }) {
           <>
             <h2>What is left</h2>
             <Count label="Portions in the fridge" value={c.left ?? 0} onPick={left => set({ left })} />
-            <Count label="Portions in the freezer" value={c.frozen ?? 0} onPick={frozen => set({ frozen })} />
-            {!!c.left && <p className="note">Eat what is in the fridge by {dayName(eatBy(c))}.{c.left > 2 && ` ${d.freeze ?? 'Freeze what you will not eat by then, today.'}`}</p>}
-            {!!c.left && dishes.some(x => x.from?.recipe === d.id) && <a className="go" href={`#/dish/${d.id}/new`}>Turn a portion into a new dinner<Icon n="next" /></a>}
+            <Count label="Portions in the freezer" value={c.frozen ?? 0} onPick={frozen => set({ frozen, left: Math.max(0, (c.left ?? 0) - Math.max(0, frozen - (c.frozen ?? 0))) })} />
+            {!!c.left && <p className="note">Eat what is in the fridge by {dayInText(eatBy(c))}.{c.left > 2 && ` ${d.freeze ?? 'Freeze what you will not eat by then, today.'}`}</p>}
+            {!!c.left && <Remixes of={d.id} />}
           </>
         )}
         <Tally d={d} c={c} set={set} />
@@ -55,7 +56,7 @@ export function Meal({ id }: { id: string }) {
 function Shot({ c }: { c: Cooked }) {
   const [version, setVersion] = useState(0);
   const [bad, setBad] = useState('');
-  const url = useOwnPhoto(c.photo ? c.id : undefined, version);
+  const url = useOwnPhoto(c.id, version);
   const take = async (f?: File) => {
     if (!f) return;
     try {

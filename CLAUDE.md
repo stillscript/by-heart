@@ -24,6 +24,7 @@ Plain and direct. No cheerleading, no unexplained cooking terms, no em dashes, n
 - Compare three sources, write in our own words, list them. Someone other than the writer checks safety. Recipes stay `tested: false` until they have been cooked for real.
 - Calories come from ingredient weights and USDA values, never a typed total. Unknown is `null`, never 0.
 - `scripts/check.ts` fails the build when recipe data breaks these. Extend it with each new rule.
+- `scripts/store.test.ts` covers saved data, `scripts/plan.test.ts` covers shopping, raw food dates and suggestions.
 
 ## Code rules
 - React is the only runtime dependency (with react-dom). Ask before adding another. No backend, no accounts.

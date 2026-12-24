@@ -18,7 +18,7 @@ export interface Cooked extends Choice {
   portions?: number; weight?: number; fix?: Record<string, number | null>;
 }
 /** A meal on a day. An empty date means "soon". Without a recipe it is a plain note, such as eating out. */
-export interface Planned extends Choice { id: string; date: string; recipe?: string; text?: string; guest?: boolean; /** Already in the house for this meal */ bought?: IngredientId[]; /** Day it was shopped for */ shopped?: string }
+export interface Planned extends Choice { id: string; date: string; recipe?: string; text?: string; guest?: boolean; /** Already in the house for this meal */ bought?: IngredientId[]; /** Grams of each when it was bought, in case the meal grows later */ got?: Partial<Record<IngredientId, number>>; /** Day it was shopped for */ shopped?: string; /** The raw meat or fish for it went in the freezer */ frozen?: boolean }
 export type Owned = 'yes' | 'no';
 export type Stock = 'have' | 'low' | 'out';
 
@@ -30,7 +30,7 @@ export interface Saved {
   plan: Planned[];
   favorites: string[];
   pantry: Partial<Record<IngredientId, Stock>>;
-  /** Items moved to another store, remembered */
+  /** Items once moved to another store. No longer used, kept so nothing saved is dropped. */
   stores: Partial<Record<IngredientId, Store>>;
   /** Ticked off on this shop, and things typed in by hand */
   cart: string[];
@@ -89,7 +89,7 @@ export function cook(patch: Partial<Cooking>) {
 
 /** Turns the cook into a remembered meal, and returns its id. */
 export function finish(tag: 'B' | 'F', from?: { recipe: string; portions: number }): string | undefined {
-  const { cooking, cooked, plan } = state;
+  const { cooking, cooked, plan, using } = state;
   if (!cooking) return;
   const { recipe, servings, method, swaps, picks, guest } = cooking;
   const parent = from && cooked.findLast(c => c.recipe === from.recipe && c.left);
@@ -99,6 +99,7 @@ export function finish(tag: 'B' | 'F', from?: { recipe: string; portions: number
   save({
     cooking: null,
     plan: plan.filter(p => p.id !== planned),
+    using: using.filter(i => !Object.values(picks ?? {}).flat().includes(i)),
     cooked: [...cooked.map(c => (c === parent ? { ...c, left: Math.max(0, c.left! - from!.portions) } : c)), meal],
   });
   return meal.id;
