@@ -1,0 +1,207 @@
+import type { Recipe } from '../types.ts';
+
+export default {
+  id: 'chicken-tomato-olive',
+  name: 'Chicken in Smoky Tomato and Olive Sauce',
+  line: 'A quick Mediterranean stew with potatoes, green beans and crisp chicken skin.',
+  tag: 'F',
+  level: 1,
+  skills: ['Making a fast tomato sauce', 'Crisping skin in a cold pan'],
+  tested: false,
+  methods: ['stove'],
+  serves: [1, 2],
+  from: { recipe: 'chicken-thighs', portions: { 1: 1, 2: 2 } },
+  scaleNote: {
+    stove: { 1: 'One box of thighs and potatoes makes one deep bowl. For a lighter one, leave out the chicken skin.', 2: 'Two boxes make two deep bowls. For lighter ones, leave out the chicken skin.' },
+  },
+  steps: [
+    {
+      id: 'box', part: 'Chicken', hands: 'on', min: { 1: 4, 2: 6 },
+      short: 'Check the eat-by day. Skin off, whole. Meat off the bone in big pieces. Beans halved.',
+      text: 'Today must be the eat-by day or earlier. Pull the chicken skin off in one piece and blot it dry.\nPull the meat off the bone in big pieces. Halve the beans.',
+      tools: ['board', 'chefKnife'],
+      why: 'Skin in sauce turns soft. Kept apart, it becomes the crunch on top.',
+      wrong: [
+        { sign: 'The eat-by day has passed', fix: 'Throw it away. A new sauce does not make it safe or restart the clock.' },
+        { sign: 'The skin tears', fix: 'Any shape works. Keep the pieces flat.' },
+      ],
+    },
+    {
+      id: 'crush', part: 'Sauce', hands: 'on', min: 2,
+      short: { 1: 'Crush 200 g tomatoes with juice in the large bowl. Box the rest.', 2: 'Crush 400 g tomatoes with juice in the large bowl. Box the rest.' },
+      text: {
+        1: 'Weigh 200 g of tomatoes with their juice into the large bowl. Crush them with your hand, under the surface.\nBox the rest and put it in the fridge.',
+        2: 'Weigh 400 g of tomatoes with their juice into the large bowl. Crush them with your hand, under the surface.\nBox the rest and put it in the fridge.',
+      },
+      tools: ['canOpener', 'bowl', 'scale', 'container'],
+      uses: [{ ing: 'tomatoes', g: { 1: 200, 2: 400 }, cut: 'crushed by hand' }],
+      why: 'Hand-crushed tomatoes stay juicy, with pieces you can taste.',
+      wrong: [
+        { sign: 'A tomato squirts', fix: 'Push your thumb into it first, under the juice, then squeeze.' },
+        { sign: 'What to do with the rest of the can', fix: 'Keep it in a box, never in the open can. Use it within 3 days or freeze it flat in a bag.' },
+      ],
+    },
+    {
+      id: 'skin', part: 'Chicken', hands: 'on', min: 1,
+      short: 'Skin flat in the cold deep skillet, front right, {timer:skin}.',
+      text: 'Lay the skin flat in the cold deep skillet.\nPut it on the front right burner for {timer:skin}. Stay close and do the next step.',
+      pan: 'skillet', tools: ['spatula'],
+      heat: { on: 'burner', burner: 'front-right', level: 'medium', flame: 'Flames reach about halfway to the pan, not touching it' },
+      cue: 'After a minute it sizzles steadily, and clear fat runs out.',
+      timers: [{ id: 'skin', name: 'Skin', min: 4 }],
+      why: 'A cold start melts the fat slowly, so the skin crisps before it burns.',
+      wrong: [
+        { sign: 'It curls up', fix: 'Press it flat with the rubber spatula for a few seconds.' },
+        { sign: 'It spits', fix: 'The skin was damp. Set the lid slightly open on top and turn the flame down a little.' },
+      ],
+    },
+    {
+      id: 'cut', part: 'Sauce', hands: 'on', min: { 1: 3, 2: 4 },
+      short: 'Garlic in thin slices. Olives halved. Basil torn.',
+      text: 'Peel the garlic and slice it thinly. Cut the olives in half and look for pits.\nRinse and dry the basil and tear the leaves.',
+      tools: ['board', 'chefKnife'],
+      uses: [
+        { ing: 'garlic', g: { 1: 10, 2: 15 }, cut: 'thinly sliced' },
+        { ing: 'olives', g: { 1: 16, 2: 32 }, cut: 'halved' },
+        { ing: 'basil', g: { 1: 7.5, 2: 15 }, cut: 'leaves torn' },
+      ],
+      why: 'Olives bring the salt here, so the sauce needs none of its own.',
+      wrong: [
+        { sign: 'The Skin timer rings first', fix: 'Turn the skin over now, then finish cutting.' },
+        { sign: 'The garlic slices are uneven', fix: 'Cut the thick ones again. Thick and thin do not cook at the same speed.' },
+      ],
+    },
+    {
+      id: 'skin-turn', part: 'Chicken', hands: 'on', min: 3,
+      short: 'Skin timer: turn it, 2 more minutes. Lift out, leave the fat.',
+      text: 'Skin timer rings: turn the skin over and cook it about 2 more minutes.\nLift it onto a paper towel. Leave the fat in the skillet.',
+      pan: 'skillet', tools: ['tongs'],
+      heat: { on: 'burner', burner: 'front-right', level: 'medium', flame: 'Flames reach about halfway to the pan, not touching it' },
+      cue: 'Deep brown and stiff, like a cracker. The sizzle gets quieter.',
+      why: 'It goes quiet when the water is gone. Then it is crisp.',
+      wrong: [
+        { sign: 'Still soft', fix: 'Give it 1 or 2 more minutes. It also gets crisper as it cools.' },
+        { sign: 'Almost no fat in the pan', fix: 'Add 1 teaspoon of olive oil for the next step.' },
+      ],
+    },
+    {
+      id: 'spices', part: 'Sauce', hands: 'on', min: 2,
+      short: 'Medium-low flame. Garlic, tomato paste, paprika, chili flakes, 1 minute.',
+      text: 'Turn the flame to medium-low. Stir the garlic in the fat for 30 seconds.\nAdd the tomato paste, paprika and chili flakes and stir for 1 minute.',
+      pan: 'skillet', tools: ['woodenSpoon', 'spoons'],
+      heat: { on: 'burner', burner: 'front-right', level: 'medium-low', flame: 'Small, steady flames, well below the pan' },
+      cue: 'The paste turns from bright red to brick red and smells sweet and smoky.',
+      uses: [
+        { ing: 'tomatoPaste', g: { 1: 11, 2: 22 } },
+        { ing: 'smokedPaprika', g: { 1: 1.2, 2: 2.3 } },
+        { ing: 'chiliFlakes', g: { 1: 0.3, 2: 0.6 } },
+      ],
+      why: 'Frying takes the tinny edge off tomato paste and wakes up the spices.',
+      wrong: [
+        { sign: 'It sticks or darkens fast', fix: 'Add the tomatoes from the next step right away.' },
+        { sign: 'The garlic is black', fix: 'Take it out and start again with fresh garlic. Burnt garlic makes all of it bitter.' },
+      ],
+    },
+    {
+      id: 'simmer', part: 'Sauce', hands: 'on', min: 7,
+      short: { 1: 'Tomatoes and 60 g water in. Bubble, no lid, {timer:sauce}.', 2: 'Tomatoes and 120 g water in. Bubble, no lid, {timer:sauce}.' },
+      text: {
+        1: 'Stir in the tomatoes and 60 g of water. Turn the flame back to medium.\nLet it bubble without a lid for {timer:sauce}. Stir now and then.',
+        2: 'Stir in the tomatoes and 120 g of water. Turn the flame back to medium.\nLet it bubble without a lid for {timer:sauce}. Stir now and then.',
+      },
+      pan: 'skillet', tools: ['woodenSpoon', 'scale'],
+      heat: { on: 'burner', burner: 'front-right', level: 'medium', flame: 'Flames reach about halfway to the pan, not touching it' },
+      cue: 'It thickens, and the bubbles plop instead of splashing.',
+      timers: [{ id: 'sauce', name: 'Sauce', min: 6 }],
+      why: 'Boiling off water makes the tomato taste stronger and sweeter.',
+      wrong: [
+        { sign: 'It spatters', fix: 'Turn the flame down a little. Do not cover it, or it stays watery.' },
+        { sign: 'It gets very thick', fix: 'Stir in a few tablespoons of water.' },
+      ],
+    },
+    {
+      id: 'taste-sauce', part: 'Sauce', hands: 'on', min: 1, kind: 'taste',
+      short: 'Sauce timer: taste. Smoky, sweet, a little spicy.',
+      text: 'Sauce timer rings: cool a little sauce on a spoon and taste it.\nIt should be smoky, a little spicy, and not sharp.',
+      tools: ['spoons'],
+      why: 'Hold the salt. Olives and seasoned potatoes are about to go in.',
+      wrong: [
+        { sign: 'Harsh or sour', fix: 'Stir in a pinch of sugar and bubble it 1 more minute.' },
+        { sign: 'Watery', fix: 'Let it bubble 2 more minutes.' },
+      ],
+    },
+    {
+      id: 'in', part: 'Chicken', hands: 'on', min: 8,
+      short: 'Potatoes, chicken, beans, olives in. Lid on, medium-low, {timer:stew}.',
+      text: 'Stir in the potatoes, chicken meat, beans and olives.\nTurn the flame to medium-low. Put the lid on for {timer:stew}.',
+      pan: 'skillet', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-right', level: 'medium-low', flame: 'Small, steady flames, well below the pan' },
+      cue: 'It cools down at first, then gentle bubbles come back across the middle.',
+      timers: [{ id: 'stew', name: 'Stew', min: 7 }],
+      why: 'Everything is cooked already. Gentle heat warms it without drying the chicken.',
+      wrong: [
+        { sign: 'It sticks at the bottom', fix: 'Stir in 2 tablespoons of water and turn the flame down.' },
+        { sign: 'The potatoes break', fix: 'Good. They thicken the sauce. Stir less from now on.' },
+      ],
+    },
+    {
+      id: 'check', part: 'Chicken', hands: 'on', min: 1,
+      short: 'Stew timer: thickest chicken and a potato need {temp:leftovers}. Burner off.',
+      text: 'Stew timer rings: probe the thickest piece of chicken and the biggest potato.\nBoth need {temp:leftovers}. Low? 2 more minutes, lid on. Then burner off.',
+      pan: 'skillet', tools: ['thermometer', 'spoons'],
+      heat: { on: 'burner', burner: 'front-right', level: 'medium-low', flame: 'Small, steady flames, well below the pan' },
+      cue: 'The whole pan bubbles, not only the edges.',
+      check: { temp: 'leftovers', probe: 'Lift each piece out on a spoon. In the middle of the thickest chicken, then the biggest potato.' },
+      why: 'Potatoes warm more slowly than sauce, so check one too.',
+      wrong: [
+        { sign: 'It reads low', fix: 'Wash the probe, cook 2 more minutes with the lid on, and check again.' },
+        { sign: 'The sauce is dry', fix: 'Stir in a few tablespoons of water. It should pool around the chicken.' },
+      ],
+    },
+    {
+      id: 'taste', part: 'Plate', hands: 'on', min: 1, kind: 'taste',
+      short: 'Burner off. Lemon sauce from the box and half the basil in. Taste.',
+      text: 'With the burner off, stir in the lemon sauce from the box and half the basil. Taste.\nIt should be smoky and salty, with fresh lemon on top.',
+      pan: 'skillet', tools: ['woodenSpoon'],
+      why: 'The old sauce does a new job: it brightens the stew at the very end.',
+      wrong: [
+        { sign: 'Flat', fix: 'Add a small pinch of salt, stir and taste again.' },
+        { sign: 'Heavy', fix: 'Add a squeeze of lemon or a few drops of vinegar.' },
+        { sign: 'No lemon sauce left', fix: 'Use a squeeze of lemon and a teaspoon of olive oil.' },
+      ],
+    },
+    {
+      id: 'plate', part: 'Plate', hands: 'on', min: 1, kind: 'plate',
+      short: 'Deep bowl, rest of the basil, crisp skin broken on top.',
+      text: 'Spoon the stew into a deep bowl and add the rest of the basil.\nBreak the crisp skin over the top.',
+      tools: ['ladle'],
+      wrong: [
+        { sign: 'The skin has gone soft', fix: 'Dry it in a cold skillet on medium-low for 1 minute, then break it over the bowl.' },
+      ],
+    },
+    {
+      id: 'eat', part: 'Dinner', hands: 'off', min: 15, kind: 'eat',
+      short: 'Eat it all today, or by the first eat-by day on the box.',
+      text: 'Sit down and eat while the skin crunches.\nAny left? Fridge within 2 hours, and eat it by the day already written on the chicken box.',
+      wrong: [
+        { sign: 'You want to keep it longer', fix: 'A new sauce does not restart the clock. Keep to the first eat-by day.' },
+      ],
+    },
+  ],
+  // The chicken box, plus about 230 g of sauce.
+  cookedG: { 1: 600, 2: 1200 },
+  swaps: [
+    { out: 'olives', in: 'capers', ratio: 0.4, note: 'Sharper and more lemony. Rinse them first.', text: { cut: 'Peel the garlic and slice it thinly. Rinse the capers.\nRinse and dry the basil and tear the leaves.', in: 'Stir in the potatoes, chicken meat, beans and capers.\nTurn the flame to medium-low. Put the lid on for {timer:stew}.' } },
+    { out: 'basil', in: 'parsley', ratio: 1, note: 'Less sweet, more grassy. Chop it instead of tearing it.', text: { taste: 'With the burner off, stir in the lemon sauce from the box and half the parsley. Taste.\nIt should be smoky and salty, with fresh lemon on top.', plate: 'Spoon the stew into a deep bowl and add the rest of the parsley.\nBreak the crisp skin over the top.' } },
+  ],
+  plating: [
+    'A wide, deep bowl.',
+    'Chicken on top, potatoes around it.',
+    'Beans and olives pulled into view.',
+    'Basil, then broken crisp skin.',
+  ],
+  sources: [
+    { name: "America's Test Kitchen: Chicken in the Pot with Tomatoes, Black Olives and Capers", url: 'https://www.americastestkitchen.com/recipes/1180-chicken-in-the-pot-with-tomatoes-black-olives-and-capers' },
+    { name: 'Taste of Home: Chicken in Tomato-Caper Sauce', url: 'https://www.tasteofhome.com/recipes/chicken-in-tomato-caper-sauce/' },
+  ],
+} satisfies Recipe;

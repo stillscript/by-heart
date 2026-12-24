@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import type { Recipe, Step } from '../data/types.ts';
+import type { Dish, Step } from '../data/types.ts';
 import { ingredients } from '../data/ingredients.ts';
 import { tools } from '../data/kitchen.ts';
-import { temps, type TempKey } from '../data/temps.ts';
+import { temps, type Temp, type TempKey } from '../data/temps.ts';
 import { about, amount, at, fill, heatOf, minutesToPlate, stepsFor, token } from '../lib/recipe.ts';
 import { useWakeLock } from '../lib/device.ts';
+import { back, go as visit } from '../lib/nav.ts';
 import { cook, finish, save, useSaved, type Cooking, type RunningTimer } from '../lib/store.ts';
 import { Icon } from '../ui/Icon.tsx';
 import { Sheet } from '../ui/Sheet.tsx';
 import { Station } from '../ui/Station.tsx';
 import { Timers } from '../ui/Timers.tsx';
 import { ToolPic } from '../ui/ToolPic.tsx';
+import { Temps } from './Kitchen.tsx';
 
-export function Cook({ recipe, cooking }: { recipe: Recipe; cooking: Cooking }) {
-  const { servings: n, method, timers, counter } = cooking;
-  const steps = stepsFor(recipe, method, n);
+export function Cook({ recipe, cooking }: { recipe: Dish; cooking: Cooking }) {
+  const { servings: n, timers, counter } = cooking;
+  const steps = stepsFor(recipe, cooking);
   const i = Math.max(0, steps.findIndex(s => s.id === cooking.step));
   const step = steps[i];
   const heat = step.heat && at(step.heat, n);
@@ -68,7 +70,7 @@ export function Cook({ recipe, cooking }: { recipe: Recipe; cooking: Cooking }) 
   return (
     <main className={['cook', counter && 'counter', step.raw && 'raw', step.kind === 'eat' && 'eat'].filter(Boolean).join(' ')}>
       <header className="cook-bar">
-        <button className="round" aria-label="Back to the recipe. Your place and timers are kept" onClick={() => cook({ away: true })}><Icon n="close" /></button>
+        <button className="round" aria-label="Back to the recipe. Your place and timers are kept" onClick={() => { cook({ away: true }); back(`#/dish/${recipe.id}`); }}><Icon n="close" /></button>
         <div className="progress">
           <p><span>{i + 1} <i>of {steps.length}</i></span> <i>{!awake ? 'Screen may lock' : dinner && `Eat about ${dinner}`}</i></p>
           <div className="track" aria-hidden="true"><div style={{ transform: `scaleX(${(i + 1) / steps.length})` }} /></div>
@@ -112,7 +114,7 @@ export function Cook({ recipe, cooking }: { recipe: Recipe; cooking: Cooking }) 
       <nav className="cook-nav">
         <button className="prev" disabled={i === 0} aria-label="Back" onClick={() => go(i - 1)}><Icon n="back" size={30} /></button>
         <button className="oops" onClick={() => setSheet('help')}>Something’s wrong</button>
-        <button className="next" onClick={() => (next ? go(i + 1) : finish())}>{!next ? 'Finish' : next.kind === 'eat' ? 'Eat' : 'Next'}<Icon n={next ? 'next' : 'check'} size={30} /></button>
+        <button className="next" onClick={() => (next ? go(i + 1) : visit(`#/meal/${finish(recipe.tag, recipe.from && { recipe: recipe.from.recipe, portions: at(recipe.from.portions, n) })}`, true))}>{!next ? 'Finish' : next.kind === 'eat' ? 'Eat' : 'Next'}<Icon n={next ? 'next' : 'check'} size={30} /></button>
       </nav>
 
       <p className="unseen" role="status" key="said">{`Step ${i + 1}. ${fill(at(step.text, n).replace(/\{timer:(\w+)\}/g, (_, id) => `${at(step.timers!.find(t => t.id === id)!.min, n)} minutes`), cooking.started)}`}</p>
@@ -120,6 +122,7 @@ export function Cook({ recipe, cooking }: { recipe: Recipe; cooking: Cooking }) 
       {sheet === 'help' && (
         <Sheet title="What’s happening?" button="Back to the step" onClose={() => setSheet(undefined)}>
           <dl>{step.wrong?.map(w => <div key={w.sign}><dt>{w.sign}</dt><dd>{fill(w.fix)}</dd></div>)}</dl>
+          <details className="more-of"><summary>Every safe temperature</summary><Temps /></details>
         </Sheet>
       )}
       {sheet === 'notice' && (
@@ -159,12 +162,13 @@ function useSamePlace(step: string) {
 }
 
 function Check({ temp, probe }: { temp: TempKey; probe: string }) {
-  const t: { safe: string; best?: string } = temps[temp];
+  const t: Temp = temps[temp];
   return (
     <div className="check">
       <dl>
         <div><dt>Safe minimum</dt><dd>{t.safe}</dd></div>
         {t.best && <div><dt>Best eating</dt><dd>{t.best}</dd></div>}
+        {t.lower && <div className="lower"><dt>Preference, lower</dt><dd>{t.lower}</dd></div>}
       </dl>
       <p><Icon n="probe" />{probe}</p>
     </div>

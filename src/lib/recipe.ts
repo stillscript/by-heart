@@ -1,14 +1,54 @@
-import type { By, Heat, Method, Recipe, Servings, Step } from '../data/types.ts';
+import type { By, Choice, Dish, Formula, Heat, Picks, Servings, Step } from '../data/types.ts';
 import { temps, type TempKey } from '../data/temps.ts';
-import { ingredients, salts, type IngredientId, type Salt } from '../data/ingredients.ts';
+import { ingredients, nutrients, salts, type IngredientId, type Nutrition, type Salt } from '../data/ingredients.ts';
 
 /** The value for this serving size. */
 export function at<T>(v: By<T>, n: Servings): T {
-  return typeof v === 'object' && v !== null && 1 in v && 2 in v && 4 in v ? v[n] : (v as T);
+  return typeof v === 'object' && v !== null && 1 in v && 2 in v ? (v as Record<Servings, T>)[n] : (v as T);
 }
 
-export const stepsFor = (r: Recipe, method: Method, n: Servings): Step[] =>
-  r.steps.filter(s => (!s.method || s.method === method) && (!s.servings || s.servings.includes(n)));
+export const servingsOf = (d: Dish): Servings[] => d.serves ?? [1, 2, 4];
+export const firstPicks = (f: Formula): Picks => Object.fromEntries(f.slots.map(s => [s.id, [s.options[0].ing]]));
+const made = (d: Dish, c: Choice) => ('make' in d ? d.make({ ...firstPicks(d), ...c.picks }) : d);
+
+/** The steps for one way of cooking a dish, with swaps and the short version already worked in. */
+export function stepsFor(d: Dish, c: Choice): Step[] {
+  const n = c.servings;
+  const swaps = d.swaps?.filter(s => c.swaps?.[s.out] === s.in) ?? [];
+  return made(d, c).steps
+    .filter(s => (!s.method || s.method === c.method) && (!s.servings || s.servings.includes(n)) && !(c.short && at(s.short, n) === '' && !s.timers))
+    .map(s => ({
+      ...s,
+      text: (c.short && at(s.short, n)) || at(swaps.find(w => w.text?.[s.id])?.text?.[s.id] ?? s.text, n),
+      uses: s.uses?.map(u => {
+        const w = swaps.find(x => x.out === u.ing);
+        return w ? { ...u, ing: w.in, g: at(u.g, n) * w.ratio } : u;
+      }),
+    }));
+}
+
+/** Sugar and fiber are part of the carbs, and saturated fat part of the fat, so those cap what an unknown could add. */
+const cap = { fiber: 2, sugar: 2, addedSugar: 2, satFat: 3 } as Record<string, number>;
+
+/** Calories and the rest for one portion, added up from the weights. An unknown that could add half a gram makes that total unknown. */
+export function nutrition(d: Dish, c: Choice, find: (id: string) => Dish | undefined): Nutrition {
+  const n = c.servings;
+  const parts = stepsFor(d, { ...c, short: false }).flatMap(s => s.uses ?? []).map(u => [at(u.g, n) * (u.eaten ?? 1) / 100, ingredients[u.ing].n] as const);
+  const parent = d.from && find(d.from.recipe);
+  if (parent) {
+    const one = nutrition(parent, { servings: 4, method: parent.methods[0] }, find);
+    parts.push([at(d.from!.portions, n), nutrients.map(k => one[k])]);
+  }
+  return Object.fromEntries(nutrients.map((k, i) => {
+    let sum = 0;
+    for (const [g, v] of parts) {
+      if (v[i] === null && !(k in cap && v[cap[k]] !== null && g * v[cap[k]]! / n < 0.5)) return [k, null];
+      sum += g * (v[i] ?? 0) / n;
+    }
+    return [k, sum];
+  })) as Nutrition;
+}
+export const portionG = (d: Dish, c: Choice) => Math.round(at(made(d, c).cookedG, c.servings) / c.servings);
 
 const FRACTIONS: Record<number, string> = { 0: '', 0.25: '¼', 0.5: '½', 0.75: '¾' };
 const count = (x: number) => `${Math.floor(x) || ''}${FRACTIONS[x % 1]}`;
@@ -51,7 +91,8 @@ export function heatOf(h?: Heat): number {
 
 /** What a {kind:id} in the copy stands for, unless it is a timer. */
 export function token(kind: string, id: string, from = Date.now()): string {
-  if (kind === 'temp') return temps[id as TempKey].safe;
+  // {temp:fish} is the safe minimum. {best:}, {lower:}, {pull:} and {pullLower:} are the others beside it.
+  if (kind !== 'set' && kind !== 'day') return (temps[id as TempKey] as unknown as Record<string, string>)[kind === 'temp' ? 'safe' : kind];
   if (kind === 'set') return `${id}°F`;
   return new Date(from + Number(id) * 864e5).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
 }

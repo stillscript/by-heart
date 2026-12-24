@@ -1,0 +1,382 @@
+import type { Recipe } from '../types.ts';
+
+// The recipe sites were read through search results, not opened as full pages. Reread them before setting `tested`.
+export default {
+  id: 'coconut-chicken-curry',
+  name: 'Coconut Chicken Curry',
+  line: 'Tender chicken thighs and crisp green beans in a red coconut sauce, with lime and jasmine rice.',
+  tag: 'B',
+  level: 2,
+  skills: ['Frying curry paste', 'Cooking rice on the stove', 'Balancing salty, sweet and sour'],
+  packs: true,
+  tested: false,
+  methods: ['stove'],
+  scaleNote: {
+    stove: {
+      1: 'One portion, with nothing left over.',
+      2: 'Two portions. Serve two, or eat one and pack one.',
+      4: 'Four portions, in one full skillet. Eat one or two and pack the rest.',
+    },
+  },
+  steps: [
+    // Vegetables and seasonings are done before any raw chicken comes out.
+    {
+      id: 'veg', part: 'Vegetables', hands: 'on', min: { 1: 4, 2: 6, 4: 10 },
+      short: 'Beans in short pieces, pepper in thin strips. Onto a plate.',
+      text: 'Rinse the beans and cut them into pieces as long as your thumb.\nCut the pepper off its core and into thin strips.\nPut both on a plate.',
+      tools: ['board', 'chefKnife', 'plate'],
+      uses: [
+        { ing: 'greenBeans', g: { 1: 100, 2: 200, 4: 400 }, cut: 'in 2 inch pieces' },
+        { ing: 'redPepper', g: { 1: 40, 2: 80, 4: 160 }, cut: 'in strips about ¼ inch wide' },
+      ],
+      why: 'Cut these first, so the board is clean when they touch it.',
+      wrong: [
+        { sign: 'Hard stem ends still on', fix: 'Line up a handful and cut the stem ends off together.' },
+        { sign: 'No room on the board', fix: 'Move each pile to the plate before you start the next.' },
+      ],
+    },
+    {
+      id: 'aromatics', part: 'Sauce', hands: 'on', min: { 1: 3, 2: 4, 4: 5 },
+      short: 'Chop the garlic, grate the ginger. Set them by the curry paste.',
+      text: 'Peel the garlic and chop it finely.\nScrape the skin off the ginger with a spoon and grate it.\nPut both on a small plate with the curry paste.',
+      tools: ['board', 'chefKnife', 'zester', 'spoons'],
+      uses: [
+        { ing: 'garlic', g: { 1: 5, 2: 10, 4: 15 }, cut: 'finely chopped' },
+        { ing: 'ginger', g: { 1: 4, 2: 8, 4: 14 }, cut: 'finely grated' },
+        { ing: 'redCurryPaste', g: { 1: 15, 2: 30, 4: 60 } },
+      ],
+      why: 'Paste from a jar tastes flat alone. Fresh garlic and ginger bring it back to life.',
+      wrong: [
+        { sign: 'The ginger turns to strings', fix: 'Keep the juice and soft pulp and throw away the strings.' },
+        { sign: 'Your paste is a hotter brand', fix: 'Thai Kitchen is mild. For a hotter one, start with half and add more when you taste the sauce.' },
+      ],
+    },
+    {
+      id: 'measure', part: 'Sauce', hands: 'on', min: 2,
+      short: 'Half the fish sauce in the large bowl. Half in the small bowl with the sugar.',
+      text: 'Put half the fish sauce in the large bowl, for the chicken.\nStir the other half with the sugar in the small bowl, for the sauce.',
+      tools: ['bowl', 'smallBowl', 'spoons'],
+      uses: [
+        { ing: 'fishSauce', g: { 1: 7.5, 2: 15, 4: 30 } },
+        { ing: 'brownSugar', g: { 1: 4.5, 2: 9, 4: 18 } },
+      ],
+      why: 'Fish sauce is the salt in this dish. Measured now, the bottle stays clear of raw chicken.',
+      wrong: [
+        { sign: 'It smells very strong', fix: 'That is normal. Once cooked it tastes savory, not fishy.' },
+        { sign: 'All of it went in one bowl', fix: 'Spoon half across to the other bowl now, before the chicken goes in.' },
+      ],
+    },
+    {
+      id: 'chicken', part: 'Chicken', hands: 'on', raw: true, min: { 1: 3, 2: 4, 4: 7 },
+      short: 'Do not rinse. Cut in 1 inch pieces. Toss in the large bowl.',
+      text: 'Take out the chicken. Do not rinse it.\nCut it into 1 inch pieces and drop them in the large bowl.\nTurn them over in the fish sauce with your hands.',
+      tools: ['board', 'chefKnife', 'bowl'],
+      uses: [{ ing: 'bonelessThighs', g: { 1: 150, 2: 300, 4: 600 }, cut: 'in 1 inch pieces' }],
+      why: 'Even pieces are done together. Fish sauce now seasons the meat itself.',
+      wrong: [
+        { sign: 'The meat slides under the knife', fix: 'Lay it smooth side down and cut with one long pull, fingertips tucked in.' },
+        { sign: 'White lumps of fat', fix: 'Cut off the large ones. Small bits melt into the sauce.' },
+        { sign: 'It smells sour or feels slimy', fix: 'Throw it away. Washing or cooking will not make it safe.' },
+      ],
+    },
+    {
+      id: 'wash', part: 'Chicken', hands: 'on', min: 3, kind: 'wash',
+      short: 'Wash board and knife. Wipe counter, faucet, handles, phone. Hands last, 20 seconds.',
+      text: 'Trash the wrapper. Wash the board and knife in hot soapy water.\nWipe counter, faucet, handles. Disinfecting wipe for this phone. Hands last, 20 seconds.',
+      tools: ['board', 'chefKnife'],
+      why: 'Hands go last because they touch everything else.',
+      wrong: [
+        { sign: 'The chicken bowl is in your way', fix: 'Set it beside the stove, away from the vegetables. It gets washed once it is empty.' },
+        { sign: 'You touched the chicken again', fix: 'Wash your hands again for 20 seconds before you touch anything else.' },
+        { sign: 'You need to stop here for a while', fix: 'Cover the bowl and put it on the lowest fridge shelf.' },
+      ],
+    },
+
+    // Rice runs under the curry and finishes with it.
+    {
+      id: 'rice-start', part: 'Rice', hands: 'on', min: { 1: 4, 2: 5, 4: 7 },
+      short: {
+        1: 'Rice and 130 g water, center burner, medium, until it bubbles.',
+        2: 'Rice and 215 g water, center burner, medium, until it bubbles.',
+        4: 'Rice and 415 g water, center burner, medium, until it bubbles.',
+      },
+      text: {
+        1: 'Weigh the rice into the saucepan. Add 130 g of cold water.\nSet it on the center burner, medium, no lid, until it bubbles all over.',
+        2: 'Weigh the rice into the saucepan. Add 215 g of cold water.\nSet it on the center burner, medium, no lid, until it bubbles all over.',
+        4: 'Weigh the rice into the saucepan. Add 415 g of cold water.\nSet it on the center burner, medium, no lid, until it bubbles all over.',
+      },
+      pan: 'saucepan', tools: ['scale'],
+      heat: { on: 'burner', burner: 'center', level: 'medium', flame: 'Flames reaching almost to the edge of the saucepan' },
+      cue: 'Bubbles break across the whole top, not only at the edge.',
+      uses: [{ ing: 'jasmineRice', g: { 1: 65, 2: 130, 4: 260 } }],
+      why: 'Weighed water is the whole trick. Too much makes mush, and you cannot take it back out.',
+      wrong: [
+        { sign: 'It foams up', fix: 'Lift the pan off the flame for a few seconds and stir once.' },
+        { sign: 'It has boiled for a few minutes already', fix: 'Add 2 spoonfuls of water and go straight to the next step.' },
+      ],
+    },
+    {
+      id: 'rice-low', part: 'Rice', hands: 'on', min: 1,
+      short: 'Stir once. Lid on, low, {timer:rice}. Do not lift the lid.',
+      text: 'Stir the rice once. Put the lid on and turn the center burner to low.\nCook for {timer:rice}. Do not lift the lid.',
+      pan: 'saucepan', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'center', level: 'low', flame: 'The smallest flame that stays lit' },
+      cue: 'A faint bubbling under the lid, and a thin line of steam.',
+      timers: [{ id: 'rice', name: 'Rice', min: { 1: 12, 2: 12, 4: 14 } }],
+      why: 'The steam under the lid cooks the top of the rice. Each peek lets it out.',
+      wrong: [
+        { sign: 'It boils over', fix: 'The flame is too high. Turn it down and set the lid slightly open for 30 seconds.' },
+        { sign: 'The saucepan has no lid', fix: 'Press foil tightly over the rim, with mitts on.' },
+      ],
+    },
+
+    {
+      id: 'paste', part: 'Sauce', hands: 'on', min: 2,
+      short: 'Oil, curry paste, garlic, ginger. Front-left, medium. Stir 2 minutes.',
+      text: 'Put the oil, curry paste, garlic and ginger in the skillet on the front-left burner, medium.\nStir and press it flat for 2 minutes.',
+      pan: 'skillet', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames reaching halfway to the edge of the pan' },
+      cue: 'It sizzles, darkens a shade and smells strong enough to fill the kitchen.',
+      uses: [{ ing: 'neutralOil', g: { 1: 9, 2: 13.5, 4: 18 } }],
+      why: 'Most of the flavor in the paste dissolves in hot oil, not in water.',
+      wrong: [
+        { sign: 'It sticks or turns dark brown', fix: 'Add a spoonful of the broth now and scrape it loose. Go on to the next step.' },
+        { sign: 'It makes you cough', fix: 'Turn on the fan and turn the flame down a little. The chili is in the steam.' },
+      ],
+    },
+    {
+      id: 'coconut', part: 'Sauce', hands: 'on', min: { 1: 3, 2: 4, 4: 6 },
+      short: 'Shake the can. Coconut milk, broth and the small bowl in. Bubble 2 minutes.',
+      text: 'Shake the coconut milk can, then open it. Pour the coconut milk and broth into the skillet.\nAdd the small bowl. Stir smooth and let it bubble for 2 minutes.',
+      pan: 'skillet', tools: ['canOpener', 'woodenSpoon', 'scale'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames reaching halfway to the edge of the pan' },
+      cue: 'Pale orange and smooth, with small bubbles all over and dots of red oil on top.',
+      uses: [
+        { ing: 'coconutMilk', g: { 1: 115, 2: 200, 4: 400 } },
+        { ing: 'stock', g: { 1: 130, 2: 160, 4: 240 } },
+      ],
+      why: 'Boiling the sauce for a moment thickens it before the chicken goes in.',
+      wrong: [
+        { sign: 'The coconut milk is solid in the can', fix: 'Scrape it all in. It melts as soon as it warms.' },
+        { sign: 'It looks curdled', fix: 'It is boiling too hard. Turn it down and stir. It is safe and tastes the same.' },
+        { sign: 'You have half a can left', fix: 'Freeze it in a lidded box. Do not keep it in the open can.' },
+      ],
+    },
+    {
+      id: 'taste-sauce', part: 'Sauce', hands: 'on', min: 1, kind: 'taste',
+      short: 'Taste before the chicken goes in: strong, salty, a little sweet.',
+      text: 'Taste the sauce now, before the chicken goes in. Use a clean spoon.\nIt should be strong, salty and a little sweet. The sour comes later.',
+      why: 'Once raw chicken is in, you cannot taste again until it is cooked.',
+      wrong: [
+        { sign: 'Flat', fix: 'Add a few drops of fish sauce, stir and taste again.' },
+        { sign: 'Harsh or too hot', fix: 'Add a pinch of brown sugar and a spoonful more coconut milk.' },
+        { sign: 'A little too strong', fix: 'That is right. Plain chicken, beans and rice will soften it.' },
+      ],
+    },
+    {
+      id: 'chicken-in', part: 'Chicken', hands: 'on', min: 3,
+      short: 'Chicken in. Medium-low, no lid, {timer:chicken}. Wash bowl, spoon and hands.',
+      text: 'Tip the chicken in and spread it out. Turn down to medium-low, no lid, for {timer:chicken}.\nWash the bowl, the spoon and your hands with hot soapy water.',
+      pan: 'skillet', tools: ['bowl', 'woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium-low', flame: 'Short, steady flames that stay under the middle of the pan' },
+      cue: 'Slow, lazy bubbles. The pieces turn white on the outside within 3 minutes.',
+      timers: [{ id: 'chicken', name: 'Chicken', min: { 1: 7, 2: 8, 4: 9 } }],
+      why: 'A gentle bubble keeps chicken tender. A hard boil squeezes it dry.',
+      wrong: [
+        { sign: 'Pieces stick up out of the sauce', fix: 'Press them under with the clean spoon and turn them over halfway.' },
+        { sign: 'It boils hard', fix: 'Turn the flame down until you can count the bubbles.' },
+        { sign: 'The skillet is too full to stir', fix: 'Turn the heat off and carefully move everything to the enamel pot. Carry on there.' },
+      ],
+    },
+    {
+      id: 'rice-off', part: 'Rice', hands: 'on', min: { 1: 4, 2: 5, 4: 6 },
+      short: 'Rice timer: center burner off, lid stays on. Tear the basil, cut the lime.',
+      text: 'Tear the basil leaves. Cut the lime into wedges.\nRice timer rings: turn the center burner off. Leave the lid on. It needs 10 minutes to finish.',
+      tools: ['board', 'chefKnife'],
+      uses: [
+        { ing: 'basil', g: { 1: 7.5, 2: 15, 4: 30 }, cut: 'leaves torn' },
+        { ing: 'lime', g: { 1: 35, 2: 70, 4: 140 }, cut: 'in wedges', eaten: 0.35 },
+      ],
+      why: 'Resting lets the water spread evenly, so the bottom is not wet and the top is not hard.',
+      wrong: [
+        { sign: 'The Chicken timer rings first', fix: 'Do the vegetables now. Turn the rice off as soon as its own timer rings.' },
+        { sign: 'The rice smells burnt', fix: 'Turn it off now and do not scrape the bottom. The rest is fine to eat.' },
+        { sign: 'You are packing some of this', fix: 'Leave those lime wedges and basil leaves whole, and keep them in the fridge.' },
+      ],
+    },
+    {
+      id: 'veg-in', part: 'Vegetables', hands: 'on', min: { 1: 6, 2: 7, 4: 8 },
+      short: 'Chicken timer: beans and pepper in, {timer:veg}.',
+      text: 'Chicken timer rings: stir in the beans and pepper. Push them under the sauce.\nKeep it at a gentle bubble for {timer:veg}.',
+      pan: 'skillet', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium-low', flame: 'Short, steady flames that stay under the middle of the pan' },
+      cue: 'The beans turn bright green. Cooked, they bend but still snap when bitten.',
+      timers: [{ id: 'veg', name: 'Vegetables', min: { 1: 5, 2: 6, 4: 7 } }],
+      why: 'In late, they stay green and crisp next to the soft chicken.',
+      wrong: [
+        { sign: 'The bubbling stops', fix: 'Cold vegetables cool the pan. Turn up to medium until it bubbles, then back down.' },
+        { sign: 'The sauce no longer covers much', fix: 'Add a few spoonfuls of water and stir every minute.' },
+      ],
+    },
+    {
+      id: 'check', part: 'Chicken', hands: 'on', min: 2,
+      short: 'Vegetables timer: biggest pieces need {temp:thighs}, tender at {best:thighs}. Low? 2 minutes.',
+      text: 'Vegetables timer rings: lift out the 3 biggest pieces of chicken and probe each.\nSafe minimum {temp:thighs}, most tender at {best:thighs}. If low, cook 2 more minutes.',
+      pan: 'skillet', tools: ['thermometer', 'slottedSpoon', 'plate'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium-low', flame: 'Short, steady flames that stay under the middle of the pan' },
+      cue: 'The sauce coats the back of a spoon. A cut piece is the same color all through.',
+      check: { temp: 'thighs', probe: 'In from the side, tip in the center of each of the 3 biggest pieces, out of the sauce.' },
+      why: 'Sauce is hotter than the meat, so probe the chicken out of the pan.',
+      wrong: [
+        { sign: 'A piece reads low', fix: 'Put all of them back for 2 more minutes. Wash the probe and the plate in hot soapy water, then check again.' },
+        { sign: 'The sauce is thin', fix: 'Once the chicken is done, turn up to medium for 2 to 3 minutes and stir.' },
+        { sign: 'The sauce is very thick', fix: 'Stir in water, one spoonful at a time.' },
+      ],
+    },
+    {
+      id: 'finish', part: 'Sauce', hands: 'on', min: 1,
+      short: 'Burner off. Half the lime and half the basil in.',
+      text: 'Turn the burner off.\nSqueeze in half the lime wedges and stir in half the basil. Keep the rest for serving.',
+      tools: ['woodenSpoon'],
+      why: 'Boiled lime juice turns bitter and basil turns black, so they go in off the heat.',
+      wrong: [
+        { sign: 'Lime seeds in the pan', fix: 'Lift them out with a spoon.' },
+        { sign: 'The lime is hard and dry', fix: 'Roll it on the counter under your palm, then squeeze again.' },
+      ],
+    },
+    {
+      id: 'taste', part: 'Sauce', hands: 'on', min: 1, kind: 'taste',
+      short: 'Taste sauce, a bean and chicken: salty, sweet, sour, all at once.',
+      text: 'Taste the sauce with a bean and a piece of cooked chicken.\nYou should notice salty, a little sweet, and then sour at the end.',
+      why: 'Balance is the skill here. Change one thing at a time and taste again.',
+      wrong: [
+        { sign: 'Flat', fix: 'Add a few drops of fish sauce or a small pinch of salt.' },
+        { sign: 'Heavy', fix: 'Squeeze in another lime wedge.' },
+        { sign: 'Harsh', fix: 'Stir in a pinch of brown sugar.' },
+        { sign: 'Dull', fix: 'Add more basil, or a pinch of red pepper flakes.' },
+      ],
+    },
+    {
+      id: 'fluff', part: 'Rice', hands: 'on', min: 1, servings: [1],
+      short: 'Fluff the rice with a fork.',
+      text: 'Lift the lid of the rice away from you.\nLoosen the rice with a fork, from the edge to the middle.',
+      why: 'A fork separates the grains. A spoon mashes them.',
+      wrong: [
+        { sign: 'Still wet or a little hard', fix: 'Lid back on, lowest flame for 3 minutes, then burner off for 5.' },
+        { sign: 'Stuck to the bottom', fix: 'Leave the stuck layer. Soak the pan with warm water after dinner.' },
+      ],
+    },
+    {
+      id: 'rice-box', part: 'Rice', hands: 'on', min: { 1: 2, 2: 2, 4: 3 }, servings: [2, 4],
+      short: 'Fluff. Box what you will not eat tonight, 1 inch deep, lids off. Fridge in {timer:chill}.',
+      text: 'Loosen the rice with a fork.\nSpread what you will not eat tonight in shallow boxes, 1 inch deep, lids off.\nIt must be in the fridge in {timer:chill}.',
+      tools: ['container'],
+      timers: [{ id: 'chill', name: 'Chill rice', min: 30 }],
+      why: 'Warm rice grows bacteria that reheating does not kill. Spread thin, it cools fast.',
+      wrong: [
+        { sign: 'Everyone is eating tonight', fix: 'Skip the boxes. Any rice left on the table still goes in the fridge when the timer rings.' },
+        { sign: 'Still wet or a little hard', fix: 'Lid back on, lowest flame for 3 minutes, then burner off for 5.' },
+      ],
+    },
+    {
+      id: 'plate', part: 'Plate', hands: 'on', min: 2, kind: 'plate',
+      short: 'Rice on one side, curry beside it. Basil and lime.',
+      text: 'Spoon the rice onto one side of a deep plate and the curry beside it.\nScatter the last basil on top. Add a lime wedge.',
+      tools: ['plate', 'ladle'],
+      why: 'Side by side, the rice soaks up sauce as you eat, not before.',
+      wrong: [
+        { sign: 'It looks like soup', fix: 'Lift the chicken and beans out first, then add a few spoonfuls of sauce.' },
+        { sign: 'It all looks one color', fix: 'Pull some beans and red pepper to the top, then add the basil.' },
+      ],
+    },
+    {
+      id: 'eat', part: 'Dinner', hands: 'off', min: 20, kind: 'eat',
+      short: { 1: 'Eat. Squeeze the lime over.', 2: 'Eat. Chill rice timer: rice in the fridge.', 4: 'Eat. Chill rice timer: rice in the fridge.' },
+      text: {
+        1: 'Sit down and eat. Squeeze the lime over as you go.',
+        2: 'Sit down and eat. Squeeze the lime over as you go.\nIf the Chill rice timer rings, get up and put the rice in the fridge.',
+        4: 'Sit down and eat. Squeeze the lime over as you go.\nIf the Chill rice timer rings, get up and put the rice in the fridge.',
+      },
+      wrong: [
+        { sign: 'It is too hot', fix: 'Eat more rice with each bite. Water spreads the heat around.' },
+        { sign: 'It needs something', fix: 'Squeeze on more lime first. If it still tastes flat, add a few drops of fish sauce.' },
+      ],
+    },
+    {
+      id: 'pack-rice', part: 'Leftovers', hands: 'on', min: 1, kind: 'pack',
+      short: { 1: 'Any spare rice: in the fridge within 1 hour of cooking.', 2: 'Chill rice timer or sooner: rice in the fridge, lid slightly open.', 4: 'Chill rice timer or sooner: rice in the fridge, lids slightly open.' },
+      text: {
+        1: 'If any rice is left, spread it in a shallow box.\nIt goes in the fridge within 1 hour of cooking.',
+        2: 'Put the rice in the fridge now, or as soon as the Chill rice timer rings.\nLeave the lid slightly open until it is cold.',
+        4: 'Put the rice in the fridge now, or as soon as the Chill rice timer rings.\nLeave the lids slightly open until it is cold.',
+      },
+      tools: ['container'],
+      why: 'Rice has a shorter limit than other food, so it goes first.',
+      wrong: [
+        { sign: 'It sat out longer than an hour', fix: 'Throw it away. Reheating does not make it safe. Fresh rice takes 25 minutes.' },
+        { sign: 'The fridge is full', fix: 'Clear a flat space on a shelf. Boxes in a stack stay warm.' },
+      ],
+    },
+    {
+      id: 'pack-curry', part: 'Leftovers', hands: 'on', min: { 1: 1, 2: 2, 4: 4 }, kind: 'pack',
+      short: 'Curry in shallow boxes, apart from the rice. Fridge within 2 hours.',
+      text: 'Put the curry in shallow boxes, one portion each, apart from the rice.\nGet it in the fridge within 2 hours.',
+      tools: ['container', 'ladle'],
+      why: 'Kept apart, the rice stays loose and the sauce is not all soaked up.',
+      wrong: [
+        { sign: 'The curry is deeper than 2 inches', fix: 'Split it between two boxes. Deep food stays warm in the middle for hours.' },
+        { sign: 'The top turns solid in the fridge', fix: 'That is coconut fat. It melts when you warm it.' },
+      ],
+    },
+    {
+      id: 'label', part: 'Leftovers', hands: 'on', min: 1, kind: 'pack',
+      short: 'Label: eat by {day:3}. Reheat to {temp:leftovers}.',
+      text: 'Label each box: eat by {day:3}.\nReheat both the curry and the rice to {temp:leftovers}.',
+      why: 'You cannot see or smell the germs that make leftovers unsafe. Four days is the limit.',
+      wrong: [
+        { sign: 'You will not finish it in 3 days', fix: 'Freeze a portion today, once it is cold.' },
+        { sign: 'Nothing to write on the box with', fix: 'Use tape and a pen, or set a reminder on your phone.' },
+      ],
+    },
+  ],
+  cookedG: { 1: 600, 2: 1200, 4: 2400 },
+  swaps: [
+    {
+      out: 'coconutMilk', in: 'lightCoconutMilk', ratio: 1, lighter: true, note: 'Thinner and less rich, so it boils a little longer. The lime stands out more.',
+      text: {
+        coconut: 'Shake the light coconut milk can, then open it. Pour it and the broth into the skillet.\nAdd the small bowl. Stir smooth and let it bubble for 5 minutes.',
+      },
+    },
+    {
+      out: 'greenBeans', in: 'broccoli', ratio: 1, note: 'Soaks up more sauce and turns soft sooner. Taste a piece 2 minutes early.',
+      text: {
+        veg: 'Rinse the broccoli and cut it into pieces as wide as two fingers.\nCut the pepper off its core and into thin strips.\nPut both on a plate.',
+        'veg-in': 'Chicken timer rings: stir in the broccoli and pepper. Push them under the sauce.\nKeep it at a gentle bubble for {timer:veg}.',
+        taste: 'Taste the sauce with a piece of broccoli and a piece of cooked chicken.\nYou should notice salty, a little sweet, and then sour at the end.',
+      },
+    },
+  ],
+  freeze: 'Freeze one or two portions of curry today, once cold, flat in a bag, and the rice in its own bag. The beans turn softer. Thaw overnight in the fridge.',
+  plating: [
+    'Rice on the left, in a loose mound.',
+    'Curry on the right, just touching the rice.',
+    'Beans and red pepper pulled to the top.',
+    'Basil last, lime on the rim.',
+  ],
+  reheat: [
+    'Put the curry in the skillet with 2 spoonfuls of water, front-left burner, medium-low. Stir now and then for about 6 minutes, until it bubbles all over.',
+    'Put the rice in the saucepan with 1 spoonful of water. Lid on, center burner, low, for about 6 minutes. Stir once halfway.',
+    'Probe the biggest piece of chicken and the middle of the rice. Both must reach {temp:leftovers}. If one is low, give it 2 more minutes and check again.',
+    'Heat only what you will eat. Never reheat it twice.',
+    'Add something fresh that day: torn basil, a squeeze of lime, and a few slices of raw cucumber or red pepper for crunch.',
+  ],
+  sources: [
+    { name: "America's Test Kitchen: Thai-Style Red Curry Chicken with Vegetables", url: 'https://www.americastestkitchen.com/recipes/9803-thai-style-red-curry-chicken-with-vegetables' },
+    { name: 'RecipeTin Eats: Thai Red Curry with Chicken', url: 'https://www.recipetineats.com/thai-red-curry-with-chicken/' },
+    { name: 'Hot Thai Kitchen: Thai Red Curry Chicken', url: 'https://hot-thai-kitchen.com/red-curry-chicken-squash/' },
+    { name: 'Once Upon a Chef: Thai Red Curry Chicken', url: 'https://www.onceuponachef.com/recipes/thai-red-curry-chicken.html' },
+    { name: 'RecipeTin Eats: Jasmine Rice', url: 'https://www.recipetineats.com/how-to-cook-jasmine-rice/' },
+    { name: 'UK Food Standards Agency: Home food fact checker', url: 'https://www.food.gov.uk/safety-hygiene/home-food-fact-checker' },
+    { name: 'FoodSafety.gov: Safe Minimum Internal Temperatures', url: 'https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures' },
+  ],
+} satisfies Recipe;

@@ -1,0 +1,197 @@
+import type { Recipe } from '../types.ts';
+
+export default {
+  id: 'short-rib-bean-soup',
+  name: 'Short Rib and White Bean Soup',
+  line: 'A dark, beefy broth with creamy beans and greens, topped with crunchy polenta croutons.',
+  tag: 'F',
+  level: 1,
+  skills: ['Turning sauce into broth', 'Making croutons'],
+  tested: false,
+  methods: ['stove'],
+  serves: [1, 2],
+  from: { recipe: 'short-ribs', portions: { 1: 1, 2: 2 } },
+  scaleNote: { stove: { 1: 'One bowl. The croutons go in the left air fryer drawer.', 2: 'Two bowls. The croutons go in both drawers.' } },
+  steps: [
+    {
+      id: 'box', part: 'Box', hands: 'on', min: 3,
+      short: 'In date? Lift off the hard fat. Meat and broccolini in spoon-size pieces.',
+      text: 'Check the eat-by day on the boxes. Lift the hard white fat off the sauce and throw it away.\nCut the meat and broccolini into pieces that fit on a spoon.',
+      tools: ['board', 'chefKnife'],
+      why: 'That fat would float on the soup. Cooking again does not restart the clock.',
+      wrong: [
+        { sign: 'It is past the day on the label', fix: 'Throw it away, even if it smells fine.' },
+        { sign: 'The sauce has set like jelly', fix: 'That is a sign of a good braise. It melts into the broth.' },
+        { sign: 'There are still bones', fix: 'Pull them out, and feel for small chips.' },
+      ],
+    },
+    {
+      id: 'beans', part: 'Prep', hands: 'on', min: 4,
+      short: 'Rinse the beans, mash half. Celery and garlic sliced thin.',
+      text: 'Drain, rinse and weigh the beans. Mash half of them in the small bowl with a fork.\nSlice the celery and garlic thin. Keep any celery leaves.',
+      tools: ['canOpener', 'colander', 'smallBowl', 'scale', 'board', 'chefKnife'],
+      uses: [
+        { ing: 'whiteBeans', g: { 1: 60, 2: 125 }, cut: 'rinsed, half of them mashed' },
+        { ing: 'celery', g: { 1: 40, 2: 80 }, cut: 'thin slices' },
+        { ing: 'garlic', g: { 1: 5, 2: 10 }, cut: 'thin slices' },
+      ],
+      why: 'Mashed beans thicken the broth. Whole ones give you something to bite.',
+      wrong: [
+        { sign: 'You have beans left over', fix: 'Box them in the fridge, not in the can. Eat them within 3 days.' },
+        { sign: 'They will not mash', fix: 'Add a spoonful of hot water and press them against the side of the bowl.' },
+      ],
+    },
+    {
+      id: 'soften', part: 'Soup', hands: 'on', min: 4,
+      short: 'Enamel pot, front left, medium: celery, garlic, 2 spoons of sauce. Stir 3 minutes.',
+      text: 'Put the celery, garlic and two spoonfuls of the sauce in the enamel pot on the front left burner.\nStir for about 3 minutes, until the celery bends.',
+      pan: 'enamelPot', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames about halfway to the edge of the pot' },
+      cue: 'The sauce melts and bubbles, and the garlic smells sweet instead of sharp.',
+      why: 'The sauce brings its own fat, so there is no need for oil here.',
+      wrong: [
+        { sign: 'It sticks', fix: 'Add a splash of water and scrape the bottom.' },
+        { sign: 'The garlic turns brown', fix: 'Go straight to the next step. The water stops it.' },
+      ],
+    },
+    {
+      id: 'simmer', part: 'Soup', hands: 'on', min: { 1: 6, 2: 8 },
+      short: { 1: 'Rest of the sauce, 1½ cups water, thyme, all beans in. Boil, then low, {timer:simmer}.', 2: 'Rest of the sauce, 3 cups water, thyme, all beans in. Boil, then low, {timer:simmer}.' },
+      text: {
+        1: 'Add the rest of the sauce, 1½ cups of water, the thyme and all the beans, mashed and whole.\nBring to a boil, then turn to low for {timer:simmer}.',
+        2: 'Add the rest of the sauce, 3 cups of water, the thyme and all the beans, mashed and whole.\nBring to a boil, then turn to low for {timer:simmer}.',
+      },
+      pan: 'enamelPot', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Halfway to the edge of the pot until it boils, then small and steady' },
+      cue: 'The broth turns from clear to cloudy, and bubbles gently.',
+      uses: [{ ing: 'thyme', g: { 1: 1, 2: 2 }, eaten: 0.1 }],
+      timers: [{ id: 'simmer', name: 'Simmer', min: 8 }],
+      why: 'The sauce is broth that was boiled down. Water turns it back.',
+      wrong: [
+        { sign: 'The bottom sticks', fix: 'Mashed beans sink. Scrape the bottom and turn the flame down.' },
+        { sign: 'The mashed beans sit in lumps', fix: 'Press them against the side of the pot with the spoon.' },
+      ],
+    },
+    {
+      id: 'croutons', part: 'Croutons', hands: 'on', min: 4,
+      short: { 1: 'Polenta in ¾ inch cubes, dried and oiled. Left drawer, {timer:croutons}. Shake at {timer:shake}.', 2: 'Polenta in ¾ inch cubes, dried and oiled. Both drawers, {timer:croutons}. Shake at {timer:shake}.' },
+      text: {
+        1: 'Cut the cold polenta into ¾ inch cubes. Blot them dry and toss gently with the oil.\nSpread in the left drawer for {timer:croutons}. Shake after {timer:shake}.',
+        2: 'Cut the cold polenta into ¾ inch cubes. Blot them dry and toss gently with the oil.\nSpread in both drawers for {timer:croutons}. Shake after {timer:shake}.',
+      },
+      pan: 'fryer', tools: ['board', 'chefKnife', 'bowl'],
+      heat: {
+        1: { on: 'fryer', left: { food: 'Polenta cubes', setF: 400 } },
+        2: { on: 'fryer', left: { food: 'Half the polenta cubes', setF: 400 }, right: { food: 'Half the polenta cubes', setF: 400 } },
+      },
+      cue: 'The cubes are shiny with oil and sit in one layer.',
+      uses: [{ ing: 'oliveOil', g: { 1: 2.25, 2: 4.5 } }],
+      timers: [{ id: 'croutons', name: 'Croutons', min: 16 }, { id: 'shake', name: 'Shake', min: 9 }],
+      why: 'Cold polenta is firm enough to cube. Hot air dries the outside to a crust.',
+      wrong: [
+        { sign: 'The polenta is too soft to cut', fix: 'Drop rough spoonfuls into the drawer instead. Turn them with a spatula, do not shake.' },
+        { sign: 'The cubes are piled up', fix: 'Spread them out, or cook them in two rounds.' },
+      ],
+    },
+    {
+      id: 'taste-broth', part: 'Soup', hands: 'on', min: 6, kind: 'taste',
+      short: 'Simmer timer: thyme out, taste the broth: deep and beefy. Too strong? Water.',
+      text: 'Simmer timer rings: take out the thyme. Let a spoonful of broth cool and taste it.\nIt should be deep and beefy, but light enough to drink.',
+      pan: 'enamelPot', tools: ['woodenSpoon', 'tongs'],
+      heat: { on: 'burner', burner: 'front-left', level: 'low', flame: 'Small, steady flames, well inside the base of the pot' },
+      cue: 'It coats the spoon lightly, and the whole beans are soft.',
+      why: 'Fix the broth before the meat goes in, while it is easy to stir.',
+      wrong: [
+        { sign: 'Too strong or salty', fix: 'Add water, half a cup at a time.' },
+        { sign: 'The croutons are not in yet', fix: 'Turn the burner off, lid on. The soup waits while you get them going.' },
+        { sign: 'Thin or watery', fix: 'Crush some beans against the side, and boil for 2 more minutes.' },
+      ],
+    },
+    {
+      id: 'shake', part: 'Croutons', hands: 'on', min: 3,
+      short: 'Lemon in wedges, parsley chopped. Shake timer: shake the croutons.',
+      text: 'Cut the lemon into wedges and chop the parsley.\nShake timer rings: shake the croutons hard and slide them back in.',
+      pan: 'fryer', tools: ['mitts', 'trivet', 'board', 'chefKnife'],
+      heat: {
+        1: { on: 'fryer', left: { food: 'Polenta cubes', setF: 400 } },
+        2: { on: 'fryer', left: { food: 'Half the polenta cubes', setF: 400 }, right: { food: 'Half the polenta cubes', setF: 400 } },
+      },
+      cue: 'The cubes move freely, and some edges are gold.',
+      uses: [
+        { ing: 'lemon', g: { 1: 60, 2: 60 }, cut: 'in wedges', eaten: 0.35 },
+        { ing: 'parsley', g: { 1: 7.5, 2: 15 }, cut: 'roughly chopped' },
+      ],
+      why: 'Shaking turns fresh sides toward the hot air.',
+      wrong: [
+        { sign: 'They stick to the drawer', fix: 'Give them 2 more minutes, then nudge them loose with a spatula.' },
+        { sign: 'Some cubes broke', fix: 'Leave them. The crumbs turn into the crunchiest part.' },
+      ],
+    },
+    {
+      id: 'meat', part: 'Soup', hands: 'on', min: 4,
+      short: 'Meat and broccolini in, medium, 3 to 4 minutes. Thickest piece {temp:leftovers}. Burner off.',
+      text: 'Add the meat and broccolini. Turn up to medium for 3 to 4 minutes, until it bubbles all over.\nProbe the thickest piece: {temp:leftovers}. Burner off.',
+      pan: 'enamelPot', tools: ['thermometer', 'woodenSpoon', 'tongs'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames about halfway to the edge of the pot' },
+      cue: 'Bubbles break across the whole surface, and the greens are bright and hot.',
+      check: { temp: 'leftovers', probe: 'Into the thickest piece of meat, lifted out on a spoon.' },
+      why: 'The meat is already tender. Long boiling would only make it fall to threads.',
+      wrong: [
+        { sign: 'A piece reads low', fix: 'Give it 2 more minutes at a bubble and check the biggest piece again.' },
+        { sign: 'Fat floats on top', fix: 'Tilt the pot and spoon it off into a heatproof bowl.' },
+      ],
+    },
+    {
+      id: 'taste', part: 'Soup', hands: 'on', min: 2, kind: 'taste',
+      short: 'Croutons timer: fryer off, a big cube reads {temp:leftovers}. Lemon in the soup, taste.',
+      text: 'Croutons timer rings: air fryer off. Probe a big cube for {temp:leftovers}.\nSqueeze two lemon wedges into the soup and taste. It should be rich, then bright.',
+      tools: ['mitts', 'trivet', 'thermometer', 'spoons'],
+      why: 'Lemon wakes up a dark, slow-cooked broth more than salt does.',
+      wrong: [
+        { sign: 'Heavy', fix: 'More lemon, a few drops at a time.' },
+        { sign: 'Flat', fix: 'Add a small pinch of salt, stir and taste again.' },
+        { sign: 'The croutons are pale', fix: 'Give them 3 more minutes. The soup can wait with its lid on.' },
+      ],
+    },
+    {
+      id: 'plate', part: 'Plate', hands: 'on', min: 1, kind: 'plate',
+      short: 'Soup, croutons on top, parsley, lemon.',
+      text: 'Ladle the soup into a wide bowl, with the meat in the middle.\nPile the croutons on top. Finish with parsley and celery leaves.',
+      tools: ['ladle', 'plate'],
+      why: 'Croutons go on last. They stay crisp for about five minutes.',
+      wrong: [
+        { sign: 'The croutons do not all fit', fix: 'Keep the rest in a small bowl and add them as you eat.' },
+        { sign: 'It is thicker than you like', fix: 'Stir in a splash of hot water before the croutons go on.' },
+      ],
+    },
+    {
+      id: 'eat', part: 'Dinner', hands: 'off', min: 15, kind: 'eat',
+      short: 'Eat all of it tonight.',
+      text: 'Check that the burner and air fryer are off. Eat while the croutons crunch.\nFinish it tonight.',
+      wrong: [
+        { sign: 'You cannot finish it', fix: 'The soup can go back in the fridge within 2 hours, but only until the eat-by day on the beef box.' },
+        { sign: 'It feels too rich', fix: 'Squeeze in the last lemon wedge.' },
+      ],
+    },
+  ],
+  cookedG: { 1: 920, 2: 1820 },
+  swaps: [
+    {
+      out: 'whiteBeans', in: 'mushrooms', ratio: 1, lighter: true,
+      note: 'About 55 fewer calories. Browner and more savory, but the broth stays thin and there is less protein.',
+      text: {
+        beans: 'Wipe the mushrooms and slice them thin.\nSlice the celery and garlic thin. Keep any celery leaves.',
+        soften: 'Put the celery, garlic, mushrooms and two spoonfuls of the sauce in the enamel pot on the front left burner.\nStir for about 5 minutes, until soft.',
+        simmer: {
+          1: 'Add the rest of the sauce, 1½ cups of water and the thyme.\nBring to a boil, then turn to low for {timer:simmer}.',
+          2: 'Add the rest of the sauce, 3 cups of water and the thyme.\nBring to a boil, then turn to low for {timer:simmer}.',
+        },
+      },
+    },
+  ],
+  plating: ['Wide bowl, meat in the middle.', 'Croutons piled on top, not stirred in.', 'Parsley and celery leaves over them.', 'Lemon wedge at the edge.'],
+  sources: [
+    { name: 'Love and Lemons: White Bean Soup Recipe', url: 'https://www.loveandlemons.com/white-bean-soup/' },
+    { name: 'The Slow Roasted Italian: Polenta Fries in the Air Fryer', url: 'https://www.theslowroasteditalian.com/polenta-fries-in-the-air-fryer/' },
+  ],
+} satisfies Recipe;

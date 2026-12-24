@@ -1,9 +1,9 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 
-interface Props { title: string; button: string; onClose: () => void; children: ReactNode }
+interface Props { title: string; button: string; onClose: () => void; children: ReactNode; /** The main choice is inside the panel, so its closing button steps back */ quiet?: boolean }
 
 /** A panel over the page. Focus starts on the title, so a long one opens at its top. */
-export function Sheet({ title, button, onClose, children }: Props) {
+export function Sheet({ title, button, onClose, children, quiet }: Props) {
   const box = useRef<HTMLDialogElement>(null);
   useEffect(() => box.current?.showModal(), []);
   const close = () => box.current?.close();
@@ -12,7 +12,7 @@ export function Sheet({ title, button, onClose, children }: Props) {
       <div>
         <h2 tabIndex={-1} autoFocus>{title}</h2>
         {children}
-        <button className="primary" onClick={close}>{button}</button>
+        <button className={quiet ? 'quiet wide-button' : 'primary'} onClick={close}>{button}</button>
       </div>
     </dialog>
   );

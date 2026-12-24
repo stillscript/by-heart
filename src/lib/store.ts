@@ -1,31 +1,60 @@
 import { useSyncExternalStore } from 'react';
-import type { Salt } from '../data/ingredients.ts';
+import type { IngredientId, Salt, Store } from '../data/ingredients.ts';
 import type { ToolId } from '../data/kitchen.ts';
-import type { Method, Servings } from '../data/types.ts';
+import type { Choice } from '../data/types.ts';
 
 export interface RunningTimer { id: string; name: string; end: number; heat: number }
 /** The step is saved by its id, so an app update that adds a step never moves your place. */
-export interface Cooking { recipe: string; step: string; /** When this step was opened */ at: number; started: number; servings: Servings; method: Method; timers: RunningTimer[]; counter?: boolean; away?: boolean }
-export interface Cooked { recipe: string; at: number; servings: Servings; method: Method }
+export interface Cooking extends Choice { recipe: string; step: string; /** When this step was opened */ at: number; started: number; timers: RunningTimer[]; counter?: boolean; away?: boolean; /** The planned meal this came from */ plan?: string; guest?: boolean }
+/** One meal that was cooked. Every one is kept, with its own photo, note and numbers. */
+export interface Cooked extends Choice {
+  id: string; recipe: string; at: number;
+  /** Portions still in the fridge, and in the freezer */
+  left?: number; frozen?: number;
+  /** When the food was first cooked, if this was made from leftovers. Eat-by days count from here. */
+  since?: number;
+  rating?: 'love' | 'good' | 'no'; note?: string; photo?: boolean;
+  /** For Tally: portions packed, finished weight without the pot, and any number corrected by hand */
+  portions?: number; weight?: number; fix?: Record<string, number | null>;
+}
+/** A meal on a day. An empty date means "soon". Without a recipe it is a plain note, such as eating out. */
+export interface Planned extends Choice { id: string; date: string; recipe?: string; text?: string; guest?: boolean; /** Already in the house for this meal */ bought?: IngredientId[]; /** Day it was shopped for */ shopped?: string }
 export type Owned = 'yes' | 'no';
+export type Stock = 'have' | 'low' | 'out';
 
 export interface Saved {
   /** Raise this when the shape changes, and add a step to `migrate`. Never drop a field without moving its data. */
-  v: 1;
+  v: 2;
   cooking: Cooking | null;
   cooked: Cooked[];
+  plan: Planned[];
+  favorites: string[];
+  pantry: Partial<Record<IngredientId, Stock>>;
+  /** Items moved to another store, remembered */
+  stores: Partial<Record<IngredientId, Store>>;
+  /** Ticked off on this shop, and things typed in by hand */
+  cart: string[];
+  extras: string[];
+  /** Fresh things to use up */
+  using: IngredientId[];
   tools: Partial<Record<ToolId, Owned>>;
+  pots: { name: string; g: number }[];
+  thermometer?: 'good' | 'off';
   salt: Salt;
+  backup?: number;
   timerNoticeSeen?: boolean;
   useInBrowser?: boolean;
 }
 
 const KEY = 'byheart.data';
-const fresh: Saved = { v: 1, cooking: null, cooked: [], tools: {}, salt: 'diamond' };
+const fresh: Saved = { v: 2, cooking: null, cooked: [], plan: [], favorites: [], pantry: {}, stores: {}, cart: [], extras: [], using: [], tools: {}, pots: [], salt: 'diamond' };
+export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
-export function migrate(old: Partial<Saved>, now = Date.now()): Saved {
-  const data = { ...fresh, ...old, v: 1 as const };
-  // A cook left open since yesterday waits on the recipe page, without yesterday's timers ringing.
+export function migrate(old: Partial<Omit<Saved, 'v' | 'cooked'>> & { v?: number; cooked?: (Omit<Cooked, 'id'> & { id?: string })[] }, now = Date.now()): Saved {
+  // Version 1 had no id on a cooked meal.
+  const cooked = (old.cooked ?? []).map((c, i): Cooked => ({ ...c, id: c.id ?? `v1-${c.at}-${i}` }));
+  const data: Saved = { ...fresh, ...old, cooked, v: 2 };
+  // A cook left open since yesterday waits on its page, without yesterday's timers ringing.
   if (data.cooking && now - data.cooking.at > 6 * 36e5) data.cooking = { ...data.cooking, away: true, timers: data.cooking.timers.filter(t => t.end > now) };
   return data;
 }
@@ -58,7 +87,22 @@ export function cook(patch: Partial<Cooking>) {
   if (state.cooking) save({ cooking: { ...state.cooking, ...patch } });
 }
 
-export function finish() {
-  const { cooking, cooked } = state;
-  if (cooking) save({ cooking: null, cooked: [...cooked, { recipe: cooking.recipe, at: Date.now(), servings: cooking.servings, method: cooking.method }] });
+/** Turns the cook into a remembered meal, and returns its id. */
+export function finish(tag: 'B' | 'F', from?: { recipe: string; portions: number }): string | undefined {
+  const { cooking, cooked, plan } = state;
+  if (!cooking) return;
+  const { recipe, servings, method, swaps, picks, guest } = cooking;
+  const parent = from && cooked.findLast(c => c.recipe === from.recipe && c.left);
+  const meal: Cooked = { id: newId(), recipe, at: Date.now(), servings, method, swaps, picks, left: tag === 'B' ? Math.max(0, servings - (guest ? 2 : 1)) : 0, since: parent && (parent.since ?? parent.at) };
+  save({
+    cooking: null,
+    plan: plan.filter(p => p.id !== cooking.plan),
+    cooked: [...cooked.map(c => (c === parent ? { ...c, left: Math.max(0, c.left! - from!.portions) } : c)), meal],
+  });
+  return meal.id;
 }
+
+export const edit = <K extends 'cooked' | 'plan'>(list: K, id: string, patch: Partial<Saved[K][number]>) =>
+  save({ [list]: state[list].map(x => (x.id === id ? { ...x, ...patch } : x)) } as Partial<Saved>);
+
+export const toggle = <T>(list: T[], x: T) => (list.includes(x) ? list.filter(y => y !== x) : [...list, x]);

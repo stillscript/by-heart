@@ -1,0 +1,192 @@
+import type { Recipe } from '../types.ts';
+
+export default {
+  id: 'ragu-pasta-bean-soup',
+  name: 'Tuscan Pasta and Bean Soup',
+  line: 'A thick, rosemary-scented soup of white beans and pasta, with ragù melted into the broth.',
+  tag: 'F',
+  level: 1,
+  skills: ['Thickening a soup with beans', 'Finishing with lemon'],
+  tested: false,
+  methods: ['stove'],
+  serves: [1, 2],
+  from: { recipe: 'beef-mushroom-ragu', portions: { 1: 1, 2: 2 } },
+  scaleNote: { stove: { 1: 'One box of ragù and one bag of rigatoni. A very full bowl.', 2: 'Two boxes of ragù and two bags of rigatoni, in one pot.' } },
+  steps: [
+    {
+      id: 'box', part: 'Box', hands: 'on', min: 1,
+      short: 'Ragù still in date? Get the pasta, arugula, lemon and Parmesan saved with it.',
+      text: 'Take out the ragù and check its eat-by day.\nGet the dry rigatoni, arugula, lemon and Parmesan you saved with it.',
+      why: 'Cooking it again does not restart the clock.',
+      wrong: [
+        { sign: 'It is past the day on the label', fix: 'Throw the ragù away, even if it smells fine.' },
+        { sign: 'It is still frozen', fix: 'That works here. Add it with the water, lid on, and break it up as it melts. Allow 10 more minutes.' },
+        { sign: 'You did not save pasta', fix: 'Weigh 75 g of dry rigatoni a person.' },
+      ],
+    },
+    {
+      id: 'beans', part: 'Prep', hands: 'on', min: 3,
+      short: 'Rinse the beans. Mash half to a paste.',
+      text: 'Drain and rinse the beans, then weigh them.\nMash half of them to a rough paste in the small bowl with a fork.',
+      tools: ['canOpener', 'colander', 'smallBowl', 'scale'],
+      uses: [{ ing: 'whiteBeans', g: { 1: 60, 2: 125 }, cut: 'rinsed, half of them mashed' }],
+      why: 'Mashed beans thicken the broth. Whole ones give you something to bite.',
+      wrong: [
+        { sign: 'You have beans left over', fix: 'Box them in the fridge, not in the can. Eat them within 3 days.' },
+        { sign: 'They will not mash', fix: 'Add a spoonful of hot water and press them against the side of the bowl.' },
+      ],
+    },
+    {
+      id: 'cut', part: 'Prep', hands: 'on', min: { 1: 3, 2: 4 },
+      short: 'Celery sliced thin, leaves kept. Garlic sliced thin.',
+      text: 'Slice the celery as thin as a coin, and keep any leaves.\nPeel the garlic and slice it thin. Grate the yellow skin of the lemon.',
+      tools: ['board', 'chefKnife', 'zester'],
+      uses: [
+        { ing: 'celery', g: { 1: 40, 2: 80 }, cut: 'thin slices' },
+        { ing: 'garlic', g: { 1: 5, 2: 10 }, cut: 'thin slices' },
+      ],
+      why: 'Lemon skin goes on raw at the end. It makes the soup smell fresh.',
+      wrong: [
+        { sign: 'The celery is stringy', fix: 'Snap the wide end and pull. The strings come off in long threads.' },
+        { sign: 'White bits in the lemon skin', fix: 'Pick out the big ones and press more lightly. The white part is bitter.' },
+      ],
+    },
+    {
+      id: 'celery', part: 'Soup', hands: 'on', min: 4,
+      short: 'Enamel pot, front left, medium: oil and celery, {timer:celery}.',
+      text: 'Set the enamel pot on the front left burner with the oil and celery.\nCook for {timer:celery}, stirring now and then.',
+      pan: 'enamelPot', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames about halfway to the edge of the pot' },
+      cue: 'The celery turns glossy and bright, and smells sweet instead of raw.',
+      uses: [{ ing: 'oliveOil', g: { 1: 2.25, 2: 4.5 } }],
+      timers: [{ id: 'celery', name: 'Celery', min: 4 }],
+      wrong: [
+        { sign: 'It browns quickly', fix: 'Turn the flame down and add a spoonful of water.' },
+        { sign: 'No sizzle', fix: 'The pot is still heating. Give it one more minute.' },
+      ],
+    },
+    {
+      id: 'garlic', part: 'Soup', hands: 'on', min: 1,
+      short: 'Celery timer: garlic, rosemary and chili flakes in. Stir 30 seconds.',
+      text: 'Celery timer rings: add the garlic, the whole rosemary sprig and the chili flakes.\nStir for 30 seconds.',
+      pan: 'enamelPot', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames about halfway to the edge of the pot' },
+      cue: 'The whole kitchen smells of garlic and pine.',
+      uses: [
+        { ing: 'rosemary', g: { 1: 3, 2: 3 }, eaten: 0.1 },
+        { ing: 'chiliFlakes', g: { 1: 0.2, 2: 0.4 } },
+      ],
+      why: 'Rosemary is strong. Left whole, it can come out before it takes over.',
+      wrong: [
+        { sign: 'The garlic turns brown', fix: 'Go straight to the next step. The liquid stops it.' },
+        { sign: 'Rosemary needles fall off', fix: 'Leave them. They soften in the broth.' },
+      ],
+    },
+    {
+      id: 'boil', part: 'Soup', hands: 'on', min: { 1: 6, 2: 8 },
+      short: { 1: 'Broth, 2 cups water, ragù, all beans in. Lid on, medium-high, to a boil.', 2: 'Broth, 3½ cups water, ragù, all beans in. Lid on, medium-high, to a boil.' },
+      text: {
+        1: 'Add the broth, 2 cups of water, the ragù, the mashed beans and the whole beans.\nTurn up to medium-high, lid on, until it boils.',
+        2: 'Add the broth, 3½ cups of water, the ragù, the mashed beans and the whole beans.\nTurn up to medium-high, lid on, until it boils.',
+      },
+      pan: 'enamelPot', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium-high', flame: 'Flames just reaching the edge of the pot, not up its sides' },
+      cue: 'Bubbles break across the whole surface, and the ragù has melted into the broth.',
+      uses: [{ ing: 'stock', g: { 1: 150, 2: 300 } }],
+      why: 'The ragù already holds an hour of flavor, so water does most of the work.',
+      wrong: [
+        { sign: 'The ragù sits in a lump', fix: 'Press it against the side of the pot with the spoon.' },
+        { sign: 'The bottom sticks', fix: 'Mashed beans sink. Scrape the bottom and turn the flame down a little.' },
+      ],
+    },
+    {
+      id: 'pasta', part: 'Soup', hands: 'on', min: 12,
+      short: 'Rigatoni in, medium, lid off, {timer:pasta}. Stir the bottom often.',
+      text: 'Stir in the dry rigatoni and turn down to medium, lid off.\nCook for {timer:pasta}. Scrape the bottom every 2 minutes, and wash up in between.',
+      pan: 'enamelPot', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames about halfway to the edge of the pot' },
+      cue: 'A steady, gentle boil. The broth turns creamy and a little thicker.',
+      timers: [{ id: 'pasta', name: 'Pasta', min: 12 }],
+      why: 'Pasta cooked in the soup gives its starch to the broth.',
+      wrong: [
+        { sign: 'It gets too thick', fix: 'Stir in hot water, half a cup at a time. It should pour.' },
+        { sign: 'It foams up', fix: 'Turn the flame down a little and stir.' },
+      ],
+    },
+    {
+      id: 'check', part: 'Soup', hands: 'on', min: 2,
+      short: 'Pasta timer: bite a piece, then probe the middle: {temp:leftovers}. Rosemary out.',
+      text: 'Pasta timer rings: cool one piece and bite it. It should be tender.\nProbe the middle of the pot: {temp:leftovers}. Take out the rosemary.',
+      pan: 'enamelPot', tools: ['thermometer', 'tongs'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames about halfway to the edge of the pot' },
+      cue: 'It bubbles all over, and the broth coats the spoon lightly.',
+      check: { temp: 'leftovers', probe: 'Into the middle of the soup, without touching the bottom.' },
+      why: 'Leftovers have to be hot all through. A pot at a boil gets there easily.',
+      wrong: [
+        { sign: 'The pasta is still firm in the center', fix: 'Give it 2 more minutes. Add a splash of water if the pot looks dry.' },
+        { sign: 'It reads low', fix: 'Stir from the bottom, bring it back to a boil and check again.' },
+      ],
+    },
+    {
+      id: 'taste-broth', part: 'Soup', hands: 'on', min: 1, kind: 'taste',
+      short: 'Burner off. Taste the broth: savory, with rosemary behind it.',
+      text: 'Turn the burner off. Let a spoonful of broth cool and taste it.\nIt should be savory and rounded, with rosemary behind it.',
+      why: 'Parmesan is still to come, so leave room for its salt.',
+      wrong: [
+        { sign: 'Thin or watery', fix: 'Boil it for 2 more minutes, stirring. Crush a few beans against the side.' },
+        { sign: 'Flat', fix: 'Add a small pinch of salt, then taste again after the cheese.' },
+      ],
+    },
+    {
+      id: 'finish', part: 'Soup', hands: 'on', min: 2, kind: 'taste',
+      short: 'Parmesan and arugula in off the heat. Lemon juice, then taste: rich, then bright.',
+      text: 'Off the heat, stir in most of the Parmesan and all the arugula.\nSqueeze in a little lemon and taste. It should be rich first, then bright.',
+      tools: ['woodenSpoon', 'spoons'],
+      why: 'The leaves wilt in seconds. Lemon does what more salt cannot.',
+      wrong: [
+        { sign: 'Heavy', fix: 'More lemon, a few drops at a time.' },
+        { sign: 'Harsh or sour', fix: 'Stir in a small spoon of olive oil. You had one saved for the salad.' },
+        { sign: 'The cheese clumps', fix: 'Stir hard. Next time, wait until the bubbling stops before it goes in.' },
+      ],
+    },
+    {
+      id: 'plate', part: 'Plate', hands: 'on', min: 1, kind: 'plate',
+      short: 'Bowl, 1 tsp oil, Parmesan, lemon skin, celery leaves.',
+      text: 'Ladle it into a wide bowl. Drizzle on 1 teaspoon of olive oil a person.\nTop with the last Parmesan, the lemon skin and any celery leaves.',
+      tools: ['ladle', 'plate'],
+      why: 'Raw oil and lemon skin smell strongest on top of something hot.',
+      wrong: [
+        { sign: 'The pasta drank all the broth', fix: 'Stir in a little hot water right before you ladle it.' },
+        { sign: 'It all looks brown', fix: 'Keep a few arugula leaves raw and put them on top.' },
+      ],
+    },
+    {
+      id: 'eat', part: 'Dinner', hands: 'off', min: 15, kind: 'eat',
+      short: 'Eat all of it tonight.',
+      text: 'Check that the burner is off. Sit down and eat it hot.\nFinish it tonight. Pasta left in soup turns to mush.',
+      wrong: [
+        { sign: 'You cannot finish it', fix: 'It can go in the fridge within 2 hours, but only until the eat-by day on the ragù box.' },
+        { sign: 'It is too hot to eat', fix: 'Wait 5 minutes. It also thickens and tastes better as it cools a little.' },
+      ],
+    },
+  ],
+  cookedG: { 1: 950, 2: 1880 },
+  swaps: [
+    {
+      out: 'whiteBeans', in: 'cauliflower', ratio: 1, lighter: true,
+      note: 'About 50 fewer calories. Still thick, but sweeter and less creamy, and with less protein.',
+      text: {
+        beans: 'Cut the cauliflower into pieces as small as a bean. There is nothing to mash yet.',
+        boil: {
+          1: 'Add the broth, 2 cups of water, the ragù and the cauliflower.\nTurn up to medium-high, lid on, until it boils.',
+          2: 'Add the broth, 3½ cups of water, the ragù and the cauliflower.\nTurn up to medium-high, lid on, until it boils.',
+        },
+      },
+    },
+  ],
+  plating: ['Wide, shallow bowl.', 'A thin line of olive oil on top.', 'Parmesan and lemon skin in the middle.', 'Celery leaves or arugula last.'],
+  sources: [
+    { name: "America's Test Kitchen: Pasta e Fagioli", url: 'https://www.americastestkitchen.com/recipes/11137-pasta-e-fagioli' },
+    { name: 'Once Upon a Chef: Pasta Fagioli Recipe', url: 'https://www.onceuponachef.com/recipes/pasta-fagioli.html' },
+  ],
+} satisfies Recipe;

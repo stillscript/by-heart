@@ -1,0 +1,183 @@
+import type { Recipe } from '../types.ts';
+
+// The sources were read through search results, not opened as full pages. Reread them before setting `tested`.
+export default {
+  id: 'coconut-lime-soup',
+  name: 'Coconut Lime Chicken and Rice Soup',
+  line: 'A light, gingery coconut broth with browned mushrooms, chicken, rice and plenty of lime.',
+  tag: 'F',
+  level: 1,
+  skills: ['Browning mushrooms', 'Building a quick broth', 'Balancing with lime'],
+  tested: false,
+  methods: ['stove'],
+  serves: [1, 2],
+  from: { recipe: 'coconut-chicken-curry', portions: { 1: 1, 2: 2 } },
+  scaleNote: {
+    stove: {
+      1: 'One packed portion of curry and one of rice.',
+      2: 'Two packed portions of curry and two of rice.',
+    },
+  },
+  steps: [
+    {
+      id: 'mushrooms-cut', part: 'Vegetables', hands: 'on', min: { 1: 3, 2: 5 },
+      short: 'Wipe the mushrooms and slice them ¼ inch thick.',
+      text: 'Wipe the mushrooms with a damp paper towel.\nTrim the dry stem ends and slice the mushrooms ¼ inch thick.',
+      tools: ['board', 'chefKnife'],
+      uses: [{ ing: 'mushrooms', g: { 1: 75, 2: 150 }, cut: 'sliced ¼ inch thick' }],
+      why: 'Mushrooms are mostly water. A soak adds more, and wet ones steam.',
+      wrong: [
+        { sign: 'They are very dirty', fix: 'Rinse them fast under cold water and dry them well with a towel.' },
+        { sign: 'They roll around', fix: 'Cut each one in half, then lay the flat side down to slice.' },
+      ],
+    },
+    {
+      id: 'fresh', part: 'Vegetables', hands: 'on', min: { 1: 3, 2: 4 },
+      short: 'Grate the ginger, slice the scallion, cut the lime.',
+      text: 'Scrape the skin off the ginger with a spoon and grate it.\nSlice the scallion thin. Cut the lime into wedges.',
+      tools: ['zester', 'spoons', 'board', 'chefKnife'],
+      uses: [
+        { ing: 'ginger', g: { 1: 4, 2: 8 }, cut: 'finely grated' },
+        { ing: 'scallion', g: { 1: 15, 2: 30 }, cut: 'thinly sliced' },
+        { ing: 'lime', g: { 1: 70, 2: 140 }, cut: 'in wedges', eaten: 0.35 },
+      ],
+      why: 'Raw ginger and extra lime turn a rich curry into a bright soup.',
+      wrong: [
+        { sign: 'The ginger turns to strings', fix: 'Keep the juice and soft pulp and throw away the strings.' },
+        { sign: 'The lime is hard', fix: 'Roll it on the counter under your palm before you cut it.' },
+      ],
+    },
+    {
+      id: 'brown', part: 'Soup', hands: 'on', min: { 1: 6, 2: 8 },
+      short: { 1: 'Oil and mushrooms, enamel pot, front-left, medium. 5 minutes, stir twice.', 2: 'Oil and mushrooms, enamel pot, front-left, medium. 7 minutes, stir twice.' },
+      text: {
+        1: 'Put the oil and mushrooms in the enamel pot, front-left burner, medium.\nCook about 5 minutes. Stir only twice, so they can brown.',
+        2: 'Put the oil and mushrooms in the enamel pot, front-left burner, medium.\nCook about 7 minutes. Stir only twice, so they can brown.',
+      },
+      pan: 'enamelPot', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames reaching halfway to the edge of the pot' },
+      cue: 'They go wet, then dry, then start to sizzle and turn brown at the edges.',
+      uses: [{ ing: 'neutralOil', g: { 1: 4.5, 2: 9 } }],
+      why: 'Browning can only start once the water has cooked away. It adds the deep flavor here.',
+      wrong: [
+        { sign: 'A puddle in the pot', fix: 'Keep going. It cooks off in a few minutes, and then they brown.' },
+        { sign: 'They stick', fix: 'Add a spoonful of water and scrape up the brown bits. They belong in the soup.' },
+      ],
+    },
+    {
+      id: 'broth', part: 'Soup', hands: 'on', min: { 1: 3, 2: 4 },
+      short: { 1: 'Ginger 30 seconds. Broth, 200 g water, packed curry in. Bubbling: {timer:soup}.', 2: 'Ginger 30 seconds. Broth, 350 g water, packed curry in. Bubbling: {timer:soup}.' },
+      text: {
+        1: 'Stir in the ginger for 30 seconds. Add the broth, 200 g of water and the packed curry.\nOnce it bubbles all over, cook gently for {timer:soup}.',
+        2: 'Stir in the ginger for 30 seconds. Add the broth, 350 g of water and the packed curry.\nOnce it bubbles all over, cook gently for {timer:soup}.',
+      },
+      pan: 'enamelPot', tools: ['woodenSpoon', 'scale'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames reaching halfway to the edge of the pot' },
+      cue: 'Small bubbles across the whole top, and it smells of ginger and coconut.',
+      uses: [{ ing: 'stock', g: { 1: 120, 2: 240 } }],
+      timers: [{ id: 'soup', name: 'Soup', min: 4 }],
+      why: 'The curry is already seasoned, so it only needs loosening.',
+      wrong: [
+        { sign: 'The curry is a solid block', fix: 'Press it apart with the spoon as it warms. The coconut fat melts.' },
+        { sign: 'It boils hard', fix: 'Turn the flame down. Hard boiling toughens the chicken.' },
+        { sign: 'It is past its eat-by day', fix: 'Throw it away, rice too. Making a new dinner from it does not restart the clock.' },
+      ],
+    },
+    {
+      id: 'taste-broth', part: 'Soup', hands: 'on', min: 4, kind: 'taste',
+      short: 'Soup timer: taste the broth. Gingery, a little thin.',
+      text: 'Clear up while it cooks.\nSoup timer rings: taste the broth on a clean spoon. It should be gingery and light, and still need lime.',
+      why: 'Everything in the pot was cooked before, so tasting now is safe.',
+      wrong: [
+        { sign: 'Flat', fix: 'Add a small pinch of salt or a few drops of soy sauce.' },
+        { sign: 'Heavy', fix: 'Add a splash more water. The lime comes at the end.' },
+        { sign: 'Harsh', fix: 'Add a pinch of sugar.' },
+      ],
+    },
+    {
+      id: 'rice', part: 'Soup', hands: 'on', min: 3,
+      short: 'Cold rice in. Break up lumps. 2 minutes at a bubble.',
+      text: 'Take the packed rice from the fridge and add it straight to the pot.\nBreak up the lumps. Let it bubble for 2 minutes.',
+      pan: 'enamelPot', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames reaching halfway to the edge of the pot' },
+      cue: 'The grains are loose and the soup bubbles all over again.',
+      why: 'Rice goes in late so it does not swell and drink all the broth.',
+      wrong: [
+        { sign: 'It turns thick', fix: 'Stir in a splash of water.' },
+        { sign: 'Big lumps stay', fix: 'Press them against the side of the pot with the spoon.' },
+      ],
+    },
+    {
+      id: 'spinach', part: 'Soup', hands: 'on', min: 1,
+      short: 'Spinach in. Stir until it wilts, under a minute.',
+      text: 'Add the spinach, one handful at a time.\nStir until it wilts, under a minute.',
+      pan: 'enamelPot', tools: ['woodenSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames reaching halfway to the edge of the pot' },
+      cue: 'The leaves go limp and bright green.',
+      uses: [{ ing: 'spinach', g: { 1: 40, 2: 80 } }],
+      why: 'It needs less than a minute. Longer turns it dull and gray.',
+      wrong: [
+        { sign: 'The pot looks too full', fix: 'Wait a few seconds. Each handful shrinks to a spoonful.' },
+        { sign: 'It turned dark', fix: 'It is still good. Take the pot off the heat sooner next time.' },
+      ],
+    },
+    {
+      id: 'check', part: 'Soup', hands: 'on', min: 2,
+      short: 'Chicken and a scoop of rice must both read {temp:leftovers}. Burner off.',
+      text: 'Lift out the biggest piece of chicken and probe its center. Then probe the middle of the pot.\nBoth need {temp:leftovers}. Then burner off.',
+      pan: 'enamelPot', tools: ['thermometer', 'slottedSpoon'],
+      heat: { on: 'burner', burner: 'front-left', level: 'medium', flame: 'Flames reaching halfway to the edge of the pot' },
+      cue: 'Steam rises steadily and the soup bubbles in the middle, not only at the edge.',
+      check: { temp: 'leftovers', probe: 'Center of the biggest piece of chicken, then the middle of the soup where the rice is thickest.' },
+      why: 'The broth heats faster than the middle of the chicken.',
+      wrong: [
+        { sign: 'The chicken reads low', fix: 'Put it back, cook 2 more minutes and check again.' },
+        { sign: 'The pieces are small', fix: 'Push the probe in from the side, so the tip sits in the center.' },
+      ],
+    },
+    {
+      id: 'taste', part: 'Soup', hands: 'on', min: 1, kind: 'taste',
+      short: 'Burner off. Most of the lime in. Taste: sour first, then coconut.',
+      text: 'With the burner off, squeeze in all but one lime wedge for each bowl.\nTaste. It should be sour first, then rich, then gingery.',
+      why: 'More lime than the curry had is what makes this a different dinner.',
+      wrong: [
+        { sign: 'Flat', fix: 'Add a small pinch of salt.' },
+        { sign: 'Heavy', fix: 'Squeeze in another lime wedge.' },
+        { sign: 'Too sour', fix: 'Add a pinch of sugar.' },
+      ],
+    },
+    {
+      id: 'plate', part: 'Plate', hands: 'on', min: 2, kind: 'plate',
+      short: 'Deep bowl. Scallion, basil, chili crisp, lime.',
+      text: 'Ladle the soup into a deep bowl.\nTop with the scallion, any basil you kept, and the chili crisp. Set a lime wedge on the side.',
+      tools: ['ladle', 'spoons'],
+      uses: [{ ing: 'chiliCrisp', g: { 1: 5, 2: 10 } }],
+      why: 'Raw scallion and chili crisp add the crunch a soup is missing.',
+      wrong: [
+        { sign: 'You do not like heat', fix: 'Leave out the chili crisp and use a few slices of raw red pepper or cucumber.' },
+        { sign: 'It looks flat', fix: 'Lift some chicken and mushrooms to the top before the scallion goes on.' },
+      ],
+    },
+    {
+      id: 'eat', part: 'Dinner', hands: 'off', min: 20, kind: 'eat',
+      short: 'Eat it hot. Finish it today.',
+      text: 'Sit down and eat it hot.\nFinish it tonight. The curry and the rice have now been reheated once.',
+      wrong: [
+        { sign: 'There is some left', fix: 'Do not save it. It keeps its original eat-by day and rice should not be reheated twice.' },
+        { sign: 'The rice has soaked up the broth', fix: 'Add a splash of hot water and a squeeze of lime.' },
+      ],
+    },
+  ],
+  cookedG: { 1: 980, 2: 1940 },
+  plating: [
+    'Soup in a deep bowl, two thirds full.',
+    'Chicken and mushrooms lifted to the top.',
+    'Scallion and basil in the center.',
+    'Chili crisp in small dots, lime on the rim.',
+  ],
+  sources: [
+    { name: 'Budget Bytes: Thai Red Curry Soup', url: 'https://www.budgetbytes.com/thai-curry-vegetable-soup/' },
+    { name: 'The Kitchn: Rotisserie Chicken Coconut Curry Soup', url: 'https://www.thekitchn.com/recipe-rotisserie-chicken-coconut-curry-soup-234428' },
+    { name: 'UK Food Standards Agency: Home food fact checker', url: 'https://www.food.gov.uk/safety-hygiene/home-food-fact-checker' },
+  ],
+} satisfies Recipe;
